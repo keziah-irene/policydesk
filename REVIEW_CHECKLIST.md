@@ -24,12 +24,12 @@ Tick an item only after it has been checked by a person.
 
 ### Step 2. Structure, types and data models
 
-- [ ] **2.1** The script is in the `app` package, and every function has type hints.
-- [ ] **2.2** A `Chunk` dataclass and a `DocumentCatalogue` class with `load`, `list` and `filter_by_department` methods exist.
-- [ ] **2.3** The `AskRequest`, `Citation` and `AskResponse` Pydantic models match the project specification.
+- [x] **2.1** The script is in the `app` package, and every function has type hints.
+- [x] **2.2** A `Chunk` dataclass and a `DocumentCatalogue` class with `load`, `list` and `filter_by_department` methods exist.
+- [x] **2.3** The `AskRequest`, `Citation` and `AskResponse` Pydantic models match the project specification.
 - [ ] **2.4** `config.py` loads settings from `.env`, and startup fails clearly if the API key is missing.
-- [ ] **2.5** Pandas removes the duplicate row, fills the missing department with `Unassigned` and standardises dates.
-- [ ] **Done when:** The catalogue holds 12 clean records, and an invalid `AskRequest` raises a validation error.
+- [x] **2.5** Pandas removes the duplicate row, fills the missing department with `Unassigned` and standardises dates.
+- [x] **Done when:** The catalogue holds 12 clean records, and an invalid `AskRequest` raises a validation error.
 
 ### Step 3. FastAPI, external API and Git
 

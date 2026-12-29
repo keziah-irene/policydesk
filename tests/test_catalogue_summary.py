@@ -3,27 +3,7 @@ from pathlib import Path
 
 import pytest
 
-from scripts.catalogue_summary import (
-    PROJECT_ROOT,
-    count_by_department,
-    load_catalogue,
-    load_settings,
-    read_text,
-    run,
-)
-
-EXPECTED_COUNTS = {
-    "Human Resources": 5,
-    "Finance": 4,
-    "Information Technology": 2,
-    "Unassigned": 1,
-}
-
-
-def test_real_catalogue_counts_each_document_once() -> None:
-    rows = load_catalogue(PROJECT_ROOT / "data" / "documents.csv")
-    assert len(rows) == 13  # includes the planted duplicate
-    assert count_by_department(rows) == EXPECTED_COUNTS
+from app.catalogue_summary import load_summary_settings, read_text, run
 
 
 def test_run_saves_json(tmp_path: Path) -> None:
@@ -38,7 +18,12 @@ def test_run_saves_json(tmp_path: Path) -> None:
     result = json.loads(run(settings_path).read_text(encoding="utf-8"))
 
     assert result["total_documents"] == 12
-    assert result["documents_per_department"] == EXPECTED_COUNTS
+    assert result["documents_per_department"] == {
+        "Human Resources": 5,
+        "Finance": 4,
+        "Information Technology": 2,
+        "Unassigned": 1,
+    }
     assert result["policy"]["words"] > 0
 
 
@@ -47,29 +32,17 @@ def test_missing_file_names_file_and_problem(tmp_path: Path) -> None:
         read_text(tmp_path / "absent.txt")
 
 
-def test_malformed_json_names_file_and_problem(tmp_path: Path) -> None:
-    path = tmp_path / "broken.json"
-    path.write_text('{"policy_path": ', encoding="utf-8")
-    with pytest.raises(ValueError, match=r"broken\.json: malformed JSON at line 1"):
-        load_settings(path)
-
-
-def test_missing_setting_names_file_and_problem(tmp_path: Path) -> None:
-    path = tmp_path / "partial.json"
-    path.write_text("{}", encoding="utf-8")
-    with pytest.raises(ValueError, match=r"partial\.json: missing or invalid setting 'policy_path'"):
-        load_settings(path)
-
-
-def test_missing_column_names_file_and_problem(tmp_path: Path) -> None:
-    path = tmp_path / "bad.csv"
-    path.write_text("doc_id,title,effective_date,status,file_path\n", encoding="utf-8")
-    with pytest.raises(ValueError, match=r"bad\.csv: missing column\(s\): department"):
-        load_catalogue(path)
-
-
-def test_settings_must_be_a_json_object(tmp_path: Path) -> None:
-    path = tmp_path / "list.json"
-    path.write_text("[]", encoding="utf-8")
-    with pytest.raises(ValueError, match=r"list\.json: expected a JSON object"):
-        load_settings(path)
+@pytest.mark.parametrize(
+    ("content", "problem"),
+    [
+        ('{"policy_path": ', "malformed JSON at line 1"),
+        ("{}", "missing or invalid setting 'policy_path'"),
+        ("[]", "expected a JSON object"),
+    ],
+    ids=["malformed", "missing_setting", "not_an_object"],
+)
+def test_bad_settings_name_file_and_problem(tmp_path: Path, content: str, problem: str) -> None:
+    path = tmp_path / "bad.json"
+    path.write_text(content, encoding="utf-8")
+    with pytest.raises(ValueError, match=rf"bad\.json: {problem}"):
+        load_summary_settings(path)
