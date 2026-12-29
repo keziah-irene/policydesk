@@ -1,3 +1,4 @@
+import asyncio
 from datetime import date
 from pathlib import Path
 
@@ -21,7 +22,7 @@ def collection(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> chromadb.Coll
 
 
 def test_retrieve_returns_five_chunks_by_default(collection: chromadb.Collection) -> None:
-    index_chunks(collection, CHUNKS)
+    asyncio.run(index_chunks(collection, CHUNKS))
     results = retrieve.retrieve(CHUNKS[10].text)
     assert len(results) == 5
     assert results[0].chunk == CHUNKS[10]
@@ -58,3 +59,17 @@ def test_the_budget_is_exact_and_counts_the_labels() -> None:
     size = estimate_tokens(f'<chunk id="leave-1">\n{chunk.text.strip()}\n</chunk>')
     assert select_chunks([chunk], size) == [chunk]
     assert select_chunks([chunk], size - 1) == []
+
+
+@pytest.mark.parametrize(("best", "count"), [(0.2, 2), (0.19, 0)])
+def test_a_low_best_score_means_nothing_is_relevant(
+    monkeypatch: pytest.MonkeyPatch, best: float, count: int
+) -> None:
+    results = [index.SearchResult(make_chunk(1, 5), best), index.SearchResult(make_chunk(2, 5), 0.1)]
+    monkeypatch.setattr(retrieve, "retrieve", lambda question, k: results)
+    assert len(retrieve.retrieve_relevant("How much leave?")) == count
+
+
+def test_the_app_does_not_start_with_an_empty_index(collection: chromadb.Collection) -> None:
+    with pytest.raises(retrieve.EmptyIndexError):
+        retrieve.prepare_search()

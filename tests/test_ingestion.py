@@ -1,4 +1,7 @@
+import asyncio
 import re
+import threading
+import time
 from collections import Counter
 from pathlib import Path
 
@@ -9,13 +12,19 @@ from pypdf import PdfReader
 
 from app.config import PROJECT_ROOT
 from app.documents import DocumentCatalogue
-from app.models import Document
+from app.models import Chunk, Document
 from app.rag import chunk
-from app.rag.chunk import CATALOGUE_PATH, chunk_catalogue, chunk_document, split_words
+from app.rag.chunk import (
+    CATALOGUE_PATH,
+    PARSE_LIMIT,
+    chunk_catalogue,
+    chunk_document,
+    split_words,
+)
 from app.rag.parse import join_pdf_lines, parse_document, read_pdf_table
 
 CATALOGUE = DocumentCatalogue.load(CATALOGUE_PATH)
-CHUNKS = {item.chunk_id: item for item in chunk_catalogue(CATALOGUE)}
+CHUNKS = {item.chunk_id: item for item in asyncio.run(chunk_catalogue(CATALOGUE))}
 
 
 def raw_words(path: Path) -> Counter[str]:
@@ -118,7 +127,7 @@ def test_an_unsupported_file_type_is_rejected() -> None:
 def test_all_policies_are_chunked_with_stable_ids_and_metadata() -> None:
     assert len(CHUNKS) == 88
     assert {item.doc_id for item in CHUNKS.values()} == {doc.doc_id for doc in CATALOGUE.list()}
-    assert list(CHUNKS.values()) == chunk_catalogue(CATALOGUE)
+    assert list(CHUNKS.values()) == asyncio.run(chunk_catalogue(CATALOGUE))
 
     item = CHUNKS["leave-2024-002"]
     document = CATALOGUE.get("DOC-001")
@@ -156,3 +165,23 @@ def test_a_long_section_keeps_its_heading_in_every_chunk(monkeypatch: pytest.Mon
     assert len(entitlement) > 1
     assert all("\n2. Leave entitlement\n" in item.text for item in entitlement)
     assert [item.chunk_id for item in chunks[:3]] == [f"leave-2026-00{n}" for n in (1, 2, 3)]
+
+
+def test_parsing_runs_in_a_few_worker_threads(monkeypatch: pytest.MonkeyPatch) -> None:
+    lock = threading.Lock()
+    running = most = 0
+
+    def slow_chunk(document: Document) -> list[Chunk]:
+        nonlocal running, most
+        assert threading.current_thread() is not threading.main_thread()
+        with lock:
+            running += 1
+            most = max(most, running)
+        time.sleep(0.05)
+        with lock:
+            running -= 1
+        return []
+
+    monkeypatch.setattr("app.rag.chunk.chunk_document", slow_chunk)
+    asyncio.run(chunk_catalogue(CATALOGUE))
+    assert most == PARSE_LIMIT

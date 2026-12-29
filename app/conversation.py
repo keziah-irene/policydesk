@@ -7,7 +7,7 @@ from anthropic.types import MessageParam
 from app.answers import check_stop_reason
 from app.llm import estimate_tokens, get_settings, stream_claude, user_message
 from app.models import ChatMessage, Chunk
-from app.prompt_loader import assemble_prompt, remove_tags
+from app.prompt_loader import ABSTAIN_ANSWER, assemble_prompt, remove_tags
 
 PROMPT_VERSION = "chat_v1"
 
@@ -30,13 +30,28 @@ def recent_turns(history: list[ChatMessage], token_budget: int) -> list[ChatMess
     return kept
 
 
+def search_text(messages: list[ChatMessage]) -> str:
+    """Return the last two questions, newest first, to search with.
+
+    A follow-up such as "Which form do I use for that?" finds nothing useful alone.
+    """
+    questions = [message.content for message in messages if message.role == "user"]
+    return "\n".join(reversed(questions[-2:]))
+
+
 def stream_answer(messages: list[ChatMessage], chunks: list[Chunk]) -> Iterator[str]:
-    """Yield the answer to the last message. Raises AnswerError if the reply is unusable."""
+    """Yield the answer to the last message. Raises AnswerError if the reply is unusable.
+
+    With no chunks, it declines without calling Claude.
+    """
     *history, question = messages
     settings = get_settings()
-    prompt, _ = assemble_prompt(
+    prompt, sent_chunks = assemble_prompt(
         PROMPT_VERSION, question.content, chunks, settings.context_token_budget
     )
+    if not sent_chunks:
+        yield ABSTAIN_ANSWER
+        return
     # Claude rejects empty messages, which removing our tags could leave behind.
     earlier = [
         (message.role, remove_tags(message.content) or "(empty)")

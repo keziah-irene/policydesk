@@ -131,10 +131,13 @@ def answer_question(
     """Ask Claude about the chunks, best first, and return a checked answer.
 
     Only the chunks that fit the context budget are sent, and only those can be cited.
+    With no chunks, it declines without calling Claude.
     An invalid answer gets one repair attempt. Raises AnswerError if there is no valid answer.
     """
     budget = get_settings().context_token_budget
     prompt, sent_chunks = assemble_prompt(PROMPT_VERSION, question, chunks, budget)
+    if not sent_chunks:
+        return AskResponse(answer=ABSTAIN_ANSWER, answered=False, citations=[])
     messages = [user_message(prompt.user)]
 
     def ask() -> Message:

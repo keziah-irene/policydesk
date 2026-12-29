@@ -12,18 +12,38 @@ from anthropic import APIError
 from anthropic.types import ToolParam
 
 from app import answers, conversation
-from app.config import ConfigError
+from app.config import PROJECT_ROOT, ConfigError
 from app.documents import DocumentCatalogue
 from app.llm import ask_claude, estimate_cost, get_settings, user_message
-from app.main import CATALOGUE_PATH, load_sample_chunks
+from app.main import CATALOGUE_PATH
+from app.models import Chunk
 from app.prompt_loader import build_prompt
 from eval.common import save_results
 
+# A fixed policy, so the results do not depend on the search.
+SAMPLE_POLICY_PATH = PROJECT_ROOT / "data" / "samples" / "leave_policy_2026.txt"
+SAMPLE_DOC_ID = "DOC-002"
 QUESTIONS = ["How many unused leave days can I carry over?", "How many sick days do I get?"]
 PROMPTS: list[tuple[str, str, list[ToolParam] | None]] = [
     ("/ask", answers.PROMPT_VERSION, [answers.SUBMIT_ANSWER_TOOL]),
     ("/ask/stream", conversation.PROMPT_VERSION, None),
 ]
+
+
+def load_sample_chunks(catalogue: DocumentCatalogue) -> list[Chunk]:
+    """Return the sample leave policy as a single chunk."""
+    document = catalogue.get(SAMPLE_DOC_ID)
+    return [
+        Chunk(
+            chunk_id=f"{SAMPLE_DOC_ID}-1",
+            doc_id=SAMPLE_DOC_ID,
+            section="Whole policy",
+            text=SAMPLE_POLICY_PATH.read_text(encoding="utf-8"),
+            department=document.department,
+            status=document.status,
+            effective_date=document.effective_date,
+        )
+    ]
 
 
 def run_prompts() -> list[dict[str, Any]]:

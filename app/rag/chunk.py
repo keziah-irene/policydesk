@@ -3,6 +3,7 @@
 Run from the project root to read the chunks: python -m app.rag.chunk [doc_id]
 """
 
+import asyncio
 import re
 import sys
 from pathlib import Path
@@ -15,6 +16,8 @@ from app.rag.parse import parse_document
 CATALOGUE_PATH = PROJECT_ROOT / "data" / "documents.csv"
 CHUNK_WORDS = 300
 OVERLAP_WORDS = 50
+# Most policies parsed at the same time.
+PARSE_LIMIT = 4
 
 
 def split_words(text: str, size: int = CHUNK_WORDS, overlap: int = OVERLAP_WORDS) -> list[str]:
@@ -64,9 +67,17 @@ def chunk_document(document: Document) -> list[Chunk]:
     ]
 
 
-def chunk_catalogue(catalogue: DocumentCatalogue) -> list[Chunk]:
-    """Chunk every policy in the catalogue."""
-    chunks = [chunk for document in catalogue.list() for chunk in chunk_document(document)]
+async def chunk_catalogue(catalogue: DocumentCatalogue) -> list[Chunk]:
+    """Chunk every policy in the catalogue, a few at a time, in catalogue order."""
+    limit = asyncio.Semaphore(PARSE_LIMIT)
+
+    async def chunk_one(document: Document) -> list[Chunk]:
+        async with limit:
+            # Parsing blocks, so it runs in a worker thread.
+            return await asyncio.to_thread(chunk_document, document)
+
+    groups = await asyncio.gather(*map(chunk_one, catalogue.list()))
+    chunks = [chunk for group in groups for chunk in group]
     ids = [chunk.chunk_id for chunk in chunks]
     repeated = {chunk_id for chunk_id in ids if ids.count(chunk_id) > 1}
     if repeated:
@@ -76,7 +87,7 @@ def chunk_catalogue(catalogue: DocumentCatalogue) -> list[Chunk]:
 
 def main() -> None:
     catalogue = DocumentCatalogue.load(CATALOGUE_PATH)
-    chunks = chunk_catalogue(catalogue)
+    chunks = asyncio.run(chunk_catalogue(catalogue))
     if len(sys.argv) > 1:
         chunks = [chunk for chunk in chunks if chunk.doc_id == sys.argv[1]]
         if not chunks:

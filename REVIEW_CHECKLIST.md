@@ -4,9 +4,9 @@ Tick an item only after it has been checked by a person.
 
 ## Requirements
 
-- [ ] **US1:** `/ask` returns 200 with a response that validates against `AskResponse`.
-- [ ] **US2:** Every answered response has at least one citation, and each cited chunk was actually retrieved.
-- [ ] **US3:** When the policies do not cover a question, `answered` is false, `citations` is empty and nothing is invented.
+- [x] **US1:** `/ask` returns 200 with a response that validates against `AskResponse`.
+- [x] **US2:** Every answered response has at least one citation, and each cited chunk was actually retrieved.
+- [x] **US3:** When the policies do not cover a question, `answered` is false, `citations` is empty and nothing is invented.
 - [ ] **US4:** Superseded documents are excluded unless the request asks for them.
 - [ ] **US5:** `/documents` returns cleaned records and filters by department.
 - [ ] **US6:** One command runs the evaluation and writes a results file.
@@ -110,10 +110,10 @@ Tick an item only after it has been checked by a person.
 - [x] **10.1** `retrieve(question, k=5)` works, and `assemble_prompt` labels each chunk with its ID.
 - [x] **10.2** Chunks are added in rank order and stop before the context budget in tokens is exceeded.
 - [x] **10.3** Answers must include chunk IDs, and any ID that was not retrieved is rejected.
-- [ ] **10.4** The service abstains before the Claude call if nothing relevant is retrieved, and the prompt tells the model to abstain if the context is insufficient.
-- [ ] **10.5** Ingestion is async with small batches and a concurrency limit, and blocking parsing runs in worker threads.
-- [ ] **10.6** Retrieval is connected to `/ask` and `/ask/stream`.
-- [ ] **Done when:** US1, US2 and US3 pass when checked by hand.
+- [x] **10.4** The service abstains before the Claude call if nothing relevant is retrieved, and the prompt tells the model to abstain if the context is insufficient.
+- [x] **10.5** Ingestion is async with small batches and a concurrency limit, and blocking parsing runs in worker threads.
+- [x] **10.6** Retrieval is connected to `/ask` and `/ask/stream`.
+- [x] **Done when:** US1, US2 and US3 pass when checked by hand.
 
 ### Step 11. Golden set and retrieval metrics
 
