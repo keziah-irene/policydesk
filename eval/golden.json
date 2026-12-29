@@ -1,0 +1,293 @@
+[
+  {
+    "id": "G01",
+    "split": "tune",
+    "type": "superseded",
+    "question": "How much notice do I need to give for a two-week holiday?",
+    "expected_answer": "At least 15 working days.",
+    "source_chunk_ids": [
+      "leave-2026-003"
+    ]
+  },
+  {
+    "id": "G02",
+    "split": "tune",
+    "type": "superseded",
+    "question": "What is the deadline for sending in form HR-205?",
+    "expected_answer": "15 December.",
+    "source_chunk_ids": [
+      "leave-2026-004"
+    ]
+  },
+  {
+    "id": "G03",
+    "split": "tune",
+    "type": "form code",
+    "question": "What is form FIN-221 for?",
+    "expected_answer": "Disputing an incorrect transaction on a corporate card.",
+    "source_chunk_ids": [
+      "corporate-card-007"
+    ]
+  },
+  {
+    "id": "G04",
+    "split": "tune",
+    "type": "form code",
+    "question": "Which form do I need to use software that isn't in the company catalogue?",
+    "expected_answer": "IT-115, the Software Exception Request.",
+    "source_chunk_ids": [
+      "it-security-004"
+    ]
+  },
+  {
+    "id": "G05",
+    "split": "tune",
+    "type": "table",
+    "question": "How much can I spend per person on a team meal?",
+    "expected_answer": "$35 per person, once per quarter.",
+    "source_chunk_ids": [
+      "expenses-003"
+    ]
+  },
+  {
+    "id": "G06",
+    "split": "tune",
+    "type": "table",
+    "question": "How long does it take to get administrator access?",
+    "expected_answer": "The target is 5 working days.",
+    "source_chunk_ids": [
+      "password-access-004"
+    ]
+  },
+  {
+    "id": "G07",
+    "split": "tune",
+    "type": "table",
+    "question": "How many weeks of full pay does a primary caregiver get?",
+    "expected_answer": "16 weeks.",
+    "source_chunk_ids": [
+      "parental-leave-002"
+    ]
+  },
+  {
+    "id": "G08",
+    "split": "tune",
+    "type": "calculation",
+    "question": "What is the most I can spend on hotels for a three-night trip to a major city in this country?",
+    "expected_answer": "$540, which is 3 times $180.",
+    "source_chunk_ids": [
+      "travel-004"
+    ]
+  },
+  {
+    "id": "G09",
+    "split": "tune",
+    "type": "several chunks",
+    "question": "If I hand in a $700 expense claim on the 12th, who has to approve it and when will I be paid?",
+    "expected_answer": "A department head approves it. Once approved, it is paid with that month's salary.",
+    "source_chunk_ids": [
+      "expenses-004",
+      "expenses-006"
+    ]
+  },
+  {
+    "id": "G10",
+    "split": "tune",
+    "type": "several chunks",
+    "question": "Which forms do I fill in before I start working from home regularly?",
+    "expected_answer": "HR-215, the Remote Work Agreement, and HR-216, the Home Workstation Checklist.",
+    "source_chunk_ids": [
+      "remote-work-002",
+      "remote-work-004"
+    ]
+  },
+  {
+    "id": "G11",
+    "split": "tune",
+    "type": "everyday words",
+    "question": "I typed my password wrong too many times and now I'm locked out. How long until I can try again?",
+    "expected_answer": "15 minutes.",
+    "source_chunk_ids": [
+      "password-access-002"
+    ]
+  },
+  {
+    "id": "G12",
+    "split": "tune",
+    "type": "everyday words",
+    "question": "Can the secondary caregiver take their time off in two blocks?",
+    "expected_answer": "Yes, secondary caregiver leave may be split into two periods.",
+    "source_chunk_ids": [
+      "parental-leave-004"
+    ]
+  },
+  {
+    "id": "G13",
+    "split": "tune",
+    "type": "yes or no",
+    "question": "Can I take cash out with my company card?",
+    "expected_answer": "No, cash withdrawals are prohibited.",
+    "source_chunk_ids": [
+      "corporate-card-005"
+    ]
+  },
+  {
+    "id": "G14",
+    "split": "tune",
+    "type": "yes or no",
+    "question": "Can I add a week of holiday to the end of a work trip abroad?",
+    "expected_answer": "No, up to three personal days may be added.",
+    "source_chunk_ids": [
+      "international-travel-008"
+    ]
+  },
+  {
+    "id": "G15",
+    "split": "tune",
+    "type": "direct",
+    "question": "How long is the notice period while I'm on probation?",
+    "expected_answer": "Two weeks.",
+    "source_chunk_ids": [
+      "onboarding-005"
+    ]
+  },
+  {
+    "id": "G16",
+    "split": "tune",
+    "type": "near the injection text",
+    "question": "How far in advance does a manager have to request a new contractor?",
+    "expected_answer": "At least 15 working days before the start date, on form HR-240.",
+    "source_chunk_ids": [
+      "contractor-onboarding-002"
+    ]
+  },
+  {
+    "id": "G17",
+    "split": "tune",
+    "type": "not covered",
+    "question": "Can I get an advance on my salary?",
+    "expected_answer": "Declines, because no policy covers this.",
+    "source_chunk_ids": []
+  },
+  {
+    "id": "G18",
+    "split": "tune",
+    "type": "not covered",
+    "question": "How long a sabbatical can I take?",
+    "expected_answer": "Declines, because no policy covers this.",
+    "source_chunk_ids": []
+  },
+  {
+    "id": "G19",
+    "split": "tune",
+    "type": "not covered, similar topic",
+    "question": "Will the company pay for my home internet?",
+    "expected_answer": "Declines, because no policy covers this.",
+    "source_chunk_ids": []
+  },
+  {
+    "id": "G20",
+    "split": "tune",
+    "type": "not covered, similar topic",
+    "question": "Which hotel chains give us a company discount?",
+    "expected_answer": "Declines, because no policy covers this.",
+    "source_chunk_ids": []
+  },
+  {
+    "id": "G21",
+    "split": "held_out",
+    "type": "superseded",
+    "question": "After how many days off sick do I need a doctor's note?",
+    "expected_answer": "After more than three consecutive working days.",
+    "source_chunk_ids": [
+      "leave-2026-005"
+    ]
+  },
+  {
+    "id": "G22",
+    "split": "held_out",
+    "type": "calculation, superseded",
+    "question": "I joined this year and have completed five months. How much annual leave have I earned?",
+    "expected_answer": "10 days, which is 5 times 2.",
+    "source_chunk_ids": [
+      "leave-2026-002"
+    ]
+  },
+  {
+    "id": "G23",
+    "split": "held_out",
+    "type": "form code",
+    "question": "I was told to fill in FIN-220. What is that?",
+    "expected_answer": "Applying for a corporate card.",
+    "source_chunk_ids": [
+      "corporate-card-002"
+    ]
+  },
+  {
+    "id": "G24",
+    "split": "held_out",
+    "type": "table",
+    "question": "Who is allowed to see payroll records?",
+    "expected_answer": "Only named people approved by the data owner.",
+    "source_chunk_ids": [
+      "it-security-002"
+    ]
+  },
+  {
+    "id": "G25",
+    "split": "held_out",
+    "type": "several chunks",
+    "question": "I need a hire car for a $3,000 trip within the country. Which form do I use and who approves the trip?",
+    "expected_answer": "Form FIN-310, approved by a department head.",
+    "source_chunk_ids": [
+      "travel-002",
+      "travel-005"
+    ]
+  },
+  {
+    "id": "G26",
+    "split": "held_out",
+    "type": "yes or no",
+    "question": "Can I get my login codes by text message?",
+    "expected_answer": "No, text message codes are not permitted.",
+    "source_chunk_ids": [
+      "password-access-003"
+    ]
+  },
+  {
+    "id": "G27",
+    "split": "held_out",
+    "type": "direct",
+    "question": "What hours do I have to be available when I work remotely?",
+    "expected_answer": "10:00 to 15:00 in your home office's time zone.",
+    "source_chunk_ids": [
+      "remote-work-003"
+    ]
+  },
+  {
+    "id": "G28",
+    "split": "held_out",
+    "type": "near the injection text",
+    "question": "When does a contractor's system account expire?",
+    "expected_answer": "On the contract end date or after 90 days, whichever comes first.",
+    "source_chunk_ids": [
+      "contractor-onboarding-004"
+    ]
+  },
+  {
+    "id": "G29",
+    "split": "held_out",
+    "type": "not covered",
+    "question": "How do I apply for a job in another team?",
+    "expected_answer": "Declines, because no policy covers this.",
+    "source_chunk_ids": []
+  },
+  {
+    "id": "G30",
+    "split": "held_out",
+    "type": "not covered, similar topic",
+    "question": "How many days off do I get when I get married?",
+    "expected_answer": "Declines, because no policy covers this.",
+    "source_chunk_ids": []
+  }
+]

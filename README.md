@@ -13,7 +13,7 @@ It is a small-scale rehearsal for the Enterprise Knowledge Assistant capstone.
 | Setup | Folder structure, requirements, synthetic data | Complete |
 | A (Steps 1 to 4) | Python, API and testing | Complete |
 | B (Steps 5 to 8) | Claude API, prompting and structured outputs | Complete |
-| C (Steps 9 to 13) | RAG build and evaluation | Step 10 complete |
+| C (Steps 9 to 13) | RAG build and evaluation | Step 11 in progress |
 
 [REVIEW_CHECKLIST.md](REVIEW_CHECKLIST.md) lists every task and acceptance check.
 
@@ -89,6 +89,7 @@ policydesk/
     summary_settings.json  # paths for the summary
   eval/
     golden.json        # 30 golden questions
+    golden.py          # loads the tuning or held-out questions
     run_eval.py        # evaluation script
     common.py          # helpers shared by the experiments
     variation.py       # repeats one question to compare the answers
@@ -107,7 +108,7 @@ policydesk/
   README.md
 ```
 
-`golden.json` and `run_eval.py` are empty placeholders for now.
+`run_eval.py` is an empty placeholder for now.
 
 ## Synthetic data
 
@@ -259,7 +260,18 @@ The full answers are in [compare_prompts.json](eval/results/compare_prompts.json
 
 ## Evaluation
 
-The golden set will hold 30 questions: 20 for tuning and 10 held out until the end.
+The golden set in [golden.json](eval/golden.json) has 30 questions, each with an expected answer and the chunks that hold it:
+
+| | Answerable | Not covered | Total |
+|---|---|---|---|
+| Tuning | 16 | 4 | 20 |
+| Held out until the end | 8 | 2 | 10 |
+
+- **Coverage:** all 11 current policies have at least one question. The 2024 leave policy is never a correct source, because it is superseded.
+- **Types:** direct questions, form codes, tables, calculations, facts from several chunks, everyday wording, and facts that differ between the 2024 and 2026 policies.
+- **No leaks:** a test checks that no golden question appears in a prompt or an earlier experiment.
+- **Written before searching:** the questions come from the policy text, and were not chosen by how well the search handles them.
+- **Held-out questions:** the loader returns the tuning questions unless the held-out ones are asked for by name.
 
 | Measure | Target | Result |
 |---------|--------|--------|
