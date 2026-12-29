@@ -140,9 +140,9 @@ Tick an item only after it has been checked by a person.
 - [ ] **13.2** A person labelled 15 answers before seeing the judge's scores, and the judge was refined until at least 12 of 15 agreed.
 - [x] **13.3** The judge was checked for bias, such as favouring longer answers, and the findings were noted.
 - [x] **13.4** Every claim in an answered response is supported by a cited chunk.
-- [ ] **13.5** Each failure is classified as retrieval or generation, and the larger group was fixed first.
-- [ ] **13.6** Three fixed failures became regression tests with mocked model responses.
-- [ ] **13.7** Structured logging is finished, settings are in configuration, and the RAG section of the README is complete.
+- [x] **13.5** Each failure is classified as retrieval or generation, and the larger group was fixed first.
+- [x] **13.6** Three fixed failures became regression tests with mocked model responses.
+- [x] **13.7** Structured logging is finished, settings are in configuration, and the RAG section of the README is complete.
 - [x] **13.8** The held-out set was run once, and the result is reported as it stands.
 - [x] **Done when:** Results are reported against every target, and each miss has a cause and a proposed fix.
 
@@ -174,6 +174,6 @@ Use these checks on every AI-generated module before accepting it.
 | `app/holidays.py` | Outdated syntax | Passed: v4 is the current API version, and all tests pass with deprecation warnings treated as errors | None |
 | `app/holidays.py` | Missed edge cases | **Finding 1:** a slow server was accepted after 11.5 seconds, because httpx applies its 5-second limit to each network step | Fixed: `asyncio.timeout` stops each attempt at 5 seconds |
 | `app/holidays.py` | Missed edge cases | **Finding 2:** the API covers only some years (2025 to 2031 when checked), so valid-looking years such as 2000 returned 502 | Fixed: a year the API rejects now returns 422 |
-| `app/holidays.py` | Insecure patterns | **Finding 3:** the reason for a failed call is not logged, so problems would be hard to trace; inputs are validated and errors show no private details | Open: add with structured logging in Step 13 |
+| `app/holidays.py` | Insecure patterns | **Finding 3:** the reason for a failed call is not logged, so problems would be hard to trace; inputs are validated and errors show no private details | Fixed: each failed attempt and the final reason are logged, without the reply's content |
 | `app/holidays.py` | Hardcoded secrets | Passed: no keys found in the module or Git history, and `.env` is ignored | None |
 | `app/holidays.py` | Missing tests | Passed: six deliberate breaks each made at least one test fail; findings 1 and 2 had no tests | Tests added for both |
