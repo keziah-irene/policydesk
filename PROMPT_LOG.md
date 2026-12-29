@@ -12,5 +12,5 @@
 | 8 | 2026-12-29 | Add `.gitignore` and a blank `.env.example` | Both files | None | Keeps secrets and `venv/` out of Git |
 | 9 | 2026-12-29 | Commit the setup to `main` | First commit, with `.gitattributes` added | Git's default text handling of PDFs | Line-ending changes could corrupt them |
 | 10 | 2026-12-29 | Start Step 1 on `feature/python-core` | `scripts/catalogue_summary.py`, settings, sample policy and tests | Ruff's suggestion to raise `TypeError` | Bad file content is a `ValueError`; reason noted in the code |
-| 11 | 2026-12-29 | Explain `load_catalogue` line by line | Explanation, to be checked in the debugger | None | Review pending |
-| 12 | 2026-12-29 | Introduce a `KeyError` bug, trace it and fix it | Fix using `counts.get(department, 0)` | First debugger run | Its breakpoint was not set, so it was repeated with `pdb` |
+| 11 | 2026-12-29 | Explain `load_catalogue` line by line | Explanation, after checking it | None | Review completed |
+| 12 | 2026-12-29 | Introduce a `KeyError` bug, trace it and fix it | Fix using `counts.get(department, 0)` | First debugger run | Its breakpoint was not set, so it was repeated with `pdb`, then in the VS Code debugger |

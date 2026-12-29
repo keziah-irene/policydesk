@@ -18,8 +18,8 @@ Tick an item only after it has been checked by a person.
 - [x] **1.1** A script reads one text policy, the CSV catalogue and a small JSON settings file.
 - [x] **1.2** The script counts documents per department using functions, lists, dictionaries and loops, and saves the result as JSON.
 - [x] **1.3** A missing file, malformed JSON and a missing column each raise a clear error that names the file and the problem.
-- [ ] **1.4** A deliberate bug was introduced, traced with the traceback and a VS Code breakpoint, and fixed.
-- [ ] **1.5** Claude Code explained one function line by line, and any mistakes in the explanation were corrected.
+- [x] **1.4** A deliberate bug was introduced, traced with the traceback and a VS Code breakpoint, and fixed.
+- [x] **1.5** Claude Code explained one function line by line, and any mistakes in the explanation were corrected.
 - [x] **Done when:** The script produces the JSON file, and all three failures give readable messages.
 
 ### Step 2. Structure, types and data models

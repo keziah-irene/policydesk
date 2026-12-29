@@ -11,7 +11,7 @@ Setup is complete, but **the API is not built yet**.
 | Part | Scope | Status |
 |------|-------|--------|
 | Setup | Folder structure, requirements, synthetic data | Complete |
-| A (Steps 1 to 4) | Python, API and testing | Step 1 in progress |
+| A (Steps 1 to 4) | Python, API and testing | Step 1 complete |
 | B (Steps 5 to 8) | Claude API, prompting and structured outputs | Not started |
 | C (Steps 9 to 13) | RAG build and evaluation | Not started |
 
