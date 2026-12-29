@@ -4,7 +4,11 @@ from collections.abc import Callable
 import httpx
 import pytest
 
-from app.holidays import HolidayServiceError, fetch_public_holidays
+from app.holidays import (
+    HolidayServiceError,
+    UnsupportedYearError,
+    fetch_public_holidays,
+)
 from app.models import Holiday
 
 GOOD_FRIDAY = {
@@ -52,6 +56,29 @@ def test_each_attempt_has_a_five_second_timeout(waits: list[float]) -> None:
         return httpx.Response(200, json=[GOOD_FRIDAY])
 
     assert [holiday.name for holiday in fetch(handler)] == ["Good Friday"]
+    assert waits == []
+
+
+def test_slow_reply_is_stopped_at_the_time_limit(
+    waits: list[float], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    async def never_finish(request: httpx.Request) -> httpx.Response:
+        await asyncio.Event().wait()
+        raise AssertionError("unreachable")
+
+    async def run() -> None:
+        async with httpx.AsyncClient(transport=httpx.MockTransport(never_finish)) as client:
+            await fetch_public_holidays(client, "GB", 2026)
+
+    monkeypatch.setattr("app.holidays.TIMEOUT_SECONDS", 0.01)
+    with pytest.raises(HolidayServiceError, match="timed out"):
+        asyncio.run(asyncio.wait_for(run(), timeout=5))
+    assert waits == [0.5, 1.0, 2.0]
+
+
+def test_year_rejected_by_the_api_is_reported(waits: list[float]) -> None:
+    with pytest.raises(UnsupportedYearError, match="does not cover 2026"):
+        fetch(lambda request: httpx.Response(400))
     assert waits == []
 
 

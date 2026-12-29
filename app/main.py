@@ -9,7 +9,11 @@ from fastapi import Depends, FastAPI, HTTPException, Path, Request
 
 from app.config import PROJECT_ROOT, load_settings
 from app.documents import DocumentCatalogue
-from app.holidays import HolidayServiceError, fetch_public_holidays
+from app.holidays import (
+    HolidayServiceError,
+    UnsupportedYearError,
+    fetch_public_holidays,
+)
 from app.models import AskRequest, AskResponse, Document, Holiday
 
 CATALOGUE_PATH = PROJECT_ROOT / "data" / "documents.csv"
@@ -70,6 +74,8 @@ async def list_holidays(
     """List a country's public holidays for one year."""
     try:
         return await fetch_public_holidays(client, country, year)
+    except UnsupportedYearError as error:
+        raise HTTPException(status_code=422, detail=str(error)) from error
     except HolidayServiceError as error:
         raise HTTPException(status_code=502, detail=str(error)) from error
 
