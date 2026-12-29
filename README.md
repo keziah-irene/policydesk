@@ -13,7 +13,7 @@ It is a small-scale rehearsal for the Enterprise Knowledge Assistant capstone.
 | Setup | Folder structure, requirements, synthetic data | Complete |
 | A (Steps 1 to 4) | Python, API and testing | Complete |
 | B (Steps 5 to 8) | Claude API, prompting and structured outputs | Complete |
-| C (Steps 9 to 13) | RAG build and evaluation | Step 13 in progress |
+| C (Steps 9 to 13) | RAG build and evaluation | Complete, with one target missed: [human and judge agreement](#final-results) |
 
 [REVIEW_CHECKLIST.md](REVIEW_CHECKLIST.md) lists every task and acceptance check.
 
@@ -96,6 +96,7 @@ Questions, answers and policy text are not logged. Uvicorn's own lines keep thei
 | Answer the tuning questions (paid calls) | `python -m eval.run_answers` | Now |
 | Label 15 answers by hand (free) | `python -m eval.label` | Now |
 | Judge the answers with Claude (paid calls) | `python -m eval.run_judge agreement`, `bias` or `answers` | Now |
+| Run the held-out questions once and report every target (paid calls, or free with `--show`) | `python -m eval.run_final` | Now |
 | Find failures with harder practice questions (paid calls, or free with `--show`) | `python -m eval.run_practice` | Now |
 
 ## Project structure
@@ -125,13 +126,14 @@ policydesk/
   eval/
     golden.json        # 30 golden questions
     golden.py          # loads the tuning or held-out questions
-    run_answers.py     # answers the golden questions the way /ask does
+    run_answers.py     # answers the tuning questions the way /ask does
     label.py           # lets a person label 15 answers
     judge.py           # asks Claude whether an answer is faithful and relevant
     run_judge.py       # runs the judge and compares it with the labels
     judge_cases.json   # answers written to test the judge
     practice.json      # 20 harder questions for finding failures
     run_practice.py    # answers, judges and classifies them
+    run_final.py       # runs the held-out questions once and reports the targets
     run_eval.py        # measures the search on the golden questions
     common.py          # helpers shared by the experiments
     variation.py       # repeats one question to compare the answers
@@ -326,12 +328,21 @@ The golden set in [golden.json](eval/golden.json) has 30 questions, each with an
 - **Written before searching:** the questions come from the policy text, and were not chosen by how well the search handles them.
 - **Held-out questions:** the loader returns the tuning questions unless the held-out ones are asked for by name.
 
-| Measure | Target | Result |
-|---------|--------|--------|
-| Recall@5 | At least 0.85 | 1.000 on the tuning questions. Held-out questions not run yet |
-| Faithful answers | At least 90% | 16 of 16 on the tuning questions. Held-out questions not run yet |
-| Unanswerable questions correctly declined, all 30 questions | At least 5 of 6 | 4 of 4 on the tuning questions. Held-out questions not run yet |
-| Human and judge agreement | At least 12 of 15 | **9 of 15, not met** |
+### Final results
+
+The held-out questions were run once, on 2026-12-29, with `python -m eval.run_final`. The results are in [final.json](eval/results/final.json).
+
+| Measure | Target | Held out | Tuning | Met |
+|---|---|---|---|---|
+| Recall@5 | At least 0.85 | 1.000 | 1.000 | Yes |
+| Faithful answers | At least 90% | 8 of 8 | 16 of 16 | Yes |
+| Questions no policy covers, correctly declined | At least 5 of 6 in total | 2 of 2 | 4 of 4 | Yes |
+| Human and judge agreement | At least 12 of 15 | | 9 of 15 | **No** |
+
+- **The miss:** the human labels passed 6 answers that contain deliberate mistakes, and the judge failed all 6. The proposed fix is a new set of 15 answers, labelled before anyone sees the scores. More detail is in [Answer quality](#answer-quality).
+- **What it means for faithfulness:** those scores come from a judge that has not been shown to agree with a person. Claude Code also compared the 8 held-out answers with the cited text and the expected answers and found no mistakes, but that is not a human check.
+- **What this run does not show:** every needed chunk ranked in the top three, so these questions would also have passed with 5 chunks. They show that sending 12 did no harm, not that it is needed. Only the practice questions show that.
+- **Small sample:** with 8 answers, one mistake would have brought faithfulness down to 88%, below the target.
 
 ### Search baseline
 
@@ -428,14 +439,14 @@ The tuning answers had no failures, so 20 harder questions were written in [prac
 - **Fix:** retrieval was the larger group, so it was fixed first, by raising `SEARCH_RESULTS` from 5 to 12. All 12 chunks fit the token budget in every question tested. This adds about $0.09 per 1,000 questions and almost no search time.
 - **Other options measured:** keyword search found less, searching for each part of the question lost chunks for the tuning questions, and re-ranking added about a second and still missed P01.
 - **The judge missed all three failures.** It sees only the cited chunks, so it cannot know that another chunk holds the answer. The failures were found by comparing the chunks retrieved with the chunks needed.
-- **Limits:** 12 was chosen with these same questions, so the held-out run is the fair test. The 16 tuning answers were run again with 12 chunks: all were still faithful and relevant, and the 4 questions no policy covers were still declined. Each question was asked once.
+- **Limits:** 12 was chosen with these same questions, and the held-out questions were too easy to test it. The 16 tuning answers were run again with 12 chunks: all were still faithful and relevant, and the 4 questions no policy covers were still declined. Each question was asked once.
 
 [test_regressions.py](tests/test_regressions.py) replays the three fixed failures with mocked Claude replies.
 
 ## Known limits
 
 - `/ask/stream` always searches all current policies. Only `/ask` has the `department` and `include_superseded` options.
-- Answer quality has only been measured on the tuning questions, and the judge missed its agreement target (9 of 15).
+- The judge missed its agreement target (9 of 15), and it cannot notice when a needed chunk was not found.
 - The holiday API has no data for some countries, including India, and covers only a few years (2025 to 2031 when checked).
 - Package versions are not pinned, so installs may differ over time.
 - The corpus is small and synthetic, so results may not carry over to real policy documents.

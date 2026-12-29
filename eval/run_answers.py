@@ -1,10 +1,9 @@
-"""Answer the golden questions the way /ask does, and save the answers (Step 13).
+"""Answer the tuning questions the way /ask does, and save the answers (Step 13).
 
 Run from the project root: python -m eval.run_answers
-This makes about 20 paid Claude calls. --held-out is only for the final run.
+This makes about 20 paid Claude calls. The held-out questions are run by eval.run_final.
 """
 
-import argparse
 import sys
 import time
 from collections.abc import Iterator
@@ -20,7 +19,7 @@ from app.llm import get_client, get_settings
 from app.rag.chunk import CATALOGUE_PATH
 from app.rag.retrieve import EmptyIndexError, prepare_search, retrieve
 from eval.common import allow_any_text, save_results
-from eval.golden import GoldenQuestion, Split, load_golden
+from eval.golden import GoldenQuestion, load_golden
 
 CALLS_AT_ONCE = 4
 
@@ -68,21 +67,16 @@ def answer_all(
 
 def main() -> None:
     allow_any_text()
-    parser = argparse.ArgumentParser(description="Answer the golden questions.")
-    parser.add_argument("--held-out", action="store_true", help="only for the final run")
-    split: Split = "held_out" if parser.parse_args().held_out else "tune"
-    filename = "answers_held_out.json" if split == "held_out" else "answers.json"
-
     records: list[dict[str, Any]] = []
     try:
         model = get_settings().claude_model
         get_client()  # Created once here, before the calls run side by side.
         prepare_search()
-        for record in answer_all(load_golden(split), DocumentCatalogue.load(CATALOGUE_PATH)):
+        for record in answer_all(load_golden(), DocumentCatalogue.load(CATALOGUE_PATH)):
             records.append(record)
             # Save after every answer, so an error does not lose the ones already paid for.
             path = save_results(
-                filename, {"model": model, "prompt": PROMPT_VERSION, "answers": records}
+                "answers.json", {"model": model, "prompt": PROMPT_VERSION, "answers": records}
             )
             print(f"{record['id']} {record['question']}\n    {record['answer'] or record['error']}")
     except (APIError, ConfigError, EmptyIndexError) as error:
