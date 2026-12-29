@@ -13,7 +13,7 @@ from app.rag.index import index_chunks, open_collection, search
 CHUNKS = chunk_catalogue(DocumentCatalogue.load(CATALOGUE_PATH))
 
 
-def fake_embed(texts: list[str]) -> list[list[float]]:
+def fake_embed(texts: list[str], allow_long: bool = False) -> list[list[float]]:
     """Compare texts by shared words, so tests do not need the real model."""
     vectors = []
     for text in texts:

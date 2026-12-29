@@ -107,9 +107,9 @@ Tick an item only after it has been checked by a person.
 
 ### Step 10. RAG pipeline
 
-- [ ] **10.1** `retrieve(question, k=5)` works, and `assemble_prompt` labels each chunk with its ID.
-- [ ] **10.2** Chunks are added in rank order and stop before the context budget in tokens is exceeded.
-- [ ] **10.3** Answers must include chunk IDs, and any ID that was not retrieved is rejected.
+- [x] **10.1** `retrieve(question, k=5)` works, and `assemble_prompt` labels each chunk with its ID.
+- [x] **10.2** Chunks are added in rank order and stop before the context budget in tokens is exceeded.
+- [x] **10.3** Answers must include chunk IDs, and any ID that was not retrieved is rejected.
 - [ ] **10.4** The service abstains before the Claude call if nothing relevant is retrieved, and the prompt tells the model to abstain if the context is insufficient.
 - [ ] **10.5** Ingestion is async with small batches and a concurrency limit, and blocking parsing runs in worker threads.
 - [ ] **10.6** Retrieval is connected to `/ask` and `/ask/stream`.

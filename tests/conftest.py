@@ -67,6 +67,7 @@ def mock_claude(monkeypatch: pytest.MonkeyPatch) -> MockClaude:
         monkeypatch.setattr(llm, "get_client", lambda: client)
         monkeypatch.setattr(llm, "get_settings", lambda: settings)
         monkeypatch.setattr("app.conversation.get_settings", lambda: settings)
+        monkeypatch.setattr("app.answers.get_settings", lambda: settings)
         return sent
 
     return set_replies

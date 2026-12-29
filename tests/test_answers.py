@@ -59,8 +59,9 @@ def test_tool_schema_matches_the_pydantic_model() -> None:
 
 
 def test_a_valid_answer_gets_its_titles_from_the_catalogue(
-    monkeypatch: pytest.MonkeyPatch,
+    monkeypatch: pytest.MonkeyPatch, mock_claude: MockClaude
 ) -> None:
+    mock_claude()  # for its settings
     sent: dict[str, Any] = {}
 
     def fake_ask(
@@ -166,6 +167,18 @@ def test_an_invalid_answer_is_repaired_once(
     assert [block["type"] for block in reply["content"]] == [b.type for b in invalid.content]
     assert problem in json.dumps(repair)
     assert [b["tool_use_id"] for b in repair["content"] if b["type"] == "tool_result"] == results
+
+
+def test_a_chunk_left_out_by_the_budget_cannot_be_cited(mock_claude: MockClaude) -> None:
+    # DOC-008-1 was retrieved, but Claude never saw it.
+    cites_unseen = make_message(tool_call(VALID | {"chunk_ids": ["DOC-008-1"]}))
+    sent = mock_claude(
+        *as_responses(cites_unseen, make_message(tool_call(VALID))), context_token_budget=30
+    )
+    response = answer_question("How much leave?", CHUNKS, CATALOGUE)
+    assert [citation.chunk_id for citation in response.citations] == ["DOC-002-1"]
+    assert "DOC-008-1" not in json.dumps(sent[0])
+    assert "not in the context: DOC-008-1" in json.dumps(sent[1])
 
 
 def test_a_failed_repair_is_reported(mock_claude: MockClaude) -> None:

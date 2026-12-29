@@ -46,13 +46,17 @@ def get_model() -> "SentenceTransformer":
         return SentenceTransformer(EMBEDDING_MODEL, device="cpu")  # downloads it
 
 
-def embed(texts: list[str]) -> list[list[float]]:
-    """Turn each text into a vector that represents its meaning."""
+def embed(texts: list[str], allow_long: bool = False) -> list[list[float]]:
+    """Turn each text into a vector that represents its meaning.
+
+    The model ignores the end of a long text, so that is an error unless allow_long is set.
+    """
     model = get_model()
     limit = model.get_max_seq_length()
     for text in texts:
-        # The model silently ignores the end of a text that is too long.
-        if limit and len(model.tokenizer(text, verbose=False)["input_ids"]) > limit:
+        if allow_long or not limit:
+            break
+        if len(model.tokenizer(text, verbose=False)["input_ids"]) > limit:
             raise ValueError(f"text is too long for the embedding model: {text[:60]!r}")
     vectors: list[list[float]] = model.encode(texts, normalize_embeddings=True).tolist()
     return vectors
@@ -90,7 +94,8 @@ def index_chunks(collection: chromadb.Collection, chunks: list[Chunk]) -> None:
 def search(collection: chromadb.Collection, query: str, k: int = 5) -> list[SearchResult]:
     """Return the k chunks closest in meaning to the query, best first."""
     found = collection.query(
-        query_embeddings=embed([query]),  # type: ignore[arg-type]
+        # A long question can still be searched by its first 200 words or so.
+        query_embeddings=embed([query], allow_long=True),  # type: ignore[arg-type]
         n_results=k,
         include=["documents", "metadatas", "distances"],
     )

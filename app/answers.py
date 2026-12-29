@@ -6,9 +6,9 @@ from anthropic.types import Message, MessageParam, ToolParam, ToolResultBlockPar
 from pydantic import ValidationError
 
 from app.documents import DocumentCatalogue
-from app.llm import ask_claude, user_message
+from app.llm import ask_claude, get_settings, user_message
 from app.models import AskResponse, Chunk, Citation, SubmittedAnswer
-from app.prompt_loader import ABSTAIN_ANSWER, build_prompt
+from app.prompt_loader import ABSTAIN_ANSWER, assemble_prompt
 
 logger = logging.getLogger(__name__)
 
@@ -128,11 +128,13 @@ def repair_messages(message: Message, problem: str) -> list[MessageParam]:
 def answer_question(
     question: str, chunks: list[Chunk], catalogue: DocumentCatalogue
 ) -> AskResponse:
-    """Ask Claude about the supplied chunks and return a checked answer.
+    """Ask Claude about the chunks, best first, and return a checked answer.
 
+    Only the chunks that fit the context budget are sent, and only those can be cited.
     An invalid answer gets one repair attempt. Raises AnswerError if there is no valid answer.
     """
-    prompt = build_prompt(PROMPT_VERSION, chunks, question)
+    budget = get_settings().context_token_budget
+    prompt, sent_chunks = assemble_prompt(PROMPT_VERSION, question, chunks, budget)
     messages = [user_message(prompt.user)]
 
     def ask() -> Message:
@@ -145,12 +147,12 @@ def answer_question(
 
     message = ask()
     try:
-        return build_response(read_submission(message), chunks, catalogue)
+        return build_response(read_submission(message), sent_chunks, catalogue)
     except InvalidAnswerError as error:
         logger.warning("Invalid answer, asking for a repair: %s", error)
         messages += repair_messages(message, str(error))
     try:
-        return build_response(read_submission(ask()), chunks, catalogue)
+        return build_response(read_submission(ask()), sent_chunks, catalogue)
     except InvalidAnswerError as error:
         logger.warning("Invalid answer after the repair: %s", error)
         raise AnswerError("Claude's answer was still invalid after one repair attempt.") from error

@@ -13,7 +13,7 @@ It is a small-scale rehearsal for the Enterprise Knowledge Assistant capstone.
 | Setup | Folder structure, requirements, synthetic data | Complete |
 | A (Steps 1 to 4) | Python, API and testing | Complete |
 | B (Steps 5 to 8) | Claude API, prompting and structured outputs | Complete |
-| C (Steps 9 to 13) | RAG build and evaluation | Step 9 complete |
+| C (Steps 9 to 13) | RAG build and evaluation | Step 10 in progress |
 
 [REVIEW_CHECKLIST.md](REVIEW_CHECKLIST.md) lists every task and acceptance check.
 
@@ -54,6 +54,7 @@ The service needs `ANTHROPIC_API_KEY` and `CLAUDE_MODEL` in a `.env` file to sta
 | Check types | `mypy app` | Now |
 | Show the chunks made from the policies | `python -m app.rag.chunk [doc_id]` | Now |
 | Build or update the search index (downloads a small model once) | `python -m app.rag.index` | Now |
+| Show the chunks found for a question (free) | `python -m app.rag.retrieve "question"` | Now |
 | Run five test searches (free) | `python -m eval.similarity` | Now |
 | Start the API, with docs at `http://127.0.0.1:8000/docs` | `uvicorn app.main:app --reload` | Now |
 | Repeat one question to see how answers vary (paid calls) | `python -m eval.variation` | Now |
@@ -127,6 +128,7 @@ These come from the project brief and will be tested as each step is built.
 
 - **Validated answers:** Claude submits answers through a tool, and Pydantic validates them. Invalid output gets one repair attempt, then a 502 response.
 - **Checked citations:** any cited chunk that was not retrieved is rejected, and document titles come from the catalogue instead of the model.
+- **Context budget:** chunks are added best first, up to about `CONTEXT_TOKEN_BUDGET` tokens (2,000 by default). A chunk left out cannot be cited.
 - **Two chances to abstain:** the service declines before calling Claude if nothing relevant is retrieved, and the prompt tells Claude to decline if the context is insufficient.
 - **Current policies by default:** superseded documents are excluded unless the request asks for them.
 - **Context is data:** the system prompt tells Claude not to follow instructions found inside documents.

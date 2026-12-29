@@ -33,8 +33,8 @@ class Settings(BaseSettings):
     history_token_budget: int = Field(default=1000, gt=0)
     # Larger requests are rejected before they are sent.
     max_input_tokens: int = Field(default=8000, gt=0)
-    # Optional until Step 10.
-    context_token_budget: int | None = Field(default=None, gt=0)
+    # Policy text sent with each question. Lower-ranked chunks that do not fit are left out.
+    context_token_budget: int = Field(default=2000, gt=0)
 
 
 def load_settings(env_file: Path | None = ENV_FILE) -> Settings:

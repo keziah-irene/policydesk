@@ -7,7 +7,7 @@ from anthropic.types import MessageParam
 from app.answers import check_stop_reason
 from app.llm import estimate_tokens, get_settings, stream_claude, user_message
 from app.models import ChatMessage, Chunk
-from app.prompt_loader import build_prompt, remove_tags
+from app.prompt_loader import assemble_prompt, remove_tags
 
 PROMPT_VERSION = "chat_v1"
 
@@ -33,11 +33,14 @@ def recent_turns(history: list[ChatMessage], token_budget: int) -> list[ChatMess
 def stream_answer(messages: list[ChatMessage], chunks: list[Chunk]) -> Iterator[str]:
     """Yield the answer to the last message. Raises AnswerError if the reply is unusable."""
     *history, question = messages
-    prompt = build_prompt(PROMPT_VERSION, chunks, question.content)
+    settings = get_settings()
+    prompt, _ = assemble_prompt(
+        PROMPT_VERSION, question.content, chunks, settings.context_token_budget
+    )
     # Claude rejects empty messages, which removing our tags could leave behind.
     earlier = [
         (message.role, remove_tags(message.content) or "(empty)")
-        for message in recent_turns(history, get_settings().history_token_budget)
+        for message in recent_turns(history, settings.history_token_budget)
     ]
     conversation: list[MessageParam] = [
         user_message(text) if role == "user" else {"role": "assistant", "content": text}
