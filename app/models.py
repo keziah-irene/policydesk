@@ -2,9 +2,9 @@
 
 from dataclasses import dataclass
 from datetime import date
-from typing import Literal
+from typing import Literal, Self
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 Status = Literal["current", "superseded"]
 
@@ -40,6 +40,25 @@ class AskRequest(BaseModel):
     question: str = Field(min_length=3, max_length=500)
     department: str | None = None
     include_superseded: bool = False
+
+
+class SubmittedAnswer(BaseModel):
+    """What Claude sends to the submit_answer tool."""
+
+    # Strict, so a value of the wrong type is rejected instead of converted.
+    model_config = ConfigDict(strict=True, extra="forbid", str_strip_whitespace=True)
+
+    answer: str = Field(min_length=1)
+    answered: bool
+    chunk_ids: list[str]
+
+    @model_validator(mode="after")
+    def check_chunk_ids(self) -> Self:
+        if self.answered and not self.chunk_ids:
+            raise ValueError("chunk_ids needs at least one id when answered is true")
+        if not self.answered and self.chunk_ids:
+            raise ValueError("chunk_ids must be empty when answered is false")
+        return self
 
 
 class Citation(BaseModel):

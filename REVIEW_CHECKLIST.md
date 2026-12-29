@@ -74,8 +74,8 @@ Tick an item only after it has been checked by a person.
 
 ### Step 7. Structured outputs and validation
 
-- [ ] **7.1** The model must use a `submit_answer` tool whose input schema has `answer`, `answered` and `chunk_ids`.
-- [ ] **7.2** Pydantic validates the tool input, and Python builds `AskResponse` with document titles taken from the catalogue.
+- [x] **7.1** The model must use a `submit_answer` tool whose input schema has `answer`, `answered` and `chunk_ids`.
+- [x] **7.2** Pydantic validates the tool input, and Python builds `AskResponse` with document titles taken from the catalogue.
 - [ ] **7.3** Invalid output is sent back once with the validation error for repair, and a second failure returns 502 with a clear message.
 - [ ] **7.4** Refusals, empty responses and truncation are handled separately by checking the stop reason before parsing.
 - [ ] **7.5** Each failure path is tested with mocked responses.

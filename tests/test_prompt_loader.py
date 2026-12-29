@@ -5,7 +5,7 @@ from app.prompt_loader import ABSTAIN_ANSWER, build_prompt
 VERSIONS = ["answer_v1", "answer_v2", "answer_v3"]
 
 
-@pytest.mark.parametrize("version", VERSIONS)
+@pytest.mark.parametrize("version", [*VERSIONS, "answer_v4"])
 def test_system_and_user_parts_are_separate(version: str) -> None:
     prompt = build_prompt(version, "Leave is 24 days.", "How much leave?")
     assert prompt.user == (
