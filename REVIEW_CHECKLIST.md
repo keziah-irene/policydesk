@@ -136,10 +136,10 @@ Tick an item only after it has been checked by a person.
 
 ### Step 13. Faithfulness, hallucination and hardening
 
-- [ ] **13.1** A Claude judge scores each answer for faithfulness and relevance, and returns a structured pass or fail result with a reason.
+- [x] **13.1** A Claude judge scores each answer for faithfulness and relevance, and returns a structured pass or fail result with a reason.
 - [ ] **13.2** A person labelled 15 answers before seeing the judge's scores, and the judge was refined until at least 12 of 15 agreed.
-- [ ] **13.3** The judge was checked for bias, such as favouring longer answers, and the findings were noted.
-- [ ] **13.4** Every claim in an answered response is supported by a cited chunk.
+- [x] **13.3** The judge was checked for bias, such as favouring longer answers, and the findings were noted.
+- [x] **13.4** Every claim in an answered response is supported by a cited chunk.
 - [ ] **13.5** Each failure is classified as retrieval or generation, and the larger group was fixed first.
 - [ ] **13.6** Three fixed failures became regression tests with mocked model responses.
 - [ ] **13.7** Structured logging is finished, settings are in configuration, and the RAG section of the README is complete.
@@ -151,7 +151,7 @@ Tick an item only after it has been checked by a person.
 | Recall@5 | At least 0.85 | |
 | Faithful answers | At least 90% | |
 | Unanswerable questions correctly declined, all 30 questions | At least 5 of 6 | |
-| Human and judge agreement | At least 12 of 15 | |
+| Human and judge agreement | At least 12 of 15 | 9 of 15, not met. The judge caught all 6 altered answers, and the labels passed them |
 
 ## AI code review
 

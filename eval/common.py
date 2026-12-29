@@ -1,6 +1,8 @@
 """Helpers shared by the experiments."""
 
+import io
 import json
+import sys
 import time
 from pathlib import Path
 
@@ -39,6 +41,12 @@ def ask_and_measure(
 def has_facts(answer: object, facts: list[str]) -> bool:
     """Check that every fact appears. This is a rough check, so read the answers too."""
     return all(fact.lower() in str(answer).lower() for fact in facts)
+
+
+def allow_any_text() -> None:
+    """Print a question mark for a character the terminal cannot show, instead of failing."""
+    if isinstance(sys.stdout, io.TextIOWrapper):
+        sys.stdout.reconfigure(errors="replace")
 
 
 def save_results(filename: str, record: dict[str, object]) -> Path:

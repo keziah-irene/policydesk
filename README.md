@@ -13,7 +13,7 @@ It is a small-scale rehearsal for the Enterprise Knowledge Assistant capstone.
 | Setup | Folder structure, requirements, synthetic data | Complete |
 | A (Steps 1 to 4) | Python, API and testing | Complete |
 | B (Steps 5 to 8) | Claude API, prompting and structured outputs | Complete |
-| C (Steps 9 to 13) | RAG build and evaluation | Step 12 complete |
+| C (Steps 9 to 13) | RAG build and evaluation | Step 13 in progress |
 
 [REVIEW_CHECKLIST.md](REVIEW_CHECKLIST.md) lists every task and acceptance check.
 
@@ -63,6 +63,9 @@ The service needs `ANTHROPIC_API_KEY` and `CLAUDE_MODEL` in a `.env` file to sta
 | Compare the three prompt versions (paid calls) | `python -m eval.compare_prompts` | Now |
 | Try prompt caching (paid calls) | `python -m eval.caching` | Now |
 | Measure the search on the golden questions (free, except `rewrite` and `multi_query`) | `python -m eval.run_eval [experiment]` | Now |
+| Answer the tuning questions (paid calls) | `python -m eval.run_answers` | Now |
+| Label 15 answers by hand (free) | `python -m eval.label` | Now |
+| Judge the answers with Claude (paid calls) | `python -m eval.run_judge agreement`, `bias` or `answers` | Now |
 
 ## Project structure
 
@@ -90,6 +93,11 @@ policydesk/
   eval/
     golden.json        # 30 golden questions
     golden.py          # loads the tuning or held-out questions
+    run_answers.py     # answers the golden questions the way /ask does
+    label.py           # lets a person label 15 answers
+    judge.py           # asks Claude whether an answer is faithful and relevant
+    run_judge.py       # runs the judge and compares it with the labels
+    judge_cases.json   # answers written to test the judge
     run_eval.py        # measures the search on the golden questions
     common.py          # helpers shared by the experiments
     variation.py       # repeats one question to compare the answers
@@ -274,9 +282,9 @@ The golden set in [golden.json](eval/golden.json) has 30 questions, each with an
 | Measure | Target | Result |
 |---------|--------|--------|
 | Recall@5 | At least 0.85 | 1.000 on the tuning questions. Held-out questions not run yet |
-| Faithful answers | At least 90% | Not run yet |
-| Unanswerable questions correctly declined, all 30 questions | At least 5 of 6 | Not run yet |
-| Human and judge agreement | At least 12 of 15 | Not run yet |
+| Faithful answers | At least 90% | 16 of 16 on the tuning questions. Held-out questions not run yet |
+| Unanswerable questions correctly declined, all 30 questions | At least 5 of 6 | 4 of 4 on the tuning questions. Held-out questions not run yet |
+| Human and judge agreement | At least 12 of 15 | **9 of 15, not met** |
 
 ### Search baseline
 
@@ -330,10 +338,31 @@ MRR is measured on the top five chunks. The last two experiments also cost about
 
 **When to look again:** re-ranking is the first to try if the document set grows, if fewer chunks are sent, or if the Step 13 answers miss facts. Each experiment ran once on 16 questions, so small differences may be chance, and the two that use Claude can vary between runs. The results are in [eval/results/](eval/results/).
 
+### Answer quality
+
+A Claude judge (Haiku 5.5, `judge_v1`) checks each answer against the chunks it cites, and returns faithful, relevant, any unsupported claims and a reason.
+
+| Check | Result |
+|---|---|
+| Answers to the 16 answerable tuning questions | 16 faithful and 16 relevant |
+| Agreement with 15 human labels | 9 of 15. The target of 12 was not met |
+| Answers altered to contain a mistake | The judge failed all 6 |
+| Unaltered answers in the same set | The judge passed all 9 |
+
+**Agreement:** the human labels passed all 15 answers, including the 6 altered ones, and those 6 are the only disagreements. The judge was not refined, because matching these labels would mean accepting wrong answers. It was not labelled again either, so agreement with a person is still unproven. The proposed fix is a new set of 15 answers, labelled before anyone sees the scores.
+
+**Second check of the 16 answers:** Claude Code also compared every claim with the cited text and found no unsupported ones. This is not a human check.
+
+**Bias:** the judge scored short and long versions of 4 correct and 4 wrong answers.
+
+- **Length:** it passed every correct answer and failed every wrong one, so length did not change a result.
+- **Relevance:** it marked 3 of 4 long wrong answers as not relevant, but only 1 of 4 short ones. Its prompt says a wrong answer can still be relevant, so its relevance score is less reliable than its pass or fail result.
+- **Not tested:** the judge is the same model that wrote the answers, so it may favour its own style. The sample is also small.
+
 ## Known limits
 
 - `/ask/stream` always searches all current policies. Only `/ask` has the `department` and `include_superseded` options.
-- Answer quality has not been measured yet (Step 13).
+- Answer quality has only been measured on the tuning questions, and the judge missed its agreement target (9 of 15).
 - The holiday API has no data for some countries, including India, and covers only a few years (2025 to 2031 when checked).
 - Package versions are not pinned, so installs may differ over time.
 - The corpus is small and synthetic, so results may not carry over to real policy documents.

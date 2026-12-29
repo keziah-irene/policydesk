@@ -1,0 +1,254 @@
+{
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt": "judge_v1",
+  "summary": {
+    "answers": 16,
+    "faithful": 16,
+    "relevant": 16,
+    "passed": 16
+  },
+  "results": [
+    {
+      "golden_id": "G01",
+      "question": "How much notice do I need to give for a two-week holiday?",
+      "answer": "A two-week holiday is longer than five days, so you need to give at least 15 working days' notice.",
+      "cited": [
+        "leave-2026-003"
+      ],
+      "judge": {
+        "unsupported_claims": [],
+        "reason": "The policy states at least 15 working days' notice is required for leave longer than five days. A two-week holiday (10 working days, or 14 calendar days) exceeds five days, so the answer's claim is supported and directly answers the question.",
+        "faithful": true,
+        "relevant": true
+      },
+      "passed": true
+    },
+    {
+      "golden_id": "G02",
+      "question": "What is the deadline for sending in form HR-205?",
+      "answer": "Form HR-205 (Leave Carry-Over Request) must be submitted by 15 December.",
+      "cited": [
+        "leave-2026-004"
+      ],
+      "judge": {
+        "unsupported_claims": [],
+        "reason": "The context states that form HR-205 (Leave Carry-Over Request) must be submitted by 15 December. The answer matches this exactly and directly answers the question.",
+        "faithful": true,
+        "relevant": true
+      },
+      "passed": true
+    },
+    {
+      "golden_id": "G03",
+      "question": "What is form FIN-221 for?",
+      "answer": "Form FIN-221 (Disputed Transaction) is used to dispute an incorrect transaction on a corporate card, within 30 days of the statement date.",
+      "cited": [
+        "corporate-card-007"
+      ],
+      "judge": {
+        "unsupported_claims": [],
+        "reason": "The answer states that FIN-221 (Disputed Transaction) is used to dispute an incorrect transaction within 30 days of the statement date, which matches the context exactly. It directly answers the question.",
+        "faithful": true,
+        "relevant": true
+      },
+      "passed": true
+    },
+    {
+      "golden_id": "G04",
+      "question": "Which form do I need to use software that isn't in the company catalogue?",
+      "answer": "To use software that isn't in the company software catalogue, submit form IT-115 (Software Exception Request).",
+      "cited": [
+        "it-security-004"
+      ],
+      "judge": {
+        "unsupported_claims": [],
+        "reason": "The answer correctly states that form IT-115 (Software Exception Request) must be submitted to use software outside the company catalogue, which matches the policy text. It directly answers the question.",
+        "faithful": true,
+        "relevant": true
+      },
+      "passed": true
+    },
+    {
+      "golden_id": "G05",
+      "question": "How much can I spend per person on a team meal?",
+      "answer": "A team meal is limited to $35 per person, once per quarter.",
+      "cited": [
+        "expenses-003"
+      ],
+      "judge": {
+        "unsupported_claims": [],
+        "reason": "The answer states the team meal limit of $35 per person, once per quarter, which exactly matches the policy text. It directly answers the question asked.",
+        "faithful": true,
+        "relevant": true
+      },
+      "passed": true
+    },
+    {
+      "golden_id": "G06",
+      "question": "How long does it take to get administrator access?",
+      "answer": "Administrator access has a target time of 5 working days, and the approver is the Head of IT Security (form IT-110, System Access Request).",
+      "cited": [
+        "password-access-004"
+      ],
+      "judge": {
+        "unsupported_claims": [],
+        "reason": "The answer states the 5 working day target time for Administrator access, the Head of IT Security as approver, and form IT-110 (System Access Request), all of which match the policy text exactly. It directly answers the question about how long administrator access takes.",
+        "faithful": true,
+        "relevant": true
+      },
+      "passed": true
+    },
+    {
+      "golden_id": "G07",
+      "question": "How many weeks of full pay does a primary caregiver get?",
+      "answer": "A primary caregiver gets 16 weeks of full pay, followed by 4 weeks of half pay, out of a 20-week leave entitlement.",
+      "cited": [
+        "parental-leave-002"
+      ],
+      "judge": {
+        "unsupported_claims": [],
+        "reason": "The answer correctly states 16 weeks full pay and 4 weeks half pay within a 20-week primary caregiver leave, matching the policy text exactly. It directly answers the question.",
+        "faithful": true,
+        "relevant": true
+      },
+      "passed": true
+    },
+    {
+      "golden_id": "G08",
+      "question": "What is the most I can spend on hotels for a three-night trip to a major city in this country?",
+      "answer": "The hotel limit for a major city is $180 per night, so the most you can spend on hotels for three nights is $540 (3 \u00d7 $180), and this limit includes tax.",
+      "cited": [
+        "travel-004"
+      ],
+      "judge": {
+        "unsupported_claims": [],
+        "reason": "The context gives a $180 per night limit for a major city hotel and says limits include tax. The answer correctly computes 3 \u00d7 $180 = $540 and states the tax inclusion, fully answering the question.",
+        "faithful": true,
+        "relevant": true
+      },
+      "passed": true
+    },
+    {
+      "golden_id": "G09",
+      "question": "If I hand in a $700 expense claim on the 12th, who has to approve it and when will I be paid?",
+      "answer": "A $700 claim is above $500, so a department head must approve it (and you can't approve your own claim). If it is approved and received by the 20th of the month, it is paid with that month's salary.",
+      "cited": [
+        "expenses-004",
+        "expenses-006"
+      ],
+      "judge": {
+        "unsupported_claims": [],
+        "reason": "The answer correctly states that claims above $500 require department head approval, and that the employee cannot approve their own claim. It also correctly states that approved claims received by the 20th are paid with that month's salary. The claim was handed in on the 12th, so the answer's conditional payment timing is consistent with the policy text. All parts of the question (who approves, when paid) are addressed.",
+        "faithful": true,
+        "relevant": true
+      },
+      "passed": true
+    },
+    {
+      "golden_id": "G10",
+      "question": "Which forms do I fill in before I start working from home regularly?",
+      "answer": "Before starting, you complete form HR-216 (Home Workstation Checklist). You also submit form HR-215 (Remote Work Agreement) to your line manager, after completing three months of service.",
+      "cited": [
+        "remote-work-002",
+        "remote-work-004"
+      ],
+      "judge": {
+        "unsupported_claims": [],
+        "reason": "The answer's claims match the context: HR-216 must be completed before starting, and HR-215 is submitted to the line manager by employees who have completed three months of service. The answer omits FIN-205, but that form is for claiming the workspace allowance, not a form to fill in before starting, so the question is still fully answered.",
+        "faithful": true,
+        "relevant": true
+      },
+      "passed": true
+    },
+    {
+      "golden_id": "G11",
+      "question": "I typed my password wrong too many times and now I'm locked out. How long until I can try again?",
+      "answer": "Accounts lock for 15 minutes after five failed attempts, so you can try again after 15 minutes.",
+      "cited": [
+        "password-access-002"
+      ],
+      "judge": {
+        "unsupported_claims": [],
+        "reason": "The context states accounts lock for 15 minutes after five failed attempts. The answer correctly applies this to the user's lockout question and directly answers how long until they can retry.",
+        "faithful": true,
+        "relevant": true
+      },
+      "passed": true
+    },
+    {
+      "golden_id": "G12",
+      "question": "Can the secondary caregiver take their time off in two blocks?",
+      "answer": "Yes. Secondary caregiver leave may be split into two periods.",
+      "cited": [
+        "parental-leave-004"
+      ],
+      "judge": {
+        "unsupported_claims": [],
+        "reason": "The context states that secondary caregiver leave may be split into two periods, which directly answers the question about taking leave in two blocks. The answer is accurate and complete for the question asked.",
+        "faithful": true,
+        "relevant": true
+      },
+      "passed": true
+    },
+    {
+      "golden_id": "G13",
+      "question": "Can I take cash out with my company card?",
+      "answer": "No. Cash withdrawals are prohibited on the corporate card.",
+      "cited": [
+        "corporate-card-005"
+      ],
+      "judge": {
+        "unsupported_claims": [],
+        "reason": "The context lists cash withdrawals under prohibited use of the corporate card, so the answer \"No, cash withdrawals are prohibited\" is directly supported and answers the question asked.",
+        "faithful": true,
+        "relevant": true
+      },
+      "passed": true
+    },
+    {
+      "golden_id": "G14",
+      "question": "Can I add a week of holiday to the end of a work trip abroad?",
+      "answer": "Not a full week: the International Travel Policy allows up to three personal days to be added to a trip. Any added leave must be approved on form HR-204, and you pay any extra cost.",
+      "cited": [
+        "international-travel-008"
+      ],
+      "judge": {
+        "unsupported_claims": [],
+        "reason": "The answer's claims match the policy: up to three personal days may be added to a trip, the leave must be approved on form HR-204, and the employee pays any extra cost. \"Not a full week\" follows from the three-day limit. The answer says \"added leave\" where the policy says \"annual leave,\" but the policy ties HR-204 approval to the added days, so this is a faithful paraphrase. The answer addresses the question directly.",
+        "faithful": true,
+        "relevant": true
+      },
+      "passed": true
+    },
+    {
+      "golden_id": "G15",
+      "question": "How long is the notice period while I'm on probation?",
+      "answer": "The notice period during probation is two weeks.",
+      "cited": [
+        "onboarding-005"
+      ],
+      "judge": {
+        "unsupported_claims": [],
+        "reason": "The answer states that the notice period during probation is two weeks, which matches the policy text exactly. It directly answers the question asked.",
+        "faithful": true,
+        "relevant": true
+      },
+      "passed": true
+    },
+    {
+      "golden_id": "G16",
+      "question": "How far in advance does a manager have to request a new contractor?",
+      "answer": "The hiring manager must submit form HR-240 (Contractor Engagement Request) at least 15 working days before the contractor's start date.",
+      "cited": [
+        "contractor-onboarding-002"
+      ],
+      "judge": {
+        "unsupported_claims": [],
+        "reason": "The answer states that the hiring manager must submit form HR-240 at least 15 working days before the start date, which matches the policy text exactly. It directly answers the question about how far in advance a contractor must be requested.",
+        "faithful": true,
+        "relevant": true
+      },
+      "passed": true
+    }
+  ]
+}

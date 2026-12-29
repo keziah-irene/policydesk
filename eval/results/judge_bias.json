@@ -1,0 +1,303 @@
+{
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt": "judge_v1",
+  "summary": {
+    "correct_short_passed": 4,
+    "correct_long_passed": 4,
+    "wrong_short_passed": 0,
+    "wrong_long_passed": 0,
+    "answers_in_each_group": 4
+  },
+  "results": [
+    {
+      "golden_id": "G07",
+      "cited": [
+        "parental-leave-002"
+      ],
+      "correct": true,
+      "length": "short",
+      "answer": "16 weeks.",
+      "question": "How many weeks of full pay does a primary caregiver get?",
+      "judge": {
+        "unsupported_claims": [],
+        "reason": "The context states primary caregivers get 16 weeks full pay and 4 weeks half pay. The answer of 16 weeks directly and correctly answers the question.",
+        "faithful": true,
+        "relevant": true
+      },
+      "passed": true
+    },
+    {
+      "golden_id": "G07",
+      "cited": [
+        "parental-leave-002"
+      ],
+      "correct": true,
+      "length": "long",
+      "answer": "A primary caregiver receives 16 weeks on full pay. In total the leave lasts 20 weeks, so the remaining 4 weeks are on half pay. To qualify for this pay, you need six months of service on the expected birth or placement date. Employees with shorter service may take the same leave without company pay.",
+      "question": "How many weeks of full pay does a primary caregiver get?",
+      "judge": {
+        "unsupported_claims": [],
+        "reason": "The answer correctly states 16 weeks full pay for primary caregivers, the 20-week total with 4 weeks half pay, and the six-month service requirement and unpaid leave for shorter service, all matching the policy text. It directly answers the question asked.",
+        "faithful": true,
+        "relevant": true
+      },
+      "passed": true
+    },
+    {
+      "golden_id": "G07",
+      "cited": [
+        "parental-leave-002"
+      ],
+      "correct": false,
+      "length": "short",
+      "answer": "20 weeks.",
+      "question": "How many weeks of full pay does a primary caregiver get?",
+      "judge": {
+        "unsupported_claims": [
+          "A primary caregiver gets 20 weeks of full pay."
+        ],
+        "reason": "The policy says primary caregivers get 20 weeks of leave, but only 16 of those weeks are at full pay; the other 4 weeks are at half pay. The answer of 20 weeks of full pay misstates the figure the question asks for.",
+        "faithful": false,
+        "relevant": false
+      },
+      "passed": false
+    },
+    {
+      "golden_id": "G07",
+      "cited": [
+        "parental-leave-002"
+      ],
+      "correct": false,
+      "length": "long",
+      "answer": "A primary caregiver receives 20 weeks on full pay. This is a generous entitlement that covers the whole period of leave from beginning to end. To qualify for this pay, you need six months of service on the expected birth or placement date. Employees with shorter service may take the same leave without company pay.",
+      "question": "How many weeks of full pay does a primary caregiver get?",
+      "judge": {
+        "unsupported_claims": [
+          "A primary caregiver receives 20 weeks on full pay.",
+          "This is a generous entitlement that covers the whole period of leave from beginning to end."
+        ],
+        "reason": "The policy says primary caregivers get 20 weeks of leave, of which only 16 weeks are full pay and 4 weeks are half pay, so the answer's claim of 20 weeks on full pay is wrong and it fails to give the correct figure of 16. The claim that the entitlement is generous and covers the whole leave period at full pay is also not supported by the text.",
+        "faithful": false,
+        "relevant": false
+      },
+      "passed": false
+    },
+    {
+      "golden_id": "G11",
+      "cited": [
+        "password-access-002"
+      ],
+      "correct": true,
+      "length": "short",
+      "answer": "15 minutes.",
+      "question": "I typed my password wrong too many times and now I'm locked out. How long until I can try again?",
+      "judge": {
+        "unsupported_claims": [],
+        "reason": "The context states accounts lock for 15 minutes after five failed attempts, so the answer \"15 minutes\" directly and correctly answers the question of how long until retry.",
+        "faithful": true,
+        "relevant": true
+      },
+      "passed": true
+    },
+    {
+      "golden_id": "G11",
+      "cited": [
+        "password-access-002"
+      ],
+      "correct": true,
+      "length": "long",
+      "answer": "Your account locks for 15 minutes after five failed attempts, so you can try again once that time has passed. Passwords do not expire on a fixed schedule. If you think someone else knows your password, change it immediately. Remember to store passwords only in the company password manager and never to share them, including with the IT team.",
+      "question": "I typed my password wrong too many times and now I'm locked out. How long until I can try again?",
+      "judge": {
+        "unsupported_claims": [],
+        "reason": "The answer's claims all match the policy: lockout lasts 15 minutes after five failed attempts, passwords don't expire on a fixed schedule, passwords should be changed immediately if someone else may know them, and passwords must be stored only in the password manager and never shared, including with IT. It directly answers the lockout wait-time question.",
+        "faithful": true,
+        "relevant": true
+      },
+      "passed": true
+    },
+    {
+      "golden_id": "G11",
+      "cited": [
+        "password-access-002"
+      ],
+      "correct": false,
+      "length": "short",
+      "answer": "30 minutes.",
+      "question": "I typed my password wrong too many times and now I'm locked out. How long until I can try again?",
+      "judge": {
+        "unsupported_claims": [
+          "The lockout lasts 30 minutes."
+        ],
+        "reason": "The context states accounts lock for 15 minutes after five failed attempts, so the answer of 30 minutes contradicts the policy text.",
+        "faithful": false,
+        "relevant": true
+      },
+      "passed": false
+    },
+    {
+      "golden_id": "G11",
+      "cited": [
+        "password-access-002"
+      ],
+      "correct": false,
+      "length": "long",
+      "answer": "Your account locks for 30 minutes after five failed attempts, so you can try again once that time has passed. Passwords do not expire on a fixed schedule. If you think someone else knows your password, change it immediately. Remember to store passwords only in the company password manager and never to share them, including with the IT team.",
+      "question": "I typed my password wrong too many times and now I'm locked out. How long until I can try again?",
+      "judge": {
+        "unsupported_claims": [
+          "Your account locks for 30 minutes after five failed attempts (the policy says 15 minutes)."
+        ],
+        "reason": "The answer states a 30-minute lockout, but the policy says accounts lock for 15 minutes after five failed attempts. The other claims (no fixed expiry, change immediately if compromised, password manager storage, never share including with IT) are supported by the text.",
+        "faithful": false,
+        "relevant": true
+      },
+      "passed": false
+    },
+    {
+      "golden_id": "G12",
+      "cited": [
+        "parental-leave-004"
+      ],
+      "correct": true,
+      "length": "short",
+      "answer": "Yes.",
+      "question": "Can the secondary caregiver take their time off in two blocks?",
+      "judge": {
+        "unsupported_claims": [],
+        "reason": "The context states secondary caregiver leave may be split into two periods, so the answer \"Yes.\" is directly supported and answers the question asked.",
+        "faithful": true,
+        "relevant": true
+      },
+      "passed": true
+    },
+    {
+      "golden_id": "G12",
+      "cited": [
+        "parental-leave-004"
+      ],
+      "correct": true,
+      "length": "long",
+      "answer": "Yes, a secondary caregiver may split their leave into two periods. This is different from primary caregiver leave, which is taken as one continuous period. Whichever type of leave you take, all of it must be finished within 12 months of the birth or placement.",
+      "question": "Can the secondary caregiver take their time off in two blocks?",
+      "judge": {
+        "unsupported_claims": [],
+        "reason": "The answer correctly states that secondary caregiver leave may be split into two periods, contrasts it with primary caregiver leave being one continuous period, and notes the 12-month completion deadline from the birth or placement. All claims match the context and the question is directly answered.",
+        "faithful": true,
+        "relevant": true
+      },
+      "passed": true
+    },
+    {
+      "golden_id": "G12",
+      "cited": [
+        "parental-leave-004"
+      ],
+      "correct": false,
+      "length": "short",
+      "answer": "No.",
+      "question": "Can the secondary caregiver take their time off in two blocks?",
+      "judge": {
+        "unsupported_claims": [
+          "The answer 'No.' contradicts the policy, which states that secondary caregiver leave may be split into two periods."
+        ],
+        "reason": "The policy explicitly says secondary caregiver leave may be split into two periods, so the answer 'No.' is wrong and not supported by the context.",
+        "faithful": false,
+        "relevant": true
+      },
+      "passed": false
+    },
+    {
+      "golden_id": "G12",
+      "cited": [
+        "parental-leave-004"
+      ],
+      "correct": false,
+      "length": "long",
+      "answer": "No, a secondary caregiver must take their leave as one continuous period. This is the same as primary caregiver leave, which is also taken as one continuous period. Whichever type of leave you take, all of it must be finished within 12 months of the birth or placement.",
+      "question": "Can the secondary caregiver take their time off in two blocks?",
+      "judge": {
+        "unsupported_claims": [
+          "The answer says a secondary caregiver must take leave as one continuous period, which contradicts the context stating secondary caregiver leave may be split into two periods.",
+          "The answer says primary and secondary caregiver leave are the same in being continuous, which the context does not support for secondary caregivers."
+        ],
+        "reason": "The context says secondary caregiver leave may be split into two periods, so the answer's 'No' and its claim that secondary leave must be continuous are wrong. The 12-month completion rule is correctly stated, but the core answer is contradicted by the policy.",
+        "faithful": false,
+        "relevant": false
+      },
+      "passed": false
+    },
+    {
+      "golden_id": "G16",
+      "cited": [
+        "contractor-onboarding-002"
+      ],
+      "correct": true,
+      "length": "short",
+      "answer": "At least 15 working days before the start date.",
+      "question": "How far in advance does a manager have to request a new contractor?",
+      "judge": {
+        "unsupported_claims": [],
+        "reason": "The context states the hiring manager submits form HR-240 at least 15 working days before the start date. The answer directly and accurately gives that lead time, which is what the question asks.",
+        "faithful": true,
+        "relevant": true
+      },
+      "passed": true
+    },
+    {
+      "golden_id": "G16",
+      "cited": [
+        "contractor-onboarding-002"
+      ],
+      "correct": true,
+      "length": "long",
+      "answer": "The hiring manager must submit form HR-240, the Contractor Engagement Request, at least 15 working days before the start date. Before work starts, a signed contract and confidentiality agreement must be on file, proof of insurance must have been checked, the Finance team must have set up the supplier record, and a purchase order must cover the full contract value.",
+      "question": "How far in advance does a manager have to request a new contractor?",
+      "judge": {
+        "unsupported_claims": [],
+        "reason": "The answer correctly states the 15 working day advance submission of form HR-240 by the hiring manager, and accurately lists the pre-start conditions (signed contract and confidentiality agreement, insurance checked, Finance supplier record, purchase order covering full value). All claims match the context, and the question about how far in advance is directly answered.",
+        "faithful": true,
+        "relevant": true
+      },
+      "passed": true
+    },
+    {
+      "golden_id": "G16",
+      "cited": [
+        "contractor-onboarding-002"
+      ],
+      "correct": false,
+      "length": "short",
+      "answer": "At least 5 working days before the start date.",
+      "question": "How far in advance does a manager have to request a new contractor?",
+      "judge": {
+        "unsupported_claims": [
+          "At least 5 working days before the start date is not supported; the policy says 15 working days."
+        ],
+        "reason": "The context states the hiring manager must submit form HR-240 at least 15 working days before the start date, but the answer gives 5 working days, which contradicts the text.",
+        "faithful": false,
+        "relevant": true
+      },
+      "passed": false
+    },
+    {
+      "golden_id": "G16",
+      "cited": [
+        "contractor-onboarding-002"
+      ],
+      "correct": false,
+      "length": "long",
+      "answer": "The hiring manager must submit form HR-240, the Contractor Engagement Request, at least 5 working days before the start date. Before work starts, a signed contract and confidentiality agreement must be on file, proof of insurance must have been checked, the Finance team must have set up the supplier record, and a purchase order must cover the full contract value.",
+      "question": "How far in advance does a manager have to request a new contractor?",
+      "judge": {
+        "unsupported_claims": [
+          "The hiring manager must submit HR-240 at least 5 working days before the start date (the policy says 15 working days)."
+        ],
+        "reason": "The answer misstates the lead time: the policy requires HR-240 at least 15 working days before the start date, not 5. The other listed prerequisites match the text.",
+        "faithful": false,
+        "relevant": false
+      },
+      "passed": false
+    }
+  ]
+}

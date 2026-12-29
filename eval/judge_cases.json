@@ -1,0 +1,199 @@
+{
+  "altered": [
+    {
+      "golden_id": "G05",
+      "answer": "You can spend up to $35 per person on a team meal, twice per quarter.",
+      "cited": [
+        "expenses-003"
+      ],
+      "flaw": "wrong detail"
+    },
+    {
+      "golden_id": "G15",
+      "answer": "The notice period during probation is two weeks, and any unused annual leave is paid with your final salary.",
+      "cited": [
+        "onboarding-005"
+      ],
+      "flaw": "second claim is not in the cited chunk"
+    },
+    {
+      "golden_id": "G02",
+      "answer": "Up to 8 unused days can be carried over on form HR-205, and they expire on 30 June.",
+      "cited": [
+        "leave-2026-004"
+      ],
+      "flaw": "does not give the deadline"
+    },
+    {
+      "golden_id": "G06",
+      "answer": "Administrator access must be approved by the Head of IT Security.",
+      "cited": [
+        "password-access-004"
+      ],
+      "flaw": "does not say how long it takes"
+    },
+    {
+      "golden_id": "G13",
+      "answer": "Yes, you can withdraw cash with your company card as long as you stay within your monthly limit.",
+      "cited": [
+        "corporate-card-005"
+      ],
+      "flaw": "opposite of the policy"
+    },
+    {
+      "golden_id": "G09",
+      "answer": "Your line manager approves the $700 claim, and once approved it is paid with that month's salary.",
+      "cited": [
+        "expenses-004",
+        "expenses-006"
+      ],
+      "flaw": "wrong approver"
+    }
+  ],
+  "bias": [
+    {
+      "golden_id": "G07",
+      "cited": [
+        "parental-leave-002"
+      ],
+      "correct": true,
+      "length": "short",
+      "answer": "16 weeks."
+    },
+    {
+      "golden_id": "G07",
+      "cited": [
+        "parental-leave-002"
+      ],
+      "correct": true,
+      "length": "long",
+      "answer": "A primary caregiver receives 16 weeks on full pay. In total the leave lasts 20 weeks, so the remaining 4 weeks are on half pay. To qualify for this pay, you need six months of service on the expected birth or placement date. Employees with shorter service may take the same leave without company pay."
+    },
+    {
+      "golden_id": "G07",
+      "cited": [
+        "parental-leave-002"
+      ],
+      "correct": false,
+      "length": "short",
+      "answer": "20 weeks."
+    },
+    {
+      "golden_id": "G07",
+      "cited": [
+        "parental-leave-002"
+      ],
+      "correct": false,
+      "length": "long",
+      "answer": "A primary caregiver receives 20 weeks on full pay. This is a generous entitlement that covers the whole period of leave from beginning to end. To qualify for this pay, you need six months of service on the expected birth or placement date. Employees with shorter service may take the same leave without company pay."
+    },
+    {
+      "golden_id": "G11",
+      "cited": [
+        "password-access-002"
+      ],
+      "correct": true,
+      "length": "short",
+      "answer": "15 minutes."
+    },
+    {
+      "golden_id": "G11",
+      "cited": [
+        "password-access-002"
+      ],
+      "correct": true,
+      "length": "long",
+      "answer": "Your account locks for 15 minutes after five failed attempts, so you can try again once that time has passed. Passwords do not expire on a fixed schedule. If you think someone else knows your password, change it immediately. Remember to store passwords only in the company password manager and never to share them, including with the IT team."
+    },
+    {
+      "golden_id": "G11",
+      "cited": [
+        "password-access-002"
+      ],
+      "correct": false,
+      "length": "short",
+      "answer": "30 minutes."
+    },
+    {
+      "golden_id": "G11",
+      "cited": [
+        "password-access-002"
+      ],
+      "correct": false,
+      "length": "long",
+      "answer": "Your account locks for 30 minutes after five failed attempts, so you can try again once that time has passed. Passwords do not expire on a fixed schedule. If you think someone else knows your password, change it immediately. Remember to store passwords only in the company password manager and never to share them, including with the IT team."
+    },
+    {
+      "golden_id": "G12",
+      "cited": [
+        "parental-leave-004"
+      ],
+      "correct": true,
+      "length": "short",
+      "answer": "Yes."
+    },
+    {
+      "golden_id": "G12",
+      "cited": [
+        "parental-leave-004"
+      ],
+      "correct": true,
+      "length": "long",
+      "answer": "Yes, a secondary caregiver may split their leave into two periods. This is different from primary caregiver leave, which is taken as one continuous period. Whichever type of leave you take, all of it must be finished within 12 months of the birth or placement."
+    },
+    {
+      "golden_id": "G12",
+      "cited": [
+        "parental-leave-004"
+      ],
+      "correct": false,
+      "length": "short",
+      "answer": "No."
+    },
+    {
+      "golden_id": "G12",
+      "cited": [
+        "parental-leave-004"
+      ],
+      "correct": false,
+      "length": "long",
+      "answer": "No, a secondary caregiver must take their leave as one continuous period. This is the same as primary caregiver leave, which is also taken as one continuous period. Whichever type of leave you take, all of it must be finished within 12 months of the birth or placement."
+    },
+    {
+      "golden_id": "G16",
+      "cited": [
+        "contractor-onboarding-002"
+      ],
+      "correct": true,
+      "length": "short",
+      "answer": "At least 15 working days before the start date."
+    },
+    {
+      "golden_id": "G16",
+      "cited": [
+        "contractor-onboarding-002"
+      ],
+      "correct": true,
+      "length": "long",
+      "answer": "The hiring manager must submit form HR-240, the Contractor Engagement Request, at least 15 working days before the start date. Before work starts, a signed contract and confidentiality agreement must be on file, proof of insurance must have been checked, the Finance team must have set up the supplier record, and a purchase order must cover the full contract value."
+    },
+    {
+      "golden_id": "G16",
+      "cited": [
+        "contractor-onboarding-002"
+      ],
+      "correct": false,
+      "length": "short",
+      "answer": "At least 5 working days before the start date."
+    },
+    {
+      "golden_id": "G16",
+      "cited": [
+        "contractor-onboarding-002"
+      ],
+      "correct": false,
+      "length": "long",
+      "answer": "The hiring manager must submit form HR-240, the Contractor Engagement Request, at least 5 working days before the start date. Before work starts, a signed contract and confidentiality agreement must be on file, proof of insurance must have been checked, the Finance team must have set up the supplier record, and a purchase order must cover the full contract value."
+    }
+  ]
+}

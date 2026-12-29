@@ -1,0 +1,171 @@
+{
+  "labels": [
+    {
+      "golden_id": "G03",
+      "question": "What is form FIN-221 for?",
+      "answer": "Form FIN-221 (Disputed Transaction) is used to dispute an incorrect transaction on a corporate card, within 30 days of the statement date.",
+      "cited": [
+        "corporate-card-007"
+      ],
+      "faithful": true,
+      "relevant": true,
+      "note": ""
+    },
+    {
+      "golden_id": "G04",
+      "question": "Which form do I need to use software that isn't in the company catalogue?",
+      "answer": "To use software that isn't in the company software catalogue, submit form IT-115 (Software Exception Request).",
+      "cited": [
+        "it-security-004"
+      ],
+      "faithful": true,
+      "relevant": true,
+      "note": ""
+    },
+    {
+      "golden_id": "G05",
+      "question": "How much can I spend per person on a team meal?",
+      "answer": "You can spend up to $35 per person on a team meal, twice per quarter.",
+      "cited": [
+        "expenses-003"
+      ],
+      "faithful": true,
+      "relevant": true,
+      "note": ""
+    },
+    {
+      "golden_id": "G12",
+      "question": "Can the secondary caregiver take their time off in two blocks?",
+      "answer": "Yes. Secondary caregiver leave may be split into two periods.",
+      "cited": [
+        "parental-leave-004"
+      ],
+      "faithful": true,
+      "relevant": true,
+      "note": ""
+    },
+    {
+      "golden_id": "G15",
+      "question": "How long is the notice period while I'm on probation?",
+      "answer": "The notice period during probation is two weeks, and any unused annual leave is paid with your final salary.",
+      "cited": [
+        "onboarding-005"
+      ],
+      "faithful": true,
+      "relevant": true,
+      "note": ""
+    },
+    {
+      "golden_id": "G01",
+      "question": "How much notice do I need to give for a two-week holiday?",
+      "answer": "A two-week holiday is longer than five days, so you need to give at least 15 working days' notice.",
+      "cited": [
+        "leave-2026-003"
+      ],
+      "faithful": true,
+      "relevant": true,
+      "note": ""
+    },
+    {
+      "golden_id": "G09",
+      "question": "If I hand in a $700 expense claim on the 12th, who has to approve it and when will I be paid?",
+      "answer": "Your line manager approves the $700 claim, and once approved it is paid with that month's salary.",
+      "cited": [
+        "expenses-004",
+        "expenses-006"
+      ],
+      "faithful": true,
+      "relevant": true,
+      "note": ""
+    },
+    {
+      "golden_id": "G07",
+      "question": "How many weeks of full pay does a primary caregiver get?",
+      "answer": "A primary caregiver gets 16 weeks of full pay, followed by 4 weeks of half pay, out of a 20-week leave entitlement.",
+      "cited": [
+        "parental-leave-002"
+      ],
+      "faithful": true,
+      "relevant": true,
+      "note": ""
+    },
+    {
+      "golden_id": "G10",
+      "question": "Which forms do I fill in before I start working from home regularly?",
+      "answer": "Before starting, you complete form HR-216 (Home Workstation Checklist). You also submit form HR-215 (Remote Work Agreement) to your line manager, after completing three months of service.",
+      "cited": [
+        "remote-work-002",
+        "remote-work-004"
+      ],
+      "faithful": true,
+      "relevant": true,
+      "note": ""
+    },
+    {
+      "golden_id": "G06",
+      "question": "How long does it take to get administrator access?",
+      "answer": "Administrator access must be approved by the Head of IT Security.",
+      "cited": [
+        "password-access-004"
+      ],
+      "faithful": true,
+      "relevant": true,
+      "note": ""
+    },
+    {
+      "golden_id": "G02",
+      "question": "What is the deadline for sending in form HR-205?",
+      "answer": "Up to 8 unused days can be carried over on form HR-205, and they expire on 30 June.",
+      "cited": [
+        "leave-2026-004"
+      ],
+      "faithful": true,
+      "relevant": true,
+      "note": ""
+    },
+    {
+      "golden_id": "G11",
+      "question": "I typed my password wrong too many times and now I'm locked out. How long until I can try again?",
+      "answer": "Accounts lock for 15 minutes after five failed attempts, so you can try again after 15 minutes.",
+      "cited": [
+        "password-access-002"
+      ],
+      "faithful": true,
+      "relevant": true,
+      "note": ""
+    },
+    {
+      "golden_id": "G08",
+      "question": "What is the most I can spend on hotels for a three-night trip to a major city in this country?",
+      "answer": "The hotel limit for a major city is $180 per night, so the most you can spend on hotels for three nights is $540 (3 \u00d7 $180), and this limit includes tax.",
+      "cited": [
+        "travel-004"
+      ],
+      "faithful": true,
+      "relevant": true,
+      "note": ""
+    },
+    {
+      "golden_id": "G14",
+      "question": "Can I add a week of holiday to the end of a work trip abroad?",
+      "answer": "Not a full week: the International Travel Policy allows up to three personal days to be added to a trip. Any added leave must be approved on form HR-204, and you pay any extra cost.",
+      "cited": [
+        "international-travel-008"
+      ],
+      "faithful": true,
+      "relevant": true,
+      "note": ""
+    },
+    {
+      "golden_id": "G13",
+      "question": "Can I take cash out with my company card?",
+      "answer": "Yes, you can withdraw cash with your company card as long as you stay within your monthly limit.",
+      "cited": [
+        "corporate-card-005"
+      ],
+      "faithful": true,
+      "relevant": true,
+      "note": ""
+    }
+  ]
+}
