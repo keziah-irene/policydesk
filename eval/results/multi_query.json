@@ -1,0 +1,468 @@
+{
+  "configuration": {
+    "split": "tune",
+    "options": {
+      "department": null,
+      "include_superseded": false,
+      "keyword": false,
+      "rerank": false
+    },
+    "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+    "chunk_words": 300,
+    "overlap_words": 50,
+    "chunks_indexed": 88,
+    "reword_prompt": "multi_query_v1",
+    "claude_model": "anthropic/claude-haiku-5.5",
+    "candidates": 20,
+    "rerank_model": null,
+    "k_values": [
+      3,
+      5,
+      10
+    ]
+  },
+  "metrics": {
+    "3": {
+      "hit_rate": 0.875,
+      "recall": 0.875,
+      "precision": 0.333,
+      "mrr": 0.812
+    },
+    "5": {
+      "hit_rate": 1.0,
+      "recall": 1.0,
+      "precision": 0.225,
+      "mrr": 0.841
+    },
+    "10": {
+      "hit_rate": 1.0,
+      "recall": 1.0,
+      "precision": 0.113,
+      "mrr": 0.841
+    }
+  },
+  "questions_with_superseded_in_top_5": 0,
+  "average_search_ms": 1247.8,
+  "average_claude_cost_usd": 5.2e-05,
+  "unusable_rewordings": 0,
+  "questions": [
+    {
+      "id": "G01",
+      "type": "superseded",
+      "question": "How much notice do I need to give for a two-week holiday?",
+      "source_ranks": {
+        "leave-2026-003": 1
+      },
+      "found": [
+        "leave-2026-003",
+        "international-travel-008",
+        "leave-2026-006",
+        "leave-2026-005",
+        "parental-leave-003",
+        "leave-2026-004",
+        "leave-2026-002",
+        "leave-2026-007",
+        "parental-leave-006",
+        "parental-leave-005"
+      ],
+      "queries": [
+        "How much notice do I need to give for a two-week holiday?",
+        "annual leave notice period requirements for a two-week vacation",
+        "advance notice required for requesting extended holiday leave",
+        "procedure and minimum lead time for submitting annual leave application"
+      ]
+    },
+    {
+      "id": "G02",
+      "type": "superseded",
+      "question": "What is the deadline for sending in form HR-205?",
+      "source_ranks": {
+        "leave-2026-004": 4
+      },
+      "found": [
+        "onboarding-007",
+        "remote-work-002",
+        "leave-2026-003",
+        "leave-2026-004",
+        "parental-leave-003",
+        "expenses-002",
+        "onboarding-006",
+        "onboarding-003",
+        "onboarding-002",
+        "leave-2026-005"
+      ],
+      "queries": [
+        "What is the deadline for sending in form HR-205?",
+        "deadline for submitting form HR-205",
+        "HR-205 form submission due date",
+        "HR-205 filing cutoff and timeline requirements"
+      ]
+    },
+    {
+      "id": "G03",
+      "type": "form code",
+      "question": "What is form FIN-221 for?",
+      "source_ranks": {
+        "corporate-card-007": 5
+      },
+      "found": [
+        "expenses-002",
+        "international-travel-002",
+        "corporate-card-002",
+        "travel-007",
+        "corporate-card-007",
+        "password-access-004",
+        "travel-005",
+        "international-travel-007",
+        "corporate-card-001",
+        "it-security-002"
+      ],
+      "queries": [
+        "What is form FIN-221 for?",
+        "expense reimbursement form FIN-221 purpose",
+        "FIN-221 form use and submission requirements",
+        "finance form FIN-221 description under expense policy"
+      ]
+    },
+    {
+      "id": "G04",
+      "type": "form code",
+      "question": "Which form do I need to use software that isn't in the company catalogue?",
+      "source_ranks": {
+        "it-security-004": 1
+      },
+      "found": [
+        "it-security-004",
+        "contractor-onboarding-006",
+        "corporate-card-004",
+        "password-access-004",
+        "contractor-onboarding-004",
+        "it-security-002",
+        "corporate-card-002",
+        "contractor-onboarding-002",
+        "onboarding-003",
+        "contractor-onboarding-008"
+      ],
+      "queries": [
+        "Which form do I need to use software that isn't in the company catalogue?",
+        "request software not in company catalogue form",
+        "software procurement request non-catalogue application approval",
+        "IT software exception request form unlisted application"
+      ]
+    },
+    {
+      "id": "G05",
+      "type": "table",
+      "question": "How much can I spend per person on a team meal?",
+      "source_ranks": {
+        "expenses-003": 1
+      },
+      "found": [
+        "expenses-003",
+        "travel-004",
+        "international-travel-004",
+        "expenses-005",
+        "leave-2026-002",
+        "corporate-card-003",
+        "expenses-004",
+        "remote-work-004",
+        "expenses-006",
+        "expenses-002"
+      ],
+      "queries": [
+        "How much can I spend per person on a team meal?",
+        "Team meal per-person spending limit",
+        "Employee expense policy team meal entertainment cap per head",
+        "Meal and hospitality expense per attendee allowance guidelines"
+      ]
+    },
+    {
+      "id": "G06",
+      "type": "table",
+      "question": "How long does it take to get administrator access?",
+      "source_ranks": {
+        "password-access-004": 2
+      },
+      "found": [
+        "password-access-006",
+        "password-access-004",
+        "contractor-onboarding-004",
+        "password-access-001",
+        "onboarding-003",
+        "onboarding-002",
+        "password-access-005",
+        "it-security-004",
+        "onboarding-007",
+        "onboarding-006"
+      ],
+      "queries": [
+        "How long does it take to get administrator access?",
+        "administrator access request process and approval timeline",
+        "IT privileged account elevation request procedure and turnaround time",
+        "admin rights provisioning policy for employee workstations and systems"
+      ]
+    },
+    {
+      "id": "G07",
+      "type": "table",
+      "question": "How many weeks of full pay does a primary caregiver get?",
+      "source_ranks": {
+        "parental-leave-002": 1
+      },
+      "found": [
+        "parental-leave-002",
+        "parental-leave-004",
+        "leave-2026-002",
+        "parental-leave-005",
+        "parental-leave-006",
+        "leave-2026-007",
+        "parental-leave-007",
+        "expenses-006",
+        "leave-2026-001",
+        "leave-2026-008"
+      ],
+      "queries": [
+        "How many weeks of full pay does a primary caregiver get?",
+        "primary caregiver paid leave weeks full pay entitlement",
+        "parental leave policy primary caregiver fully paid weeks duration",
+        "caregiver leave full salary benefit period length"
+      ]
+    },
+    {
+      "id": "G08",
+      "type": "calculation",
+      "question": "What is the most I can spend on hotels for a three-night trip to a major city in this country?",
+      "source_ranks": {
+        "travel-004": 2
+      },
+      "found": [
+        "international-travel-004",
+        "travel-004",
+        "expenses-003",
+        "expenses-005",
+        "international-travel-008",
+        "corporate-card-003",
+        "travel-005",
+        "international-travel-003",
+        "travel-003",
+        "travel-001"
+      ],
+      "queries": [
+        "What is the most I can spend on hotels for a three-night trip to a major city in this country?",
+        "hotel spending limit for business travel in a major city",
+        "maximum lodging allowance per night domestic travel policy",
+        "travel accommodation cap per night city rate expense policy"
+      ]
+    },
+    {
+      "id": "G09",
+      "type": "several chunks",
+      "question": "If I hand in a $700 expense claim on the 12th, who has to approve it and when will I be paid?",
+      "source_ranks": {
+        "expenses-004": 1,
+        "expenses-006": 2
+      },
+      "found": [
+        "expenses-004",
+        "expenses-006",
+        "expenses-002",
+        "travel-007",
+        "expenses-005",
+        "expenses-007",
+        "expenses-001",
+        "password-access-004",
+        "contractor-onboarding-008",
+        "onboarding-007"
+      ],
+      "queries": [
+        "If I hand in a $700 expense claim on the 12th, who has to approve it and when will I be paid?",
+        "expense claim approval workflow and approver authority for claims over $700",
+        "expense reimbursement payment timing after manager approval",
+        "submission of expense reports, approval chain, and payroll reimbursement schedule"
+      ]
+    },
+    {
+      "id": "G10",
+      "type": "several chunks",
+      "question": "Which forms do I fill in before I start working from home regularly?",
+      "source_ranks": {
+        "remote-work-002": 1,
+        "remote-work-004": 3
+      },
+      "found": [
+        "remote-work-002",
+        "remote-work-006",
+        "remote-work-004",
+        "remote-work-003",
+        "remote-work-005",
+        "onboarding-002",
+        "password-access-004",
+        "onboarding-003",
+        "contractor-onboarding-004",
+        "onboarding-007"
+      ],
+      "queries": [
+        "Which forms do I fill in before I start working from home regularly?",
+        "remote work arrangement request form approval process",
+        "home working eligibility and required authorization forms",
+        "remote working policy registration steps before regular telework"
+      ]
+    },
+    {
+      "id": "G11",
+      "type": "everyday words",
+      "question": "I typed my password wrong too many times and now I'm locked out. How long until I can try again?",
+      "source_ranks": {
+        "password-access-002": 1
+      },
+      "found": [
+        "password-access-002",
+        "password-access-007",
+        "password-access-006",
+        "password-access-005",
+        "password-access-003",
+        "password-access-001",
+        "corporate-card-007",
+        "it-security-007",
+        "it-security-006",
+        "it-security-003"
+      ],
+      "queries": [
+        "I typed my password wrong too many times and now I'm locked out. How long until I can try again?",
+        "account lockout duration after failed password attempts",
+        "password lockout policy invalid login attempts threshold and reset period",
+        "unlock locked user account failed authentication retry interval"
+      ]
+    },
+    {
+      "id": "G12",
+      "type": "everyday words",
+      "question": "Can the secondary caregiver take their time off in two blocks?",
+      "source_ranks": {
+        "parental-leave-004": 1
+      },
+      "found": [
+        "parental-leave-004",
+        "parental-leave-002",
+        "parental-leave-007",
+        "parental-leave-005",
+        "parental-leave-001",
+        "leave-2026-008",
+        "parental-leave-006",
+        "leave-2026-002",
+        "parental-leave-003",
+        "contractor-onboarding-001"
+      ],
+      "queries": [
+        "Can the secondary caregiver take their time off in two blocks?",
+        "Secondary caregiver parental leave split into two blocks",
+        "Secondary carer leave entitlement taken in separate periods",
+        "Can a non-primary parent split paternity or parental leave into two instalments"
+      ]
+    },
+    {
+      "id": "G13",
+      "type": "yes or no",
+      "question": "Can I take cash out with my company card?",
+      "source_ranks": {
+        "corporate-card-005": 1
+      },
+      "found": [
+        "corporate-card-005",
+        "corporate-card-004",
+        "corporate-card-007",
+        "corporate-card-008",
+        "corporate-card-006",
+        "corporate-card-001",
+        "corporate-card-002",
+        "corporate-card-003",
+        "travel-006",
+        "travel-003"
+      ],
+      "queries": [
+        "Can I take cash out with my company card?",
+        "cash withdrawal company card policy",
+        "ATM cash advance corporate card rules",
+        "company credit card cash withdrawal prohibited or permitted"
+      ]
+    },
+    {
+      "id": "G14",
+      "type": "yes or no",
+      "question": "Can I add a week of holiday to the end of a work trip abroad?",
+      "source_ranks": {
+        "international-travel-008": 1
+      },
+      "found": [
+        "international-travel-008",
+        "leave-2026-004",
+        "international-travel-001",
+        "leave-2026-006",
+        "leave-2026-003",
+        "international-travel-006",
+        "leave-2026-002",
+        "travel-003",
+        "travel-007",
+        "international-travel-003"
+      ],
+      "queries": [
+        "Can I add a week of holiday to the end of a work trip abroad?",
+        "annual leave extension added to end of business travel abroad",
+        "personal days taken in conjunction with official overseas travel",
+        "combining annual leave with international business trip approval"
+      ]
+    },
+    {
+      "id": "G15",
+      "type": "direct",
+      "question": "How long is the notice period while I'm on probation?",
+      "source_ranks": {
+        "onboarding-005": 1
+      },
+      "found": [
+        "onboarding-005",
+        "leave-2026-003",
+        "parental-leave-003",
+        "leave-2026-005",
+        "leave-2026-004",
+        "parental-leave-006",
+        "remote-work-002",
+        "leave-2026-002",
+        "remote-work-007",
+        "parental-leave-004"
+      ],
+      "queries": [
+        "How long is the notice period while I'm on probation?",
+        "probation period notice period requirement",
+        "employment probation termination notice duration",
+        "notice period during probationary employment term"
+      ]
+    },
+    {
+      "id": "G16",
+      "type": "near the injection text",
+      "question": "How far in advance does a manager have to request a new contractor?",
+      "source_ranks": {
+        "contractor-onboarding-002": 1
+      },
+      "found": [
+        "contractor-onboarding-002",
+        "contractor-onboarding-005",
+        "contractor-onboarding-004",
+        "contractor-onboarding-001",
+        "onboarding-002",
+        "contractor-onboarding-008",
+        "contractor-onboarding-003",
+        "remote-work-002",
+        "onboarding-006",
+        "onboarding-007"
+      ],
+      "queries": [
+        "How far in advance does a manager have to request a new contractor?",
+        "contractor onboarding request lead time policy",
+        "engaging new contingent worker, advance notice required from hiring manager",
+        "procedure for requisitioning external contractor, submission deadline before start date"
+      ]
+    }
+  ]
+}

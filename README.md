@@ -6,14 +6,14 @@ It is a small-scale rehearsal for the Enterprise Knowledge Assistant capstone.
 
 ## Status
 
-`/ask` and `/ask/stream` search all 12 policies and answer with Claude from the best five chunks.
+`/ask` and `/ask/stream` search the current policies and answer with Claude from the best five chunks. `/ask` can also search one department, or include superseded policies.
 
 | Part | Scope | Status |
 |------|-------|--------|
 | Setup | Folder structure, requirements, synthetic data | Complete |
 | A (Steps 1 to 4) | Python, API and testing | Complete |
 | B (Steps 5 to 8) | Claude API, prompting and structured outputs | Complete |
-| C (Steps 9 to 13) | RAG build and evaluation | Step 11 complete |
+| C (Steps 9 to 13) | RAG build and evaluation | Step 12 complete |
 
 [REVIEW_CHECKLIST.md](REVIEW_CHECKLIST.md) lists every task and acceptance check.
 
@@ -62,7 +62,7 @@ The service needs `ANTHROPIC_API_KEY` and `CLAUDE_MODEL` in a `.env` file to sta
 | Compare two Claude models (paid calls) | `python -m eval.compare_models` | Now |
 | Compare the three prompt versions (paid calls) | `python -m eval.compare_prompts` | Now |
 | Try prompt caching (paid calls) | `python -m eval.caching` | Now |
-| Measure the search on the golden questions (free) | `python -m eval.run_eval [name]` | Now |
+| Measure the search on the golden questions (free, except `rewrite` and `multi_query`) | `python -m eval.run_eval [experiment]` | Now |
 
 ## Project structure
 
@@ -129,7 +129,7 @@ These come from the project brief and will be tested as each step is built.
 - **Checked citations:** any cited chunk that was not retrieved is rejected, and document titles come from the catalogue instead of the model.
 - **Context budget:** chunks are added best first, up to about `CONTEXT_TOKEN_BUDGET` tokens (2,000 by default). A chunk left out cannot be cited.
 - **Two chances to abstain:** the service declines before calling Claude if nothing relevant is retrieved, and the prompt tells Claude to decline if the context is insufficient.
-- **Current policies by default:** superseded documents are excluded unless the request asks for them (planned for Step 12).
+- **Current policies by default:** superseded documents are excluded unless the request asks for them.
 - **Context is data:** the system prompt tells Claude not to follow instructions found inside documents.
 - **Token limit:** requests over `MAX_INPUT_TOKENS` return 413 without being sent. OpenRouter cannot count tokens, so the size is estimated slightly high there.
 - **Measured retrieval:** a vector-only baseline comes first, and each added technique must justify its cost and response time.
@@ -171,8 +171,8 @@ Chunks are embedded on this computer with `all-MiniLM-L6-v2` and stored in Chrom
 | What can I spend on a hotel when I travel abroad? | The international limits are first, just ahead of the domestic ones (0.56 and 0.55) |
 | Does the company pay for a gym membership? (not covered) | Unrelated chunks, with a best score of 0.32 |
 
-- **Old policies must be filtered out**, because the scores cannot tell them from current ones.
-- **Exact codes need keyword search**, which Step 12 adds.
+- **Old policies must be filtered out**, because the scores cannot tell them from current ones. Step 12 added this filter.
+- **Exact codes rank low.** Step 12 tested keyword search for this.
 - **A score limit alone cannot decide when to decline:** the unanswerable question's best score (0.32) is almost the same as a useful chunk's in the laptop search (0.33).
 
 The results are in [similarity.json](eval/results/similarity.json).
@@ -301,11 +301,38 @@ The golden set in [golden.json](eval/golden.json) has 30 questions, each with an
 - One question changes recall by up to about 0.06, so small differences may be chance.
 - A chunk from the superseded 2024 policy is in the top five for 5 of the 16 questions. These scores do not count that as an error.
 
-The retrieval experiments (Step 12) will be added here with their evidence.
+### Retrieval experiments
+
+Each row changes one thing and was measured on the 16 answerable tuning questions. Run one with `python -m eval.run_eval <experiment>`.
+
+| Experiment | Change | Recall@3 | Recall@5 | MRR | Questions with an old policy in the top 5 | Search time |
+|---|---|---|---|---|---|---|
+| `baseline` | Vector search of all policies | 0.938 | 1.000 | 0.776 | 5 | 16 ms |
+| `filter` | Baseline, with superseded policies left out | 0.938 | 1.000 | 0.776 | 0 | 16 ms |
+| `keyword` | Filter, plus BM25 merged by reciprocal rank fusion | 0.938 | 0.938 | 0.896 | 0 | 30 ms |
+| `rerank` | Filter, plus a cross-encoder that reorders 20 chunks | 0.969 | 1.000 | 0.969 | 0 | About 900 ms |
+| `keyword_rerank` | Keyword, plus the cross-encoder | 0.969 | 1.000 | 0.969 | 0 | About 800 ms |
+| `rewrite` | Filter, with the question reworded by Claude | 0.875 | 0.938 | 0.825 | 0 | About 970 ms |
+| `multi_query` | Filter, plus three variants written by Claude | 0.875 | 1.000 | 0.841 | 0 | About 1,250 ms |
+
+MRR is measured on the top five chunks. The last two experiments also cost about $0.03 and $0.05 per 1,000 questions, using Haiku 5.5.
+
+| Technique | Decision | Reason |
+|---|---|---|
+| Filter | **Keep** | Removes the old policy from all five affected questions, at no cost and without losing a source chunk |
+| Keyword search | Leave off | Puts all three form code questions first, but drops a needed chunk from the top five in two others |
+| Re-ranking | Leave off | Gives the best order, but Claude already receives every needed chunk, and it adds nearly a second |
+| Keyword search and re-ranking | Leave off | Scores the same as re-ranking alone |
+| Query rewriting | Leave off | Loses a source chunk from the top five, and adds a paid call and about a second |
+| Multi-query | Leave off | Finds no more in the top five than the filter alone, and adds a paid call and over a second |
+
+**The app therefore uses vector search with the filter.** Rewording moved the FIN-221 chunk from fourth place to seventh, and multi-query moved it to fifth. The other techniques can still be run as experiments, but the app does not use them.
+
+**When to look again:** re-ranking is the first to try if the document set grows, if fewer chunks are sent, or if the Step 13 answers miss facts. Each experiment ran once on 16 questions, so small differences may be chance, and the two that use Claude can vary between runs. The results are in [eval/results/](eval/results/).
 
 ## Known limits
 
-- Superseded policies are not filtered out yet, so the 2024 leave policy can be used in an answer. The `department` and `include_superseded` options have no effect until Step 12.
+- `/ask/stream` always searches all current policies. Only `/ask` has the `department` and `include_superseded` options.
 - Answer quality has not been measured yet (Step 13).
 - The holiday API has no data for some countries, including India, and covers only a few years (2025 to 2031 when checked).
 - Package versions are not pinned, so installs may differ over time.

@@ -14,8 +14,9 @@ from app.answers import SUBMIT_ANSWER_TOOL
 from app.conversation import recent_turns
 from app.documents import DocumentCatalogue
 from app.main import CATALOGUE_PATH
-from app.models import AskResponse, ChatMessage
+from app.models import AskResponse, ChatMessage, Chunk
 from app.prompt_loader import ABSTAIN_ANSWER, build_prompt
+from app.rag.retrieve import SearchOptions
 from eval import caching
 
 QUESTION = {"question": "How many leave days do I get?"}
@@ -201,7 +202,12 @@ def test_both_routes_search_with_the_question(
     client: TestClient, mock_claude: MockClaude, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     searched: list[str] = []
-    monkeypatch.setattr("app.main.retrieve_relevant", lambda text: searched.append(text) or [])
+
+    def record(text: str, **options: Any) -> list[Chunk]:
+        searched.append(text)
+        return []
+
+    monkeypatch.setattr("app.main.retrieve", record)
     mock_claude()
     client.post("/ask", json=QUESTION)
     roles = ["user", "assistant", "user", "assistant", "user"]
@@ -211,12 +217,32 @@ def test_both_routes_search_with_the_question(
     assert searched == [QUESTION["question"], "message 4\nmessage 2"]
 
 
+def test_ask_passes_its_filters_to_the_search(
+    client: TestClient, mock_claude: MockClaude, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    used: list[SearchOptions] = []
+
+    def record(text: str, options: SearchOptions) -> list[Chunk]:
+        used.append(options)
+        return []
+
+    monkeypatch.setattr("app.main.retrieve", record)
+    mock_claude()
+    client.post("/ask", json=QUESTION)
+    client.post("/ask", json=QUESTION | {"department": " finance", "include_superseded": True})
+    assert used == [SearchOptions(), SearchOptions("Finance", include_superseded=True)]
+
+    response = client.post("/ask", json=QUESTION | {"department": "Legal"})
+    assert response.status_code == 404
+    assert response.json()["detail"] == "Unknown department: Legal"
+
+
 @pytest.mark.parametrize("found", ["nothing relevant", "nothing that fits the budget"])
 def test_without_chunks_both_routes_decline_without_calling_claude(
     client: TestClient, mock_claude: MockClaude, monkeypatch: pytest.MonkeyPatch, found: str
 ) -> None:
     if found == "nothing relevant":
-        monkeypatch.setattr("app.main.retrieve_relevant", lambda text: [])
+        monkeypatch.setattr("app.main.retrieve", lambda text, **options: [])
         sent = mock_claude()
     else:
         sent = mock_claude(context_token_budget=1)

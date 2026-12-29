@@ -1,12 +1,18 @@
 {
   "configuration": {
     "split": "tune",
-    "search": "vector only",
+    "options": {
+      "department": null,
+      "include_superseded": true,
+      "keyword": false,
+      "rerank": false
+    },
     "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
     "chunk_words": 300,
     "overlap_words": 50,
     "chunks_indexed": 88,
-    "superseded_policies": "included",
+    "candidates": 20,
+    "rerank_model": null,
     "k_values": [
       3,
       5,
@@ -33,7 +39,8 @@
       "mrr": 0.776
     }
   },
-  "average_search_ms": 17.9,
+  "questions_with_superseded_in_top_5": 5,
+  "average_search_ms": 15.8,
   "questions": [
     {
       "id": "G01",
@@ -42,7 +49,6 @@
       "source_ranks": {
         "leave-2026-003": 2
       },
-      "best_similarity": 0.527,
       "found": [
         "leave-2026-006",
         "leave-2026-003",
@@ -63,7 +69,6 @@
       "source_ranks": {
         "leave-2026-004": 3
       },
-      "best_similarity": 0.541,
       "found": [
         "onboarding-007",
         "remote-work-002",
@@ -84,7 +89,6 @@
       "source_ranks": {
         "corporate-card-007": 4
       },
-      "best_similarity": 0.425,
       "found": [
         "corporate-card-002",
         "expenses-002",
@@ -105,7 +109,6 @@
       "source_ranks": {
         "it-security-004": 2
       },
-      "best_similarity": 0.378,
       "found": [
         "contractor-onboarding-006",
         "it-security-004",
@@ -126,7 +129,6 @@
       "source_ranks": {
         "expenses-003": 1
       },
-      "best_similarity": 0.712,
       "found": [
         "expenses-003",
         "travel-004",
@@ -147,7 +149,6 @@
       "source_ranks": {
         "password-access-004": 3
       },
-      "best_similarity": 0.52,
       "found": [
         "password-access-006",
         "password-access-005",
@@ -168,7 +169,6 @@
       "source_ranks": {
         "parental-leave-002": 1
       },
-      "best_similarity": 0.658,
       "found": [
         "parental-leave-002",
         "parental-leave-004",
@@ -189,7 +189,6 @@
       "source_ranks": {
         "travel-004": 2
       },
-      "best_similarity": 0.597,
       "found": [
         "international-travel-004",
         "travel-004",
@@ -211,7 +210,6 @@
         "expenses-004": 2,
         "expenses-006": 1
       },
-      "best_similarity": 0.61,
       "found": [
         "expenses-006",
         "expenses-004",
@@ -233,7 +231,6 @@
         "remote-work-002": 3,
         "remote-work-004": 1
       },
-      "best_similarity": 0.33,
       "found": [
         "remote-work-004",
         "remote-work-003",
@@ -254,7 +251,6 @@
       "source_ranks": {
         "password-access-002": 1
       },
-      "best_similarity": 0.504,
       "found": [
         "password-access-002",
         "password-access-006",
@@ -275,7 +271,6 @@
       "source_ranks": {
         "parental-leave-004": 1
       },
-      "best_similarity": 0.565,
       "found": [
         "parental-leave-004",
         "parental-leave-002",
@@ -296,7 +291,6 @@
       "source_ranks": {
         "corporate-card-005": 1
       },
-      "best_similarity": 0.502,
       "found": [
         "corporate-card-005",
         "corporate-card-004",
@@ -317,7 +311,6 @@
       "source_ranks": {
         "international-travel-008": 1
       },
-      "best_similarity": 0.565,
       "found": [
         "international-travel-008",
         "leave-2026-006",
@@ -338,7 +331,6 @@
       "source_ranks": {
         "onboarding-005": 1
       },
-      "best_similarity": 0.742,
       "found": [
         "onboarding-005",
         "parental-leave-003",
@@ -359,7 +351,6 @@
       "source_ranks": {
         "contractor-onboarding-002": 1
       },
-      "best_similarity": 0.729,
       "found": [
         "contractor-onboarding-002",
         "contractor-onboarding-004",

@@ -7,7 +7,7 @@ Tick an item only after it has been checked by a person.
 - [x] **US1:** `/ask` returns 200 with a response that validates against `AskResponse`.
 - [x] **US2:** Every answered response has at least one citation, and each cited chunk was actually retrieved.
 - [x] **US3:** When the policies do not cover a question, `answered` is false, `citations` is empty and nothing is invented.
-- [ ] **US4:** Superseded documents are excluded unless the request asks for them.
+- [x] **US4:** Superseded documents are excluded unless the request asks for them.
 - [ ] **US5:** `/documents` returns cleaned records and filters by department.
 - [ ] **US6:** One command runs the evaluation and writes a results file.
 
@@ -126,13 +126,13 @@ Tick an item only after it has been checked by a person.
 
 ### Step 12. Advanced RAG
 
-- [ ] **12.1** Metadata filtering excludes superseded policies by default and allows filtering by department.
-- [ ] **12.2** BM25 search is merged with vector results using reciprocal rank fusion.
-- [ ] **12.3** A local cross-encoder re-ranks 20 retrieved candidates down to 5.
-- [ ] **12.4** Query rewriting and multi-query with three variants were added as two separate experiments.
-- [ ] **12.5** One thing was changed at a time, with a tuning set run and a new experiment table row after each change.
-- [ ] **12.6** Each technique was kept only if its gain justified its added cost and response time.
-- [ ] **Done when:** US4 passes, the experiment table is complete, and each decision has a one-line reason.
+- [x] **12.1** Metadata filtering excludes superseded policies by default and allows filtering by department.
+- [x] **12.2** BM25 search is merged with vector results using reciprocal rank fusion.
+- [x] **12.3** A local cross-encoder re-ranks 20 retrieved candidates down to 5.
+- [x] **12.4** Query rewriting and multi-query with three variants were added as two separate experiments.
+- [x] **12.5** One thing was changed at a time, with a tuning set run and a new experiment table row after each change.
+- [x] **12.6** Each technique was kept only if its gain justified its added cost and response time.
+- [x] **Done when:** US4 passes, the experiment table is complete, and each decision has a one-line reason.
 
 ### Step 13. Faithfulness, hallucination and hardening
 
