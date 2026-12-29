@@ -398,7 +398,7 @@ A Claude judge (Haiku 5.5, `judge_v1`) checks each answer against the chunks it 
 
 **Agreement:** the human labels passed all 15 answers, including the 6 altered ones, and those 6 are the only disagreements. The judge was not refined, because matching these labels would mean accepting wrong answers. It was not labelled again either, so agreement with a person is still unproven. The proposed fix is a new set of 15 answers, labelled before anyone sees the scores.
 
-**Second check of the 16 answers:** Claude Code also compared every claim with the cited text and found no unsupported ones. This is not a human check.
+**Second check of the 16 answers:** for the first run, with 5 chunks, Claude Code also compared every claim with the cited text and found no unsupported ones. This is not a human check.
 
 **Bias:** the judge scored short and long versions of 4 correct and 4 wrong answers.
 
@@ -428,7 +428,7 @@ The tuning answers had no failures, so 20 harder questions were written in [prac
 - **Fix:** retrieval was the larger group, so it was fixed first, by raising `SEARCH_RESULTS` from 5 to 12. All 12 chunks fit the token budget in every question tested. This adds about $0.09 per 1,000 questions and almost no search time.
 - **Other options measured:** keyword search found less, searching for each part of the question lost chunks for the tuning questions, and re-ranking added about a second and still missed P01.
 - **The judge missed all three failures.** It sees only the cited chunks, so it cannot know that another chunk holds the answer. The failures were found by comparing the chunks retrieved with the chunks needed.
-- **Limits:** 12 was chosen with these same questions, so the held-out run is the fair test. The faithfulness scores above were measured with 5 chunks. Each question was asked once.
+- **Limits:** 12 was chosen with these same questions, so the held-out run is the fair test. The 16 tuning answers were run again with 12 chunks: all were still faithful and relevant, and the 4 questions no policy covers were still declined. Each question was asked once.
 
 [test_regressions.py](tests/test_regressions.py) replays the three fixed failures with mocked Claude replies.
 
