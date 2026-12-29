@@ -172,7 +172,7 @@ Chunks are embedded on this computer with `all-MiniLM-L6-v2` and stored in Chrom
 | Does the company pay for a gym membership? (not covered) | Unrelated chunks, with a best score of 0.32 |
 
 - **Old policies must be filtered out**, because the scores cannot tell them from current ones. Step 12 added this filter.
-- **Exact codes need keyword search**, which Step 12 tests.
+- **Exact codes rank low.** Step 12 tested keyword search for this.
 - **A score limit alone cannot decide when to decline:** the unanswerable question's best score (0.32) is almost the same as a useful chunk's in the laptop search (0.33).
 
 The results are in [similarity.json](eval/results/similarity.json).
@@ -312,15 +312,23 @@ Each row changes one thing and was measured on the 16 answerable tuning question
 | `keyword` | Filter, plus BM25 merged by reciprocal rank fusion | 0.938 | 0.938 | 0.896 | 0 | 30 ms |
 | `rerank` | Filter, plus a cross-encoder that reorders 20 chunks | 0.969 | 1.000 | 0.969 | 0 | About 900 ms |
 | `keyword_rerank` | Keyword, plus the cross-encoder | 0.969 | 1.000 | 0.969 | 0 | About 800 ms |
+| `rewrite` | Filter, with the question reworded by Claude | 0.875 | 0.938 | 0.825 | 0 | About 970 ms |
+| `multi_query` | Filter, plus three variants written by Claude | 0.875 | 1.000 | 0.841 | 0 | About 1,250 ms |
 
-- **Filter:** removes the old policy from all five affected questions without losing a source chunk. **It is on in the app.**
-- **Keyword search:** moves every form code question to first place, but two questions that need several chunks lose one from the top five.
-- **Re-ranking:** gives the best order, with a source first for 15 of the 16 questions. It adds nearly a second to each search on this computer's processor.
-- **Both together:** scores the same as re-ranking alone.
+MRR is measured on the top five chunks. The last two experiments also cost about $0.03 and $0.05 per 1,000 questions, using Haiku 5.5.
 
-Two more experiments are built but not run yet: `rewrite`, where Claude rewords the question, and `multi_query`, where Claude adds three variants of it. Each makes 16 paid calls.
+| Technique | Decision | Reason |
+|---|---|---|
+| Filter | **Keep** | Removes the old policy from all five affected questions, at no cost and without losing a source chunk |
+| Keyword search | Leave off | Puts all three form code questions first, but drops a needed chunk from the top five in two others |
+| Re-ranking | Leave off | Gives the best order, but Claude already receives every needed chunk, and it adds nearly a second |
+| Keyword search and re-ranking | Leave off | Scores the same as re-ranking alone |
+| Query rewriting | Leave off | Loses a source chunk from the top five, and adds a paid call and about a second |
+| Multi-query | Leave off | Finds no more in the top five than the filter alone, and adds a paid call and over a second |
 
-Keyword search and re-ranking are built but **off in the app** until the remaining Step 12 experiments are done. The results are in [eval/results/](eval/results/).
+**The app therefore uses vector search with the filter.** Rewording moved the FIN-221 chunk from fourth place to seventh, and multi-query moved it to fifth. The other techniques can still be run as experiments, but the app does not use them.
+
+**When to look again:** re-ranking is the first to try if the document set grows, if fewer chunks are sent, or if the Step 13 answers miss facts. Each experiment ran once on 16 questions, so small differences may be chance, and the two that use Claude can vary between runs. The results are in [eval/results/](eval/results/).
 
 ## Known limits
 
