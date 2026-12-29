@@ -12,7 +12,7 @@ The API runs, but **`/ask` returns a fixed response** until Claude is connected 
 |------|-------|--------|
 | Setup | Folder structure, requirements, synthetic data | Complete |
 | A (Steps 1 to 4) | Python, API and testing | Complete |
-| B (Steps 5 to 8) | Claude API, prompting and structured outputs | Step 5 complete |
+| B (Steps 5 to 8) | Claude API, prompting and structured outputs | Step 5 complete, Step 6 in progress |
 | C (Steps 9 to 13) | RAG build and evaluation | Not started |
 
 [REVIEW_CHECKLIST.md](REVIEW_CHECKLIST.md) lists every task and acceptance check.
@@ -71,6 +71,7 @@ policydesk/
     documents.py       # catalogue loading and cleaning
     holidays.py        # external API client
     llm.py             # Claude API wrapper
+    prompt_loader.py   # fills in a prompt template
     catalogue_summary.py  # documents per department, saved as JSON
     word_count.py      # setup exercise
     prompts/           # versioned prompt templates
