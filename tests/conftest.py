@@ -43,7 +43,9 @@ MockClaude = Callable[..., list[dict[str, Any]]]
 def mock_claude(monkeypatch: pytest.MonkeyPatch) -> MockClaude:
     """Make the real client return the given replies in turn, and record what was sent."""
 
-    def set_replies(*replies: httpx2.Response, max_retries: int = 0) -> list[dict[str, Any]]:
+    def set_replies(
+        *replies: httpx2.Response, max_retries: int = 0, **changes: Any
+    ) -> list[dict[str, Any]]:
         sent: list[dict[str, Any]] = []
 
         def handler(request: httpx2.Request) -> httpx2.Response:
@@ -57,9 +59,11 @@ def mock_claude(monkeypatch: pytest.MonkeyPatch) -> MockClaude:
         settings = Settings(
             anthropic_api_key="dummy-value",
             claude_model="test-model",
+            # Token counts are estimated for other services, so no extra call is made.
+            anthropic_base_url="https://claude.example",
             input_price_per_mtok=1,
             output_price_per_mtok=5,
-        )
+        ).model_copy(update=changes)
         monkeypatch.setattr(llm, "get_client", lambda: client)
         monkeypatch.setattr(llm, "get_settings", lambda: settings)
         monkeypatch.setattr("app.conversation.get_settings", lambda: settings)

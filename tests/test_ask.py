@@ -10,8 +10,13 @@ from conftest import MockClaude
 from fastapi.testclient import TestClient
 
 from app import llm
+from app.answers import SUBMIT_ANSWER_TOOL
 from app.conversation import recent_turns
+from app.documents import DocumentCatalogue
+from app.main import CATALOGUE_PATH, load_sample_chunks
 from app.models import AskResponse, ChatMessage
+from app.prompt_loader import build_prompt
+from eval import caching
 
 QUESTION = {"question": "How many leave days do I get?"}
 CHAT = {"messages": [{"role": "user", "content": "How many leave days do I get?"}]}
@@ -91,7 +96,7 @@ def test_every_call_logs_its_cost(
     assert len(logs) == 2
     for log in logs:
         # 1000 tokens at $1 and 200 tokens at $5 per million.
-        assert "model=test-model input_tokens=1000 output_tokens=200 seconds=" in log
+        assert "model=test-model input_tokens=1000 output_tokens=200 cache_write_tokens=0 " in log
         assert log.endswith("cost_usd=0.002000")
         assert "leave" not in log
 
@@ -232,18 +237,84 @@ def test_cost_is_logged_when_the_reader_disconnects(
 
 def test_only_the_newest_turns_that_fit_are_kept() -> None:
     def turn(number: int) -> list[ChatMessage]:
-        # 30 characters each, so about 10 tokens a message and 20 a turn.
+        # 30 characters each, so 12 tokens a message and 24 a turn.
         return [
             ChatMessage(role="user", content=f"{number}" * 30),
             ChatMessage(role="assistant", content=f"{number}" * 30),
         ]
 
     history = turn(1) + turn(2) + turn(3)
-    assert recent_turns(history, 60) == history
-    assert recent_turns(history, 59) == turn(2) + turn(3)
-    assert recent_turns(history, 19) == []
+    assert recent_turns(history, 72) == history
+    assert recent_turns(history, 71) == turn(2) + turn(3)
+    assert recent_turns(history, 23) == []
     # A long newest turn is not skipped in favour of an older one.
     long_turn = [ChatMessage(role="user", content="a" * 300)]
     assert recent_turns(turn(1) + long_turn, 50) == []
     # A reply without its question is dropped.
     assert recent_turns(turn(1)[1:] + turn(2), 100) == turn(2)
+
+
+@pytest.mark.parametrize(("url", "body"), [("/ask", QUESTION), ("/ask/stream", CHAT)])
+def test_a_request_over_the_limit_is_not_sent(
+    client: TestClient, mock_claude: MockClaude, url: str, body: dict[str, Any]
+) -> None:
+    sent = mock_claude(max_input_tokens=300)
+    response = client.post(url, json=body)
+    assert response.status_code == 413
+    assert "the limit is 300" in response.json()["detail"]
+    assert sent == []
+
+
+def test_anthropic_counts_the_tokens_exactly(mock_claude: MockClaude) -> None:
+    count = httpx2.Response(200, json={"input_tokens": 301})
+    sent = mock_claude(count, anthropic_base_url=None, max_input_tokens=300)
+    with pytest.raises(llm.RequestTooLargeError, match="about 301 tokens"):
+        llm.ask_claude("Be brief.", [llm.user_message("Hello")])
+    assert "max_tokens" not in sent[0]
+
+
+def test_a_failed_count_falls_back_to_the_estimate(mock_claude: MockClaude) -> None:
+    sent = mock_claude(error_reply(404, "not_found_error"), answer_reply(), anthropic_base_url=None)
+    llm.ask_claude("Be brief.", [llm.user_message("Hello")])
+    assert len(sent) == 2
+
+
+def test_the_estimate_is_not_lower_than_real_requests(mock_claude: MockClaude) -> None:
+    # Real counts from Claude Haiku 5.5 on 2026-12-29.
+    mock_claude()
+    chunks = load_sample_chunks(DocumentCatalogue.load(CATALOGUE_PATH))
+    ask = build_prompt("answer_v4", chunks, "How many unused leave days can I carry over?")
+    chat = build_prompt("chat_v1", chunks, "Which form do I use for that?")
+    history = [
+        llm.user_message("Can I carry over unused leave?"),
+        llm.user_message("Yes, up to 8 days."),
+    ]
+    tools = [SUBMIT_ANSWER_TOOL]
+    ask_tokens = llm.count_tokens("m", ask.system, [llm.user_message(ask.user)], tools)
+    chat_tokens = llm.count_tokens("m", chat.system, [*history, llm.user_message(chat.user)])
+    assert 1009 <= ask_tokens < 1009 * 1.5
+    assert 541 <= chat_tokens < 541 * 1.5
+
+
+def test_cached_tokens_are_requested_logged_and_priced(
+    mock_claude: MockClaude, caplog: pytest.LogCaptureFixture
+) -> None:
+    caplog.set_level(logging.INFO, logger="app")
+    cached = {"cache_creation_input_tokens": 400, "cache_read_input_tokens": 1000}
+    sent = mock_claude(httpx2.Response(200, json=MESSAGE | {"usage": USAGE | cached}))
+    llm.ask_claude("Be brief.", [llm.user_message("Hello")], cache_system=True)
+    assert sent[0]["system"][0]["cache_control"] == {"type": "ephemeral"}
+    assert "cache_write_tokens=400 cache_read_tokens=1000" in caplog.text
+    # $1 per million for 1000 + 400 x 1.25 + 1000 x 0.1 tokens, and $5 for 200.
+    assert "cost_usd=0.002600" in caplog.text
+
+
+def test_caching_experiment_reads_the_cache_results(mock_claude: MockClaude) -> None:
+    def reply(write: int, read: int) -> httpx2.Response:
+        cached = {"cache_creation_input_tokens": write, "cache_read_input_tokens": read}
+        return httpx2.Response(200, json=MESSAGE | {"usage": USAGE | cached})
+
+    sent = mock_claude(reply(700, 0), reply(0, 700), reply(0, 0), reply(0, 0))
+    results = caching.run_prompts()
+    assert [result["cached"] for result in results] == [True, False]
+    assert ["tools" in request for request in sent] == [True, True, False, False]

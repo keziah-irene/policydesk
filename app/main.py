@@ -5,7 +5,7 @@ import logging
 from collections.abc import AsyncIterator, Iterable, Iterator
 from contextlib import asynccontextmanager
 from itertools import chain
-from typing import Annotated
+from typing import Annotated, Any
 
 import httpx
 from anthropic import APIError
@@ -21,13 +21,17 @@ from app.holidays import (
     UnsupportedYearError,
     fetch_public_holidays,
 )
-from app.llm import api_error_message
+from app.llm import RequestTooLargeError, api_error_message
 from app.models import AskRequest, AskResponse, ChatRequest, Chunk, Document, Holiday
 
 CATALOGUE_PATH = PROJECT_ROOT / "data" / "documents.csv"
 # The only policy Claude is given until retrieval is built in Part C.
 SAMPLE_POLICY_PATH = PROJECT_ROOT / "data" / "samples" / "leave_policy_2026.txt"
 SAMPLE_DOC_ID = "DOC-002"
+CLAUDE_ERRORS: dict[int | str, dict[str, Any]] = {
+    413: {"description": "The request is over the token limit"},
+    502: {"description": "Claude gave no usable answer"},
+}
 
 
 def load_sample_chunks(catalogue: DocumentCatalogue) -> list[Chunk]:
@@ -73,6 +77,12 @@ def answer_error_response(request: Request, error: AnswerError) -> JSONResponse:
 def api_error_response(request: Request, error: APIError) -> JSONResponse:
     """Return 502 when the call to Claude itself fails."""
     return JSONResponse(status_code=502, content={"detail": api_error_message(error)})
+
+
+@app.exception_handler(RequestTooLargeError)
+def too_large_response(request: Request, error: RequestTooLargeError) -> JSONResponse:
+    """Return 413 when a request is over the token limit."""
+    return JSONResponse(status_code=413, content={"detail": str(error)})
 
 
 def get_catalogue(request: Request) -> DocumentCatalogue:
@@ -128,7 +138,7 @@ async def list_holidays(
         raise HTTPException(status_code=502, detail=str(error)) from error
 
 
-@app.post("/ask", responses={502: {"description": "Claude gave no usable answer"}})
+@app.post("/ask", responses=CLAUDE_ERRORS)
 def ask(
     request: AskRequest,
     chunks: Annotated[list[Chunk], Depends(get_chunks)],
@@ -144,7 +154,7 @@ def ask(
 @app.post(
     "/ask/stream",
     response_class=StreamingResponse,
-    responses={502: {"description": "Claude gave no usable answer"}},
+    responses=CLAUDE_ERRORS,
 )
 def ask_stream(
     request: ChatRequest, chunks: Annotated[list[Chunk], Depends(get_chunks)]

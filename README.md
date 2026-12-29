@@ -12,7 +12,7 @@ It is a small-scale rehearsal for the Enterprise Knowledge Assistant capstone.
 |------|-------|--------|
 | Setup | Folder structure, requirements, synthetic data | Complete |
 | A (Steps 1 to 4) | Python, API and testing | Complete |
-| B (Steps 5 to 8) | Claude API, prompting and structured outputs | Steps 5 to 7 complete, Step 8 in progress |
+| B (Steps 5 to 8) | Claude API, prompting and structured outputs | Complete |
 | C (Steps 9 to 13) | RAG build and evaluation | Not started |
 
 [REVIEW_CHECKLIST.md](REVIEW_CHECKLIST.md) lists every task and acceptance check.
@@ -57,6 +57,7 @@ The service needs `ANTHROPIC_API_KEY` and `CLAUDE_MODEL` in a `.env` file to sta
 | Ask about a policy Claude was not given (paid calls) | `python -m eval.unsupplied_policy` | Now |
 | Compare two Claude models (paid calls) | `python -m eval.compare_models` | Now |
 | Compare the three prompt versions (paid calls) | `python -m eval.compare_prompts` | Now |
+| Try prompt caching (paid calls) | `python -m eval.caching` | Now |
 | Run the evaluation | `python eval/run_eval.py` | From Step 11 |
 
 ## Project structure
@@ -90,6 +91,7 @@ policydesk/
     unsupplied_policy.py  # asks about a policy Claude was not given
     compare_models.py  # compares two Claude models
     compare_prompts.py # tests the three prompt versions
+    caching.py         # tries prompt caching
     prompt_cases.json  # questions for the prompt test
     results/           # saved experiment results
   tests/
@@ -124,6 +126,7 @@ These come from the project brief and will be tested as each step is built.
 - **Two chances to abstain:** the service declines before calling Claude if nothing relevant is retrieved, and the prompt tells Claude to decline if the context is insufficient.
 - **Current policies by default:** superseded documents are excluded unless the request asks for them.
 - **Context is data:** the system prompt tells Claude not to follow instructions found inside documents.
+- **Token limit:** requests over `MAX_INPUT_TOKENS` return 413 without being sent. OpenRouter cannot count tokens, so the size is estimated slightly high there.
 - **Measured retrieval:** a vector-only baseline comes first, and each added technique must justify its cost and response time.
 
 ### Prompting, RAG, long context or fine-tuning
@@ -164,6 +167,22 @@ Sonnet's answers were shorter and closer to the question. Haiku often added deta
 - **No invented policy facts:** Haiku was asked about parental leave six times, three with no policy and three with only the leave policy. Each time it said it did not have the answer. This was one question, so it does not prove that Haiku never invents facts.
 
 The full answers are in [eval/results/](eval/results/).
+
+### Prompt caching
+
+**Caching is on for `/ask` and off for `/ask/stream`.** Each prompt was sent twice to Claude Haiku 5.5, which caches a fixed part of at least 512 tokens for 5 minutes.
+
+| | Cached tokens | Input tokens not cached | Result |
+|---|---|---|---|
+| `/ask`, first call | 666 written | 343 | About 10% more than without caching |
+| `/ask`, second call | 666 read | 339 | About 34% less than without caching |
+| `/ask/stream`, both calls | 0 | 519 and 515 | Fixed part too short to cache |
+
+The extra cost of the first call is recovered by the second question within 5 minutes. When questions are further apart, each one costs about 10% more, so caching saves money if at least about 1 in 4 finds a warm cache. This was one pair of calls for each endpoint, and speed was not measured. The results are in [caching.json](eval/results/caching.json).
+
+### Batch processing
+
+Batch processing suits work that nobody is waiting for, such as the evaluation run in Step 13, because results can take up to 24 hours but cost about half the normal price. `/ask` and `/ask/stream` need an answer straight away, so they use normal calls.
 
 ## Prompt choice
 

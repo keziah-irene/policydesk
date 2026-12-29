@@ -136,7 +136,10 @@ def answer_question(
     messages = [user_message(prompt.user)]
 
     def ask() -> Message:
-        message = ask_claude(prompt.system, messages, tools=[SUBMIT_ANSWER_TOOL])
+        # The tool and system prompt never change, and are just long enough to cache.
+        message = ask_claude(
+            prompt.system, messages, tools=[SUBMIT_ANSWER_TOOL], cache_system=True
+        )
         check_stop_reason(message)
         return message
 

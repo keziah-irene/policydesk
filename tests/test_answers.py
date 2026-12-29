@@ -63,8 +63,10 @@ def test_a_valid_answer_gets_its_titles_from_the_catalogue(
 ) -> None:
     sent: dict[str, Any] = {}
 
-    def fake_ask(system: str, messages: list[Any], tools: list[Any]) -> Message:
-        sent.update(system=system, user=messages[0]["content"][0]["text"], tools=tools)
+    def fake_ask(
+        system: str, messages: list[Any], tools: list[Any], cache_system: bool
+    ) -> Message:
+        sent.update(system=system, user=messages[0]["content"][0]["text"], tools=tools, cached=cache_system)
         cited = VALID | {"chunk_ids": ["DOC-008-1", "DOC-002-1", "DOC-008-1"]}
         return make_message({"type": "text", "text": "Done."}, tool_call(cited))
 
@@ -80,6 +82,7 @@ def test_a_valid_answer_gets_its_titles_from_the_catalogue(
         ],
     )
     assert sent["tools"] == [SUBMIT_ANSWER_TOOL]
+    assert sent["cached"]
     assert "submit_answer" in sent["system"]
     assert '<chunk id="DOC-002-1">\nLeave is 24 days.\n</chunk>' in sent["user"]
 

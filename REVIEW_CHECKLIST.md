@@ -87,10 +87,10 @@ Tick an item only after it has been checked by a person.
 - [x] **8.2** `/ask/stream` accepts message history, streams text as it arrives and keeps only the most recent turns that fit the token budget.
 - [x] **8.3** Timeouts are set, and rate-limit and server errors are retried with increasing waits.
 - [x] **8.4** Each request logs the model, input tokens, output tokens, response time and estimated cost, using prices kept in settings and taken from the current pricing page.
-- [ ] **8.5** Tokens are counted before sending, and requests over the limit are rejected.
-- [ ] **8.6** Prompt caching was tried on the fixed part of the prompt, and cache usage was recorded, including whether the prompt was too short to cache.
-- [ ] **8.7** Two sentences explain where batch processing fits, such as the evaluation run in Step 13.
-- [ ] **Done when:** `/ask` returns validated answers, `/ask/stream` handles a follow-up question, and every call has a cost log entry.
+- [x] **8.5** Tokens are counted before sending, and requests over the limit are rejected.
+- [x] **8.6** Prompt caching was tried on the fixed part of the prompt, and cache usage was recorded, including whether the prompt was too short to cache.
+- [x] **8.7** Two sentences explain where batch processing fits, such as the evaluation run in Step 13.
+- [x] **Done when:** `/ask` returns validated answers, `/ask/stream` handles a follow-up question, and every call has a cost log entry.
 
 ## Part C: RAG build and evaluation
 

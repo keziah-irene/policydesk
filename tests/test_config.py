@@ -22,7 +22,7 @@ def test_settings_load_from_env_file(tmp_path: Path) -> None:
     content = "ANTHROPIC_API_KEY=dummy-value\nCLAUDE_MODEL=test-model\nMAX_INPUT_TOKENS=\nCONTEXT_TOKEN_BUDGET=2000\n"
     settings = load_settings(write_env(tmp_path, content))
     assert settings.anthropic_api_key.get_secret_value() == "dummy-value"
-    assert settings.max_input_tokens is None
+    assert settings.max_input_tokens == 8000
     assert settings.context_token_budget == 2000
     assert "dummy-value" not in repr(settings)
 

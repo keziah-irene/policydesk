@@ -31,8 +31,9 @@ class Settings(BaseSettings):
     output_price_per_mtok: float | None = Field(default=None, ge=0)
     # Earlier conversation sent with a follow-up question.
     history_token_budget: int = Field(default=1000, gt=0)
-    # Optional until the steps that use them: 8.5 and 10.
-    max_input_tokens: int | None = Field(default=None, gt=0)
+    # Larger requests are rejected before they are sent.
+    max_input_tokens: int = Field(default=8000, gt=0)
+    # Optional until Step 10.
     context_token_budget: int | None = Field(default=None, gt=0)
 
 
