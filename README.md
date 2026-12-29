@@ -12,7 +12,7 @@ The API runs, but **`/ask` returns a fixed response** until Claude is connected 
 |------|-------|--------|
 | Setup | Folder structure, requirements, synthetic data | Complete |
 | A (Steps 1 to 4) | Python, API and testing | Complete |
-| B (Steps 5 to 8) | Claude API, prompting and structured outputs | Step 5 in progress |
+| B (Steps 5 to 8) | Claude API, prompting and structured outputs | Step 5 complete |
 | C (Steps 9 to 13) | RAG build and evaluation | Not started |
 
 [REVIEW_CHECKLIST.md](REVIEW_CHECKLIST.md) lists every task and acceptance check.
@@ -43,7 +43,7 @@ venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 ```
 
-The service needs `ANTHROPIC_API_KEY` and `CLAUDE_MODEL` in a `.env` file to start. To use a compatible service such as OpenRouter, also set `ANTHROPIC_BASE_URL`. List `.env` and `venv/` in `.gitignore`, and commit only `.env.example` with blank values.
+The service needs `ANTHROPIC_API_KEY` and `CLAUDE_MODEL` in a `.env` file to start. To use a compatible service such as OpenRouter, also set `ANTHROPIC_BASE_URL`. The model comparison also needs `CLAUDE_CAPABLE_MODEL`. List `.env` and `venv/` in `.gitignore`, and commit only `.env.example` with blank values.
 
 ## Commands
 
@@ -55,6 +55,9 @@ The service needs `ANTHROPIC_API_KEY` and `CLAUDE_MODEL` in a `.env` file to sta
 | Lint | `ruff check .` | Now |
 | Check types | `mypy app` | Now |
 | Start the API, with docs at `http://127.0.0.1:8000/docs` | `uvicorn app.main:app --reload` | Now |
+| Repeat one question to see how answers vary (paid calls) | `python -m eval.variation` | Now |
+| Ask about a policy Claude was not given (paid calls) | `python -m eval.unsupplied_policy` | Now |
+| Compare two Claude models (paid calls) | `python -m eval.compare_models` | Now |
 | Run the evaluation | `python eval/run_eval.py` | From Step 11 |
 
 ## Project structure
@@ -80,7 +83,11 @@ policydesk/
   eval/
     golden.json        # 30 golden questions
     run_eval.py        # evaluation script
+    common.py          # helpers shared by the Step 5 experiments
     variation.py       # repeats one question to compare the answers
+    unsupplied_policy.py  # asks about a policy Claude was not given
+    compare_models.py  # compares two Claude models
+    results/           # saved experiment results
   tests/
   .env.example
   requirements.txt
@@ -126,6 +133,34 @@ These come from the project brief and will be tested as each step is built.
 
 The 12 policies are short enough that long context could work here. PolicyDesk uses RAG because it sends less text per question, makes citations checkable, allows filtering by status and department, and can grow with the document set. Fine-tuning is a poor fit because policy facts change and answers need a traceable source.
 
+## Model choice
+
+**PolicyDesk uses Claude Haiku 5.5.** It answered as accurately as Claude Sonnet 5.6 at about one-twelfth of the cost.
+
+Both models answered the same five questions about the synthetic leave policy: a direct question, a calculation, combined rules, a wrong assumption, and one the policy does not cover. The answers were read against the policy.
+
+| | Haiku 5.5 | Sonnet 5.6 |
+|---|---|---|
+| Correct answers | 5 of 5 | 5 of 5 |
+| Average response time | 1.89 s | 1.93 s |
+| Average input tokens | 263 | 263 |
+| Average output tokens | 205 | 97 |
+| Cost per 1,000 questions | About $0.13 | About $1.50 |
+
+Costs use the prices on 2026-12-29, per million input and output tokens: $0.10 and $0.50 for Haiku, $2 and $10 for Sonnet.
+
+Sonnet's answers were shorter and closer to the question. Haiku often added details nobody asked for, which the Step 6 prompt will try to fix.
+
+**Limits:** each question was asked once, using one short policy, and the questions were too easy to separate the models on accuracy. The choice should be checked again once retrieval and the golden set exist.
+
+### Other findings
+
+- **Answers vary in wording:** the same question asked five times gave four different answers, all correct. Tests should check facts, not exact wording.
+- **Temperature could not be compared:** a request with temperature 0.2 gave no error, but Haiku 5.5 does not support changing it, so OpenRouter probably ignored it.
+- **No invented policy facts:** Haiku was asked about parental leave six times, three with no policy and three with only the leave policy. Each time it said it did not have the answer. This was one question, so it does not prove that Haiku never invents facts.
+
+The full answers are in [eval/results/](eval/results/).
+
 ## Evaluation
 
 The golden set will hold 30 questions: 20 for tuning and 10 held out until the end.
@@ -137,7 +172,7 @@ The golden set will hold 30 questions: 20 for tuning and 10 held out until the e
 | Unanswerable questions correctly declined, all 30 questions | At least 5 of 6 | Not run yet |
 | Human and judge agreement | At least 12 of 15 | Not run yet |
 
-The model choice (Step 5), prompt comparison (Step 6) and retrieval experiments (Step 12) will be added here with their evidence.
+The prompt comparison (Step 6) and retrieval experiments (Step 12) will be added here with their evidence.
 
 ## Known limits
 

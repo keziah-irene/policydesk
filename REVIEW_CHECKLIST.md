@@ -57,10 +57,10 @@ Tick an item only after it has been checked by a person.
 
 - [x] **5.1** `ask_claude(system, messages)` in `llm.py` uses the Messages API, a system prompt and text content blocks, and reads the model name from settings.
 - [x] **5.2** The same question was sent five times and the variation recorded, then repeated with a second temperature or top-p value if the model accepts one, changing one setting at a time.
-- [ ] **5.3** A question about a policy that was not supplied was asked, and any hallucination was recorded.
-- [ ] **5.4** Two Claude models were compared on five questions by quality, response time and tokens, and one was chosen with a reason.
-- [ ] **5.5** The README explains when to use prompting, RAG or fine-tuning, with one PolicyDesk example each.
-- [ ] **Done when:** The README holds the model choice with evidence, and no key appears in the code or Git history.
+- [x] **5.3** A question about a policy that was not supplied was asked, and any hallucination was recorded.
+- [x] **5.4** Two Claude models were compared on five questions by quality, response time and tokens, and one was chosen with a reason.
+- [x] **5.5** The README explains when to use prompting, RAG or fine-tuning, with one PolicyDesk example each.
+- [x] **Done when:** The README holds the model choice with evidence, and no key appears in the code or Git history.
 
 ### Step 6. Prompt engineering
 

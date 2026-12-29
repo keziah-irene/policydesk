@@ -22,6 +22,8 @@ class Settings(BaseSettings):
     # SecretStr keeps the key out of logs and printed settings.
     anthropic_api_key: SecretStr
     claude_model: str
+    # Only for comparing two models (Step 5).
+    claude_capable_model: str | None = None
     # Only for a service compatible with the Claude API. Blank means Anthropic.
     anthropic_base_url: str | None = None
     # Optional until the steps that use them: 8 and 10.

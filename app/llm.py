@@ -39,15 +39,18 @@ def user_message(text: str) -> MessageParam:
 def ask_claude(
     system: str,
     messages: Iterable[MessageParam],
+    model: str | None = None,
     extra_body: dict[str, object] | None = None,
+    max_tokens: int = MAX_OUTPUT_TOKENS,
 ) -> Message:
     """Send a conversation to Claude and return the full reply.
 
+    The model comes from settings unless another is given.
     extra_body sends settings the SDK has no argument for, such as temperature.
     """
     return get_client().messages.create(
-        model=get_settings().claude_model,
-        max_tokens=MAX_OUTPUT_TOKENS,
+        model=model or get_settings().claude_model,
+        max_tokens=max_tokens,
         system=[{"type": "text", "text": system}],
         messages=messages,
         extra_body=extra_body,
