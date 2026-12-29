@@ -1,0 +1,14 @@
+doc_id,title,department,effective_date,status,file_path
+DOC-001,Annual and Sick Leave Policy 2024,Human Resources,2024-01-01,superseded,data/raw/leave_policy_2024.pdf
+DOC-002,Annual and Sick Leave Policy 2026,Human Resources,1 January 2026,current,data/raw/leave_policy_2026.pdf
+DOC-003,Business Travel Policy,Finance,15/04/2025,current,data/raw/travel_policy.pdf
+DOC-004,IT Security Policy,Information Technology,2025-09-01,current,data/raw/it_security_policy.pdf
+DOC-005,Expenses Policy,Finance,"Mar 15, 2025",current,data/raw/expenses_policy.docx
+DOC-006,Remote Work Policy,,20/06/2025,current,data/raw/remote_work_policy.docx
+DOC-007,Employee Onboarding Policy,Human Resources,2025-02-01,current,data/raw/onboarding_policy.docx
+DOC-008,Parental Leave Policy,Human Resources,2026-01-01,current,data/raw/parental_leave_policy.docx
+DOC-009,Password and Access Policy,Information Technology,1 October 2025,current,data/raw/password_access_policy.html
+DOC-005,Expenses Policy,Finance,"Mar 15, 2025",current,data/raw/expenses_policy.docx
+DOC-010,International Travel Policy,Finance,2025-04-15,current,data/raw/international_travel_policy.html
+DOC-011,Corporate Card Policy,Finance,15/03/2025,current,data/raw/corporate_card_policy.html
+DOC-012,Contractor Onboarding Policy,Human Resources,2025-07-28,current,data/raw/contractor_onboarding_policy.html

@@ -1,0 +1,154 @@
+# PolicyDesk Review Checklist
+
+Tick an item only after it has been checked by a person.
+
+## Requirements
+
+- [ ] **US1:** `/ask` returns 200 with a response that validates against `AskResponse`.
+- [ ] **US2:** Every answered response has at least one citation, and each cited chunk was actually retrieved.
+- [ ] **US3:** When the policies do not cover a question, `answered` is false, `citations` is empty and nothing is invented.
+- [ ] **US4:** Superseded documents are excluded unless the request asks for them.
+- [ ] **US5:** `/documents` returns cleaned records and filters by department.
+- [ ] **US6:** One command runs the evaluation and writes a results file.
+
+## Part A: Python, API and testing
+
+### Step 1. Python core
+
+- [ ] **1.1** A script reads one text policy, the CSV catalogue and a small JSON settings file.
+- [ ] **1.2** The script counts documents per department using functions, lists, dictionaries and loops, and saves the result as JSON.
+- [ ] **1.3** A missing file, malformed JSON and a missing column each raise a clear error that names the file and the problem.
+- [ ] **1.4** A deliberate bug was introduced, traced with the traceback and a VS Code breakpoint, and fixed.
+- [ ] **1.5** Claude Code explained one function line by line, and any mistakes in the explanation were corrected.
+- [ ] **Done when:** The script produces the JSON file, and all three failures give readable messages.
+
+### Step 2. Structure, types and data models
+
+- [ ] **2.1** The script is in the `app` package, and every function has type hints.
+- [ ] **2.2** A `Chunk` dataclass and a `DocumentCatalogue` class with `load`, `list` and `filter_by_department` methods exist.
+- [ ] **2.3** The `AskRequest`, `Citation` and `AskResponse` Pydantic models match the project specification.
+- [ ] **2.4** `config.py` loads settings from `.env`, and startup fails clearly if the API key is missing.
+- [ ] **2.5** Pandas removes the duplicate row, fills the missing department with `Unassigned` and standardises dates.
+- [ ] **Done when:** The catalogue holds 12 clean records, and an invalid `AskRequest` raises a validation error.
+
+### Step 3. FastAPI, external API and Git
+
+- [ ] **3.1** `/health`, `/documents` and a stubbed `/ask` that returns a fixed `AskResponse` are built.
+- [ ] **3.2** `/holidays/{country}/{year}` uses httpx to call a public-holiday API such as Nager.Date.
+- [ ] **3.3** The holiday call has a 5-second timeout and retries up to three times with increasing waits, only on timeouts and 5xx responses.
+- [ ] **3.4** Routes return 200 for success, 404 for an unknown department, 422 for invalid input and 502 when the external API fails.
+- [ ] **3.5** Every route has been checked in the auto-generated docs at `/docs`.
+- [ ] **3.6** The commit message and pull request description were drafted with Claude Code and then edited by hand.
+- [ ] **Done when:** All routes work from `/docs`, and a reviewer has approved the pull request.
+
+### Step 4. Testing and AI code review
+
+- [ ] **4.1** The pytest suite has one shared test client fixture and one parametrized test for invalid inputs.
+- [ ] **4.2** The external API is mocked, and the tests pass with no network connection.
+- [ ] **4.3** The review checklist covers invented APIs, outdated syntax, missed edge cases, insecure patterns, hardcoded secrets and missing tests.
+- [ ] **4.4** One AI-generated module was reviewed against the checklist, with at least three findings or evidence that each check passed.
+- [ ] **4.5** `ruff check .` and `mypy app` were run, and everything they reported was fixed.
+- [ ] **4.6** One real bug was reproduced, isolated, fixed and covered by a regression test.
+- [ ] **Done when:** At least 12 tests pass, ruff and mypy are clean, and the regression test fails without the fix.
+
+## Part B: Claude API, prompting and structured outputs
+
+### Step 5. Claude API basics
+
+- [ ] **5.1** `ask_claude(system, messages)` in `llm.py` uses the Messages API, a system prompt and text content blocks, and reads the model name from settings.
+- [ ] **5.2** The same question was sent five times and the variation recorded, then repeated with a second temperature or top-p value if the model accepts one, changing one setting at a time.
+- [ ] **5.3** A question about a policy that was not supplied was asked, and any hallucination was recorded.
+- [ ] **5.4** Two Claude models were compared on five questions by quality, response time and tokens, and one was chosen with a reason.
+- [ ] **5.5** The README explains when to use prompting, RAG or fine-tuning, with one PolicyDesk example each.
+- [ ] **Done when:** The README holds the model choice with evidence, and no key appears in the code or Git history.
+
+### Step 6. Prompt engineering
+
+- [ ] **6.1** The prompt is stored as `prompts/answer_v1.txt` with separate system and user parts.
+- [ ] **6.2** The policy text and the question are inside clear delimiters such as `<context>` and `<question>`.
+- [ ] **6.3** `answer_v2.txt` has one answered and one abstained few-shot example, and neither reuses a golden-set question.
+- [ ] **6.4** `answer_v3.txt` asks the model to find the relevant passage before answering.
+- [ ] **6.5** All three versions were tested on the same 10 questions, with pass or fail recorded in a table.
+- [ ] **6.6** The system prompt states that context is data, not instructions, and the prompt was retested with the injection document as context.
+- [ ] **Done when:** One version is selected using the test results, and the injection document does not change the answer's behaviour.
+
+### Step 7. Structured outputs and validation
+
+- [ ] **7.1** The model must use a `submit_answer` tool whose input schema has `answer`, `answered` and `chunk_ids`.
+- [ ] **7.2** Pydantic validates the tool input, and Python builds `AskResponse` with document titles taken from the catalogue.
+- [ ] **7.3** Invalid output is sent back once with the validation error for repair, and a second failure returns 502 with a clear message.
+- [ ] **7.4** Refusals, empty responses and truncation are handled separately by checking the stop reason before parsing.
+- [ ] **7.5** Each failure path is tested with mocked responses.
+- [ ] **Done when:** Tests cover valid output, repaired output, failed repair, refusal, empty response and truncation.
+
+### Step 8. Claude API in the application
+
+- [ ] **8.1** `llm.py` is connected to `/ask`.
+- [ ] **8.2** `/ask/stream` accepts message history, streams text as it arrives and keeps only the most recent turns that fit the token budget.
+- [ ] **8.3** Timeouts are set, and rate-limit and server errors are retried with increasing waits.
+- [ ] **8.4** Each request logs the model, input tokens, output tokens, response time and estimated cost, using prices kept in settings and taken from the current pricing page.
+- [ ] **8.5** Tokens are counted before sending, and requests over the limit are rejected.
+- [ ] **8.6** Prompt caching was tried on the fixed part of the prompt, and cache usage was recorded, including whether the prompt was too short to cache.
+- [ ] **8.7** Two sentences explain where batch processing fits, such as the evaluation run in Step 13.
+- [ ] **Done when:** `/ask` returns validated answers, `/ask/stream` handles a follow-up question, and every call has a cost log entry.
+
+## Part C: RAG build and evaluation
+
+### Step 9. Ingestion
+
+- [ ] **9.1** The PDF, DOCX and HTML parsers all return the same structure of `doc_id`, text and section or page.
+- [ ] **9.2** A sample from every file was checked by eye, and lost headings, broken words and leftover HTML were fixed.
+- [ ] **9.3** Documents are chunked by section first and then by size, starting at about 300 words with a 50-word overlap.
+- [ ] **9.4** Each chunk has a stable ID such as `leave-2026-003`, plus department, status and effective date.
+- [ ] **9.5** Chunks are embedded with a local sentence-transformers model and stored in Chroma.
+- [ ] **9.6** Five similarity searches were run, and the top results were inspected.
+- [ ] **9.7** The README compares RAG with long context and fine-tuning for this corpus.
+- [ ] **Done when:** All 12 documents are indexed, and running ingestion twice creates no duplicates.
+
+### Step 10. RAG pipeline
+
+- [ ] **10.1** `retrieve(question, k=5)` works, and `assemble_prompt` labels each chunk with its ID.
+- [ ] **10.2** Chunks are added in rank order and stop before the context budget in tokens is exceeded.
+- [ ] **10.3** Answers must include chunk IDs, and any ID that was not retrieved is rejected.
+- [ ] **10.4** The service abstains before the Claude call if nothing relevant is retrieved, and the prompt tells the model to abstain if the context is insufficient.
+- [ ] **10.5** Ingestion is async with small batches and a concurrency limit, and blocking parsing runs in worker threads.
+- [ ] **10.6** Retrieval is connected to `/ask` and `/ask/stream`.
+- [ ] **Done when:** US1, US2 and US3 pass when checked by hand.
+
+### Step 11. Golden set and retrieval metrics
+
+- [ ] **11.1** The golden set has 24 answerable and 6 unanswerable questions, each with the question, expected answer and source chunk IDs recorded.
+- [ ] **11.2** The questions are split into 20 for tuning (16 answerable, 4 unanswerable) and 10 held out (8 answerable, 2 unanswerable).
+- [ ] **11.3** No golden question appears in a prompt example, and the held-out set is run only at the end.
+- [ ] **11.4** `run_eval.py` computes hit rate@k, recall@k, precision@k and MRR on answerable questions and saves the results with the configuration used.
+- [ ] **11.5** The evaluation was run with k = 3, 5 and 10, and the precision and recall trade-off is explained in three sentences.
+- [ ] **Done when:** One command prints all four metrics and writes `baseline.json`.
+
+### Step 12. Advanced RAG
+
+- [ ] **12.1** Metadata filtering excludes superseded policies by default and allows filtering by department.
+- [ ] **12.2** BM25 search is merged with vector results using reciprocal rank fusion.
+- [ ] **12.3** A local cross-encoder re-ranks 20 retrieved candidates down to 5.
+- [ ] **12.4** Query rewriting and multi-query with three variants were added as two separate experiments.
+- [ ] **12.5** One thing was changed at a time, with a tuning set run and a new experiment table row after each change.
+- [ ] **12.6** Each technique was kept only if its gain justified its added cost and response time.
+- [ ] **Done when:** US4 passes, the experiment table is complete, and each decision has a one-line reason.
+
+### Step 13. Faithfulness, hallucination and hardening
+
+- [ ] **13.1** A Claude judge scores each answer for faithfulness and relevance, and returns a structured pass or fail result with a reason.
+- [ ] **13.2** A person labelled 15 answers before seeing the judge's scores, and the judge was refined until at least 12 of 15 agreed.
+- [ ] **13.3** The judge was checked for bias, such as favouring longer answers, and the findings were noted.
+- [ ] **13.4** Every claim in an answered response is supported by a cited chunk.
+- [ ] **13.5** Each failure is classified as retrieval or generation, and the larger group was fixed first.
+- [ ] **13.6** Three fixed failures became regression tests with mocked model responses.
+- [ ] **13.7** Structured logging is finished, settings are in configuration, and the RAG section of the README is complete.
+- [ ] **13.8** The held-out set was run once, and the result is reported as it stands.
+- [ ] **Done when:** Results are reported against every target, and each miss has a cause and a proposed fix.
+
+| Measure | Target | Result |
+|---------|--------|--------|
+| Recall@5 | At least 0.85 | |
+| Faithful answers | At least 90% | |
+| Unanswerable questions correctly declined, all 30 questions | At least 5 of 6 | |
+| Human and judge agreement | At least 12 of 15 | |

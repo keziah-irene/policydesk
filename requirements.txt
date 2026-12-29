@@ -1,0 +1,16 @@
+fastapi
+uvicorn
+httpx
+pydantic
+pydantic-settings
+pandas
+anthropic
+chromadb
+sentence-transformers
+rank-bm25
+pypdf
+python-docx
+beautifulsoup4
+pytest
+ruff
+mypy
