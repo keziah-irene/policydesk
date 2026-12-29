@@ -13,7 +13,7 @@ It is a small-scale rehearsal for the Enterprise Knowledge Assistant capstone.
 | Setup | Folder structure, requirements, synthetic data | Complete |
 | A (Steps 1 to 4) | Python, API and testing | Complete |
 | B (Steps 5 to 8) | Claude API, prompting and structured outputs | Complete |
-| C (Steps 9 to 13) | RAG build and evaluation | Step 10 complete |
+| C (Steps 9 to 13) | RAG build and evaluation | Step 11 complete |
 
 [REVIEW_CHECKLIST.md](REVIEW_CHECKLIST.md) lists every task and acceptance check.
 
@@ -62,7 +62,7 @@ The service needs `ANTHROPIC_API_KEY` and `CLAUDE_MODEL` in a `.env` file to sta
 | Compare two Claude models (paid calls) | `python -m eval.compare_models` | Now |
 | Compare the three prompt versions (paid calls) | `python -m eval.compare_prompts` | Now |
 | Try prompt caching (paid calls) | `python -m eval.caching` | Now |
-| Run the evaluation | `python eval/run_eval.py` | From Step 11 |
+| Measure the search on the golden questions (free) | `python -m eval.run_eval [name]` | Now |
 
 ## Project structure
 
@@ -89,7 +89,8 @@ policydesk/
     summary_settings.json  # paths for the summary
   eval/
     golden.json        # 30 golden questions
-    run_eval.py        # evaluation script
+    golden.py          # loads the tuning or held-out questions
+    run_eval.py        # measures the search on the golden questions
     common.py          # helpers shared by the experiments
     variation.py       # repeats one question to compare the answers
     unsupplied_policy.py  # asks about a policy Claude was not given
@@ -106,8 +107,6 @@ policydesk/
   REVIEW_CHECKLIST.md
   README.md
 ```
-
-`golden.json` and `run_eval.py` are empty placeholders for now.
 
 ## Synthetic data
 
@@ -259,21 +258,55 @@ The full answers are in [compare_prompts.json](eval/results/compare_prompts.json
 
 ## Evaluation
 
-The golden set will hold 30 questions: 20 for tuning and 10 held out until the end.
+The golden set in [golden.json](eval/golden.json) has 30 questions, each with an expected answer and the chunks that hold it:
+
+| | Answerable | Not covered | Total |
+|---|---|---|---|
+| Tuning | 16 | 4 | 20 |
+| Held out until the end | 8 | 2 | 10 |
+
+- **Coverage:** all 11 current policies have at least one question. The 2024 leave policy is never a correct source, because it is superseded.
+- **Types:** direct questions, form codes, tables, calculations, facts from several chunks, everyday wording, and facts that differ between the 2024 and 2026 policies.
+- **No leaks:** a test checks that no golden question appears in a prompt or an earlier experiment.
+- **Written before searching:** the questions come from the policy text, and were not chosen by how well the search handles them.
+- **Held-out questions:** the loader returns the tuning questions unless the held-out ones are asked for by name.
 
 | Measure | Target | Result |
 |---------|--------|--------|
-| Recall@5 | At least 0.85 | Not run yet |
+| Recall@5 | At least 0.85 | 1.000 on the tuning questions. Held-out questions not run yet |
 | Faithful answers | At least 90% | Not run yet |
 | Unanswerable questions correctly declined, all 30 questions | At least 5 of 6 | Not run yet |
 | Human and judge agreement | At least 12 of 15 | Not run yet |
+
+### Search baseline
+
+`python -m eval.run_eval` measures the vector search on the 16 answerable tuning questions and saves [baseline.json](eval/results/baseline.json) with the configuration used. It makes no Claude calls.
+
+| k | Hit rate | Recall | Precision | MRR |
+|---|---|---|---|---|
+| 3 | 0.938 | 0.938 | 0.354 | 0.760 |
+| 5 | 1.000 | 1.000 | 0.225 | 0.776 |
+| 10 | 1.000 | 1.000 | 0.113 | 0.776 |
+
+- **Hit rate:** the share of questions with at least one source chunk in the top k.
+- **Recall:** the share of a question's source chunks that are in the top k.
+- **Precision:** the share of the k chunks that are source chunks.
+- **MRR:** how high the first source chunk ranks, where 1 means always first.
+
+**Precision and recall trade-off:** Raising k from 3 to 5 lifts recall from 0.938 to 1.000, because one source chunk ranks fourth, but precision falls from 0.354 to 0.225. Going from 5 to 10 finds nothing more and halves precision, so it only adds unrelated text and cost. PolicyDesk therefore uses k = 5, where precision cannot go above 0.225 because most questions have only one source chunk.
+
+**What this does not show:**
+
+- Recall at 5 is already perfect, so it cannot show whether a Step 12 change helps. MRR and recall at 3 can.
+- One question changes recall by up to about 0.06, so small differences may be chance.
+- A chunk from the superseded 2024 policy is in the top five for 5 of the 16 questions. These scores do not count that as an error.
 
 The retrieval experiments (Step 12) will be added here with their evidence.
 
 ## Known limits
 
 - Superseded policies are not filtered out yet, so the 2024 leave policy can be used in an answer. The `department` and `include_superseded` options have no effect until Step 12.
-- Answer quality has not been measured yet (Steps 11 and 13).
+- Answer quality has not been measured yet (Step 13).
 - The holiday API has no data for some countries, including India, and covers only a few years (2025 to 2031 when checked).
 - Package versions are not pinned, so installs may differ over time.
 - The corpus is small and synthetic, so results may not carry over to real policy documents.
