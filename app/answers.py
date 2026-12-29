@@ -1,12 +1,16 @@
 """Get an answer from Claude through a tool, check it, and build the API response."""
 
-from anthropic.types import Message, ToolParam
+import logging
+
+from anthropic.types import Message, MessageParam, ToolParam, ToolResultBlockParam
 from pydantic import ValidationError
 
 from app.documents import DocumentCatalogue
 from app.llm import ask_claude, user_message
 from app.models import AskResponse, Chunk, Citation, SubmittedAnswer
 from app.prompt_loader import ABSTAIN_ANSWER, build_prompt
+
+logger = logging.getLogger(__name__)
 
 PROMPT_VERSION = "answer_v4"
 
@@ -34,6 +38,10 @@ SUBMIT_ANSWER_TOOL: ToolParam = {
         "additionalProperties": False,
     },
 }
+
+
+class AnswerError(RuntimeError):
+    """Claude gave no usable answer. The message is safe to show to the user."""
 
 
 class InvalidAnswerError(ValueError):
@@ -86,10 +94,60 @@ def build_response(
     return AskResponse(answer=submission.answer, answered=True, citations=citations)
 
 
+def check_stop_reason(message: Message) -> None:
+    """Raise an error for a reply that should not be read as an answer."""
+    if message.stop_reason == "refusal":
+        raise AnswerError("Claude refused to answer this question.")
+    if message.stop_reason in ("max_tokens", "model_context_window_exceeded"):
+        raise AnswerError("Claude's answer was cut off before it was complete.")
+    if message.stop_reason not in ("tool_use", "end_turn"):
+        raise AnswerError("Claude stopped before giving an answer.")
+    # Thinking alone counts as empty, because it holds no answer.
+    if not any(
+        block.type == "tool_use" or (block.type == "text" and block.text.strip())
+        for block in message.content
+    ):
+        raise AnswerError("Claude returned an empty answer.")
+
+
+def repair_messages(message: Message, problem: str) -> list[MessageParam]:
+    """Return Claude's reply followed by a request to correct it."""
+    request = f"Your answer was not accepted. {problem}. Call submit_answer once, corrected."
+    # Every tool call needs a result, or the API rejects the conversation.
+    results: list[ToolResultBlockParam] = [
+        {"type": "tool_result", "tool_use_id": block.id, "content": request, "is_error": True}
+        for block in message.content
+        if block.type == "tool_use"
+    ]
+    return [
+        {"role": "assistant", "content": message.content},
+        {"role": "user", "content": results} if results else user_message(request),
+    ]
+
+
 def answer_question(
     question: str, chunks: list[Chunk], catalogue: DocumentCatalogue
 ) -> AskResponse:
-    """Ask Claude a question about the supplied chunks and return a checked answer."""
+    """Ask Claude about the supplied chunks and return a checked answer.
+
+    An invalid answer gets one repair attempt. Raises AnswerError if there is no valid answer.
+    """
     prompt = build_prompt(PROMPT_VERSION, chunks, question)
-    message = ask_claude(prompt.system, [user_message(prompt.user)], tools=[SUBMIT_ANSWER_TOOL])
-    return build_response(read_submission(message), chunks, catalogue)
+    messages = [user_message(prompt.user)]
+
+    def ask() -> Message:
+        message = ask_claude(prompt.system, messages, tools=[SUBMIT_ANSWER_TOOL])
+        check_stop_reason(message)
+        return message
+
+    message = ask()
+    try:
+        return build_response(read_submission(message), chunks, catalogue)
+    except InvalidAnswerError as error:
+        logger.warning("Invalid answer, asking for a repair: %s", error)
+        messages += repair_messages(message, str(error))
+    try:
+        return build_response(read_submission(ask()), chunks, catalogue)
+    except InvalidAnswerError as error:
+        logger.warning("Invalid answer after the repair: %s", error)
+        raise AnswerError("Claude's answer was still invalid after one repair attempt.") from error
