@@ -18,3 +18,4 @@
 | 14 | 2026-12-29 | Start Step 2 on `feature/data-models` | Data models, pandas catalogue, `.env` settings and tests | Guessing unknown date formats | An unreadable date raises an error instead |
 | 15 | 2026-12-29 | Draft the Step 2 pull request description | Short summary, features and file list | None | Branch reviewed against `main` first |
 | 16 | 2026-12-29 | Start Step 3 on `feature/fastapi`, up to 3.3 | Routes, holiday client with timeout and retry, and tests | Nager.Date v3 API; treating an empty `204` reply as bad data | v3 ends on 2027-01-31, so v4 is used; a live test showed `204` means no data for that country |
+| 17 | 2026-12-29 | Complete 3.4 and 3.5 | 404 and 502 responses with tests; every route run from `/docs` in Edge | None | All 8 success and error cases returned the expected code |

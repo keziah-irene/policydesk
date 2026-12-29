@@ -5,11 +5,11 @@ from contextlib import asynccontextmanager
 from typing import Annotated
 
 import httpx
-from fastapi import Depends, FastAPI, Path, Request
+from fastapi import Depends, FastAPI, HTTPException, Path, Request
 
 from app.config import PROJECT_ROOT, load_settings
 from app.documents import DocumentCatalogue
-from app.holidays import fetch_public_holidays
+from app.holidays import HolidayServiceError, fetch_public_holidays
 from app.models import AskRequest, AskResponse, Document, Holiday
 
 CATALOGUE_PATH = PROJECT_ROOT / "data" / "documents.csv"
@@ -44,7 +44,7 @@ def health() -> dict[str, str]:
     return {"status": "ok"}
 
 
-@app.get("/documents")
+@app.get("/documents", responses={404: {"description": "Unknown department"}})
 def list_documents(
     catalogue: Annotated[DocumentCatalogue, Depends(get_catalogue)],
     department: str | None = None,
@@ -52,17 +52,26 @@ def list_documents(
     """List the policy documents, optionally for one department."""
     if department is None:
         return catalogue.list()
-    return catalogue.filter_by_department(department)
+    documents = catalogue.filter_by_department(department)
+    if not documents:
+        raise HTTPException(status_code=404, detail=f"Unknown department: {department}")
+    return documents
 
 
-@app.get("/holidays/{country}/{year}")
+@app.get(
+    "/holidays/{country}/{year}",
+    responses={502: {"description": "The holiday API failed or has no data"}},
+)
 async def list_holidays(
     client: Annotated[httpx.AsyncClient, Depends(get_http_client)],
     country: Annotated[str, Path(pattern="^[A-Za-z]{2}$", description="Two-letter country code")],
     year: Annotated[int, Path(ge=1900, le=2100)],
 ) -> list[Holiday]:
     """List a country's public holidays for one year."""
-    return await fetch_public_holidays(client, country, year)
+    try:
+        return await fetch_public_holidays(client, country, year)
+    except HolidayServiceError as error:
+        raise HTTPException(status_code=502, detail=str(error)) from error
 
 
 @app.post("/ask")

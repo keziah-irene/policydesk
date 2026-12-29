@@ -69,6 +69,44 @@ def test_holidays_route_returns_holidays(client: TestClient) -> None:
     ]
 
 
+def test_unknown_department_returns_404(client: TestClient) -> None:
+    response = client.get("/documents", params={"department": "Legal"})
+    assert response.status_code == 404
+    assert response.json() == {"detail": "Unknown department: Legal"}
+
+
+def test_holiday_api_failure_returns_502(client: TestClient) -> None:
+    mock_client = httpx.AsyncClient(
+        transport=httpx.MockTransport(lambda request: httpx.Response(404))
+    )
+    app.dependency_overrides[get_http_client] = lambda: mock_client
+    try:
+        response = client.get("/holidays/GB/2026")
+    finally:
+        app.dependency_overrides.clear()
+
+    assert response.status_code == 502
+    assert response.json() == {"detail": "The holiday API returned status 404"}
+
+
+@pytest.mark.parametrize(
+    ("method", "url", "body"),
+    [
+        ("GET", "/holidays/GBR/2026", None),
+        ("GET", "/holidays/GB/1500", None),
+        ("GET", "/holidays/GB/next", None),
+        ("POST", "/ask", {}),
+        ("POST", "/ask", {"question": "Hi"}),
+        ("POST", "/ask", {"question": "a" * 501}),
+    ],
+    ids=["country", "year_range", "year_text", "no_question", "short", "long"],
+)
+def test_invalid_input_returns_422(
+    client: TestClient, method: str, url: str, body: dict[str, str] | None
+) -> None:
+    assert client.request(method, url, json=body).status_code == 422
+
+
 def test_app_does_not_start_without_api_key(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
     monkeypatch.setattr("app.main.load_settings", partial(load_settings, env_file=None))
