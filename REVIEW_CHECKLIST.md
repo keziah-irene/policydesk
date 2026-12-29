@@ -100,10 +100,10 @@ Tick an item only after it has been checked by a person.
 - [x] **9.2** A sample from every file was checked by eye, and lost headings, broken words and leftover HTML were fixed.
 - [x] **9.3** Documents are chunked by section first and then by size, starting at about 300 words with a 50-word overlap.
 - [x] **9.4** Each chunk has a stable ID such as `leave-2026-003`, plus department, status and effective date.
-- [ ] **9.5** Chunks are embedded with a local sentence-transformers model and stored in Chroma.
-- [ ] **9.6** Five similarity searches were run, and the top results were inspected.
-- [ ] **9.7** The README compares RAG with long context and fine-tuning for this corpus.
-- [ ] **Done when:** All 12 documents are indexed, and running ingestion twice creates no duplicates.
+- [x] **9.5** Chunks are embedded with a local sentence-transformers model and stored in Chroma.
+- [x] **9.6** Five similarity searches were run, and the top results were inspected.
+- [x] **9.7** The README compares RAG with long context and fine-tuning for this corpus.
+- [x] **Done when:** All 12 documents are indexed, and running ingestion twice creates no duplicates.
 
 ### Step 10. RAG pipeline
 

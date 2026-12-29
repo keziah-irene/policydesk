@@ -1,0 +1,185 @@
+{
+  "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+  "searches": [
+    {
+      "test": "old and new versions",
+      "query": "How many days of annual leave do I get?",
+      "results": [
+        {
+          "chunk_id": "leave-2024-006",
+          "section": "6. Leaving the company",
+          "status": "superseded",
+          "similarity": 0.672
+        },
+        {
+          "chunk_id": "leave-2024-002",
+          "section": "2. Leave entitlement",
+          "status": "superseded",
+          "similarity": 0.67
+        },
+        {
+          "chunk_id": "leave-2026-007",
+          "section": "7. Leaving the company",
+          "status": "current",
+          "similarity": 0.666
+        },
+        {
+          "chunk_id": "leave-2026-002",
+          "section": "2. Leave entitlement",
+          "status": "current",
+          "similarity": 0.665
+        },
+        {
+          "chunk_id": "leave-2026-003",
+          "section": "3. Requesting annual leave",
+          "status": "current",
+          "similarity": 0.663
+        }
+      ]
+    },
+    {
+      "test": "exact form code",
+      "query": "What is form HR-205 for?",
+      "results": [
+        {
+          "chunk_id": "onboarding-007",
+          "section": "7. Records",
+          "status": "current",
+          "similarity": 0.543
+        },
+        {
+          "chunk_id": "leave-2024-007",
+          "section": "7. Contact",
+          "status": "superseded",
+          "similarity": 0.423
+        },
+        {
+          "chunk_id": "onboarding-003",
+          "section": "3. First week",
+          "status": "current",
+          "similarity": 0.41
+        },
+        {
+          "chunk_id": "remote-work-002",
+          "section": "2. Eligibility",
+          "status": "current",
+          "similarity": 0.392
+        },
+        {
+          "chunk_id": "leave-2026-004",
+          "section": "4. Carry-over",
+          "status": "current",
+          "similarity": 0.379
+        }
+      ]
+    },
+    {
+      "test": "different words from the policy",
+      "query": "Someone stole my laptop, what now?",
+      "results": [
+        {
+          "chunk_id": "international-travel-007",
+          "section": "7. Devices",
+          "status": "current",
+          "similarity": 0.399
+        },
+        {
+          "chunk_id": "it-security-006",
+          "section": "6. Reporting an incident",
+          "status": "current",
+          "similarity": 0.345
+        },
+        {
+          "chunk_id": "it-security-003",
+          "section": "3. Device security",
+          "status": "current",
+          "similarity": 0.326
+        },
+        {
+          "chunk_id": "it-security-005",
+          "section": "5. Email and phishing",
+          "status": "current",
+          "similarity": 0.267
+        },
+        {
+          "chunk_id": "remote-work-005",
+          "section": "5. Security",
+          "status": "current",
+          "similarity": 0.26
+        }
+      ]
+    },
+    {
+      "test": "similar policies",
+      "query": "What can I spend on a hotel when I travel abroad?",
+      "results": [
+        {
+          "chunk_id": "international-travel-004",
+          "section": "4. Daily allowance",
+          "status": "current",
+          "similarity": 0.556
+        },
+        {
+          "chunk_id": "travel-004",
+          "section": "4. Hotels and meals",
+          "status": "current",
+          "similarity": 0.548
+        },
+        {
+          "chunk_id": "international-travel-008",
+          "section": "8. Personal days",
+          "status": "current",
+          "similarity": 0.383
+        },
+        {
+          "chunk_id": "expenses-003",
+          "section": "3. Limits",
+          "status": "current",
+          "similarity": 0.365
+        },
+        {
+          "chunk_id": "international-travel-002",
+          "section": "2. Approval",
+          "status": "current",
+          "similarity": 0.351
+        }
+      ]
+    },
+    {
+      "test": "not in any policy",
+      "query": "Does the company pay for a gym membership?",
+      "results": [
+        {
+          "chunk_id": "expenses-003",
+          "section": "3. Limits",
+          "status": "current",
+          "similarity": 0.322
+        },
+        {
+          "chunk_id": "onboarding-003",
+          "section": "3. First week",
+          "status": "current",
+          "similarity": 0.289
+        },
+        {
+          "chunk_id": "expenses-006",
+          "section": "6. Payment",
+          "status": "current",
+          "similarity": 0.284
+        },
+        {
+          "chunk_id": "travel-003",
+          "section": "3. Booking",
+          "status": "current",
+          "similarity": 0.258
+        },
+        {
+          "chunk_id": "expenses-005",
+          "section": "5. Costs that are not reimbursed",
+          "status": "current",
+          "similarity": 0.242
+        }
+      ]
+    }
+  ]
+}

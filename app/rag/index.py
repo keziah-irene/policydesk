@@ -1,0 +1,134 @@
+"""Store the policy chunks in Chroma and search them by meaning.
+
+Run from the project root to build or update the index: python -m app.rag.index
+The embedding model runs on this computer. It is downloaded once from Hugging Face.
+"""
+
+from dataclasses import asdict, dataclass
+from datetime import date
+from functools import lru_cache
+from pathlib import Path
+from typing import TYPE_CHECKING, Any
+
+import chromadb
+from chromadb.config import Settings as ChromaSettings
+
+from app.config import PROJECT_ROOT
+from app.documents import DocumentCatalogue
+from app.models import Chunk
+from app.rag.chunk import CATALOGUE_PATH, chunk_catalogue
+
+if TYPE_CHECKING:
+    from sentence_transformers import SentenceTransformer
+
+INDEX_PATH = PROJECT_ROOT / "chroma_db"
+COLLECTION_NAME = "policies"
+EMBEDDING_MODEL = "sentence-transformers/all-MiniLM-L6-v2"
+
+
+@dataclass(frozen=True)
+class SearchResult:
+    chunk: Chunk
+    # 1 means the same meaning, and about 0 means unrelated.
+    similarity: float
+
+
+@lru_cache
+def get_model() -> "SentenceTransformer":
+    # Imported here because it takes many seconds, and most commands do not need it.
+    from sentence_transformers import SentenceTransformer
+    from transformers.utils import logging
+
+    logging.disable_progress_bar()
+    try:
+        return SentenceTransformer(EMBEDDING_MODEL, device="cpu", local_files_only=True)
+    except OSError:
+        return SentenceTransformer(EMBEDDING_MODEL, device="cpu")  # downloads it
+
+
+def embed(texts: list[str]) -> list[list[float]]:
+    """Turn each text into a vector that represents its meaning."""
+    model = get_model()
+    limit = model.get_max_seq_length()
+    for text in texts:
+        # The model silently ignores the end of a text that is too long.
+        if limit and len(model.tokenizer(text, verbose=False)["input_ids"]) > limit:
+            raise ValueError(f"text is too long for the embedding model: {text[:60]!r}")
+    vectors: list[list[float]] = model.encode(texts, normalize_embeddings=True).tolist()
+    return vectors
+
+
+def open_collection(path: Path = INDEX_PATH) -> chromadb.Collection:
+    """Open the index, creating an empty one if there is none."""
+    client = chromadb.PersistentClient(path, ChromaSettings(anonymized_telemetry=False))
+    return client.get_or_create_collection(
+        COLLECTION_NAME,
+        configuration={"hnsw": {"space": "cosine"}},
+        embedding_function=None,
+        metadata={"embedding_model": EMBEDDING_MODEL},
+    )
+
+
+def index_chunks(collection: chromadb.Collection, chunks: list[Chunk]) -> None:
+    """Make the index hold exactly these chunks.
+
+    Chunks are saved by ID, so running this again replaces them instead of adding copies.
+    """
+    if not chunks:
+        raise ValueError("there are no chunks to index")
+    collection.upsert(
+        ids=[chunk.chunk_id for chunk in chunks],
+        embeddings=embed([chunk.text for chunk in chunks]),  # type: ignore[arg-type]
+        documents=[chunk.text for chunk in chunks],
+        metadatas=[to_metadata(chunk) for chunk in chunks],
+    )
+    old = set(collection.get(include=[])["ids"]) - {chunk.chunk_id for chunk in chunks}
+    if old:
+        collection.delete(ids=sorted(old))
+
+
+def search(collection: chromadb.Collection, query: str, k: int = 5) -> list[SearchResult]:
+    """Return the k chunks closest in meaning to the query, best first."""
+    found = collection.query(
+        query_embeddings=embed([query]),  # type: ignore[arg-type]
+        n_results=k,
+        include=["documents", "metadatas", "distances"],
+    )
+    assert found["documents"] and found["metadatas"] and found["distances"]
+    return [
+        SearchResult(to_chunk(chunk_id, text, dict(metadata)), similarity=1 - distance)
+        for chunk_id, text, metadata, distance in zip(
+            found["ids"][0],
+            found["documents"][0],
+            found["metadatas"][0],
+            found["distances"][0],
+            strict=True,
+        )
+    ]
+
+
+def to_metadata(chunk: Chunk) -> dict[str, Any]:
+    """Return a chunk's details in a form Chroma can store and filter."""
+    details = asdict(chunk) | {"effective_date": chunk.effective_date.isoformat()}
+    del details["chunk_id"], details["text"]
+    return details
+
+
+def to_chunk(chunk_id: str, text: str, metadata: dict[str, Any]) -> Chunk:
+    details: dict[str, Any] = metadata | {
+        "effective_date": date.fromisoformat(metadata["effective_date"])
+    }
+    return Chunk(chunk_id=chunk_id, text=text, **details)
+
+
+def main() -> None:
+    collection = open_collection()
+    before = collection.count()
+    index_chunks(collection, chunk_catalogue(DocumentCatalogue.load(CATALOGUE_PATH)))
+    metadatas = collection.get(include=["metadatas"])["metadatas"] or []
+    documents = len({metadata["doc_id"] for metadata in metadatas})
+    print(f"Chunks before: {before}, after: {collection.count()}, from {documents} documents")
+
+
+if __name__ == "__main__":
+    main()
