@@ -125,6 +125,20 @@ def repair_messages(message: Message, problem: str) -> list[MessageParam]:
     ]
 
 
+def log_answer(response: AskResponse, sent_chunks: list[Chunk], repaired: bool = False) -> None:
+    """Log the outcome, without the question or the answer."""
+    logger.info(
+        "Question finished",
+        extra={
+            "answered": response.answered,
+            "cited": [citation.chunk_id for citation in response.citations],
+            "chunks_sent": len(sent_chunks),
+            "repaired": repaired,
+            "prompt": PROMPT_VERSION,
+        },
+    )
+
+
 def answer_question(
     question: str, chunks: list[Chunk], catalogue: DocumentCatalogue
 ) -> AskResponse:
@@ -137,7 +151,9 @@ def answer_question(
     budget = get_settings().context_token_budget
     prompt, sent_chunks = assemble_prompt(PROMPT_VERSION, question, chunks, budget)
     if not sent_chunks:
-        return AskResponse(answer=ABSTAIN_ANSWER, answered=False, citations=[])
+        response = AskResponse(answer=ABSTAIN_ANSWER, answered=False, citations=[])
+        log_answer(response, sent_chunks)
+        return response
     messages = [user_message(prompt.user)]
 
     def ask() -> Message:
@@ -150,12 +166,16 @@ def answer_question(
 
     message = ask()
     try:
-        return build_response(read_submission(message), sent_chunks, catalogue)
+        response = build_response(read_submission(message), sent_chunks, catalogue)
+        log_answer(response, sent_chunks)
+        return response
     except InvalidAnswerError as error:
         logger.warning("Invalid answer, asking for a repair: %s", error)
         messages += repair_messages(message, str(error))
     try:
-        return build_response(read_submission(ask()), sent_chunks, catalogue)
+        response = build_response(read_submission(ask()), sent_chunks, catalogue)
+        log_answer(response, sent_chunks, repaired=True)
+        return response
     except InvalidAnswerError as error:
         logger.warning("Invalid answer after the repair: %s", error)
         raise AnswerError("Claude's answer was still invalid after one repair attempt.") from error

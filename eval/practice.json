@@ -1,0 +1,198 @@
+[
+  {
+    "id": "P01",
+    "split": "practice",
+    "type": "urgent, everyday words",
+    "question": "I left my work phone in a taxi. Who needs to know, and how fast?",
+    "expected_answer": "Report it within one hour of discovery. A security incident is reported to the security hotline on extension 4400.",
+    "source_chunk_ids": [
+      "it-security-003",
+      "it-security-006"
+    ]
+  },
+  {
+    "id": "P02",
+    "split": "practice",
+    "type": "several facts",
+    "question": "What paperwork do I need before flying out to see a client overseas, and how early?",
+    "expected_answer": "FIN-310 and FIN-312, at least 21 days before departure.",
+    "source_chunk_ids": [
+      "international-travel-002"
+    ]
+  },
+  {
+    "id": "P03",
+    "split": "practice",
+    "type": "everyday words",
+    "question": "I think my laptop has a virus. Should I turn it off?",
+    "expected_answer": "No, not unless the security team says so. Call extension 4400 immediately.",
+    "source_chunk_ids": [
+      "it-security-006"
+    ]
+  },
+  {
+    "id": "P04",
+    "split": "practice",
+    "type": "everyday words",
+    "question": "I'm pregnant. When do I have to tell the company, and how?",
+    "expected_answer": "On form HR-206, at least 12 weeks before the planned start date.",
+    "source_chunk_ids": [
+      "parental-leave-003"
+    ]
+  },
+  {
+    "id": "P05",
+    "split": "practice",
+    "type": "everyday words",
+    "question": "I had to work on a bank holiday. What do I get for it?",
+    "expected_answer": "One replacement day, to be taken within 60 days.",
+    "source_chunk_ids": [
+      "leave-2026-006"
+    ]
+  },
+  {
+    "id": "P06",
+    "split": "practice",
+    "type": "yes or no, table",
+    "question": "Can I buy a $700 monitor in one go with a standard company card?",
+    "expected_answer": "No, the single purchase limit is $500.",
+    "source_chunk_ids": [
+      "corporate-card-003"
+    ]
+  },
+  {
+    "id": "P07",
+    "split": "practice",
+    "type": "everyday words",
+    "question": "I've lost the receipt for a $40 taxi. Can I still claim it?",
+    "expected_answer": "Yes, with form FIN-206.",
+    "source_chunk_ids": [
+      "expenses-002"
+    ]
+  },
+  {
+    "id": "P08",
+    "split": "practice",
+    "type": "yes or no, everyday words",
+    "question": "The train to our other site takes three hours. Can I fly there instead?",
+    "expected_answer": "No, rail is chosen over air when the journey takes less than four hours.",
+    "source_chunk_ids": [
+      "travel-003"
+    ]
+  },
+  {
+    "id": "P09",
+    "split": "practice",
+    "type": "yes or no",
+    "question": "Could I work from my parents' place in Spain for six weeks?",
+    "expected_answer": "No, the limit is 20 working days in a calendar year.",
+    "source_chunk_ids": [
+      "remote-work-006"
+    ]
+  },
+  {
+    "id": "P10",
+    "split": "practice",
+    "type": "everyday words",
+    "question": "What happens to the holiday I haven't used if I quit?",
+    "expected_answer": "It is paid with the final salary.",
+    "source_chunk_ids": [
+      "leave-2026-007"
+    ]
+  },
+  {
+    "id": "P11",
+    "split": "practice",
+    "type": "calculation",
+    "question": "I'll have 11 days of holiday left at the end of the year. How many will I lose?",
+    "expected_answer": "3 days, because up to 8 can be carried over.",
+    "source_chunk_ids": [
+      "leave-2026-004"
+    ]
+  },
+  {
+    "id": "P12",
+    "split": "practice",
+    "type": "several documents",
+    "question": "It's my last week. What do I do with my company card, and when does my login stop working?",
+    "expected_answer": "Return the card to the Finance team by the last working day. Accounts are disabled by 18:00 that day.",
+    "source_chunk_ids": [
+      "corporate-card-008",
+      "password-access-006"
+    ]
+  },
+  {
+    "id": "P13",
+    "split": "practice",
+    "type": "several chunks",
+    "question": "I'm being sent to a high-risk country. Who has to sign it off, and which laptop do I take?",
+    "expected_answer": "A department head and the Chief Operating Officer. Ask IT for a loan laptop.",
+    "source_chunk_ids": [
+      "international-travel-002",
+      "international-travel-006",
+      "international-travel-007"
+    ]
+  },
+  {
+    "id": "P14",
+    "split": "practice",
+    "type": "several facts",
+    "question": "Someone new joins my team next month. What do I have to do before they arrive?",
+    "expected_answer": "Submit IT-110 at least seven working days before the start date, and name an onboarding buddy.",
+    "source_chunk_ids": [
+      "onboarding-002"
+    ]
+  },
+  {
+    "id": "P15",
+    "split": "practice",
+    "type": "wrong assumption",
+    "question": "If I come back from parental leave on shorter hours at first, my pay goes down, right?",
+    "expected_answer": "No, 80 percent of normal hours on full pay for the first four weeks.",
+    "source_chunk_ids": [
+      "parental-leave-006"
+    ]
+  },
+  {
+    "id": "P16",
+    "split": "practice",
+    "type": "yes or no",
+    "question": "Can a contractor use their own laptop?",
+    "expected_answer": "Yes, but only through the company virtual desktop.",
+    "source_chunk_ids": [
+      "contractor-onboarding-006"
+    ]
+  },
+  {
+    "id": "P17",
+    "split": "practice",
+    "type": "not covered",
+    "question": "Do I get paid extra for overtime?",
+    "expected_answer": "Declines, because no policy covers this.",
+    "source_chunk_ids": []
+  },
+  {
+    "id": "P18",
+    "split": "practice",
+    "type": "not covered, similar topic",
+    "question": "Can I claim my gym membership back as an expense?",
+    "expected_answer": "Declines, because no policy covers this.",
+    "source_chunk_ids": []
+  },
+  {
+    "id": "P19",
+    "split": "practice",
+    "type": "not covered, similar topic",
+    "question": "How much redundancy pay would I get?",
+    "expected_answer": "Declines, because no policy covers this.",
+    "source_chunk_ids": []
+  },
+  {
+    "id": "P20",
+    "split": "practice",
+    "type": "not covered, similar topic",
+    "question": "Is there free parking at the office?",
+    "expected_answer": "Declines, because no policy covers this.",
+    "source_chunk_ids": []
+  }
+]

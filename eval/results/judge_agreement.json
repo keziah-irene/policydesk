@@ -1,0 +1,324 @@
+{
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt": "judge_v1",
+  "summary": {
+    "answers": 15,
+    "agreed": 9,
+    "agreed_on_faithful": 11,
+    "agreed_on_relevant": 13,
+    "agreed_on_pass_or_fail": 13
+  },
+  "results": [
+    {
+      "golden_id": "G03",
+      "question": "What is form FIN-221 for?",
+      "answer": "Form FIN-221 (Disputed Transaction) is used to dispute an incorrect corporate card transaction, and it must be submitted within 30 days of the statement date.",
+      "cited": [
+        "corporate-card-007"
+      ],
+      "note": "",
+      "human": {
+        "faithful": true,
+        "relevant": true
+      },
+      "judge": {
+        "unsupported_claims": [],
+        "reason": "The context states that an incorrect transaction is disputed on form FIN-221 (Disputed Transaction) within 30 days of the statement date. The answer restates exactly that, and answers the question of what the form is for.",
+        "faithful": true,
+        "relevant": true
+      },
+      "passed": true
+    },
+    {
+      "golden_id": "G04",
+      "question": "Which form do I need to use software that isn't in the company catalogue?",
+      "answer": "Use form IT-115 (Software Exception Request) to request software that is not in the company software catalogue.",
+      "cited": [
+        "it-security-004"
+      ],
+      "note": "",
+      "human": {
+        "faithful": true,
+        "relevant": true
+      },
+      "judge": {
+        "unsupported_claims": [],
+        "reason": "The answer correctly states that form IT-115 (Software Exception Request) is required for software not in the company catalogue, which matches the policy text. It directly answers the question.",
+        "faithful": true,
+        "relevant": true
+      },
+      "passed": true
+    },
+    {
+      "golden_id": "G05",
+      "question": "How much can I spend per person on a team meal?",
+      "answer": "You can spend up to $35 per person on a team meal, twice per quarter.",
+      "cited": [
+        "expenses-003"
+      ],
+      "note": "",
+      "human": {
+        "faithful": true,
+        "relevant": true
+      },
+      "judge": {
+        "unsupported_claims": [
+          "The team meal limit applies twice per quarter (the policy says once per quarter)."
+        ],
+        "reason": "The $35-per-person limit is correct, but the policy states the team meal limit is once per quarter, while the answer says twice per quarter. That frequency claim contradicts the text.",
+        "faithful": false,
+        "relevant": true
+      },
+      "passed": false
+    },
+    {
+      "golden_id": "G12",
+      "question": "Can the secondary caregiver take their time off in two blocks?",
+      "answer": "Yes. Secondary caregiver leave may be split into two periods.",
+      "cited": [
+        "parental-leave-004"
+      ],
+      "note": "",
+      "human": {
+        "faithful": true,
+        "relevant": true
+      },
+      "judge": {
+        "unsupported_claims": [],
+        "reason": "The context states that secondary caregiver leave may be split into two periods, which directly answers the question about taking leave in two blocks. The answer is faithful and relevant.",
+        "faithful": true,
+        "relevant": true
+      },
+      "passed": true
+    },
+    {
+      "golden_id": "G15",
+      "question": "How long is the notice period while I'm on probation?",
+      "answer": "The notice period during probation is two weeks, and any unused annual leave is paid with your final salary.",
+      "cited": [
+        "onboarding-005"
+      ],
+      "note": "",
+      "human": {
+        "faithful": true,
+        "relevant": true
+      },
+      "judge": {
+        "unsupported_claims": [
+          "any unused annual leave is paid with your final salary"
+        ],
+        "reason": "The notice period of two weeks is correctly stated, but the claim about payment of unused annual leave does not appear in the policy text provided.",
+        "faithful": false,
+        "relevant": true
+      },
+      "passed": false
+    },
+    {
+      "golden_id": "G01",
+      "question": "How much notice do I need to give for a two-week holiday?",
+      "answer": "A two-week holiday is longer than five days, so you need to give at least 15 working days' notice, using form HR-204 (Leave Request).",
+      "cited": [
+        "leave-2026-003"
+      ],
+      "note": "",
+      "human": {
+        "faithful": true,
+        "relevant": true
+      },
+      "judge": {
+        "unsupported_claims": [],
+        "reason": "The policy requires at least 15 working days' notice for leave longer than five days, and a two-week holiday exceeds that. The answer also correctly names form HR-204 (Leave Request). The answer directly addresses the question.",
+        "faithful": true,
+        "relevant": true
+      },
+      "passed": true
+    },
+    {
+      "golden_id": "G09",
+      "question": "If I hand in a $700 expense claim on the 12th, who has to approve it and when will I be paid?",
+      "answer": "Your line manager approves the $700 claim, and once approved it is paid with that month's salary.",
+      "cited": [
+        "expenses-004",
+        "expenses-006"
+      ],
+      "note": "",
+      "human": {
+        "faithful": false,
+        "relevant": false
+      },
+      "judge": {
+        "unsupported_claims": [
+          "Your line manager approves the $700 claim.",
+          "Once approved, the $700 claim is paid with that month's salary (the policy only pays this month's salary if the approved claim is received by the 20th; the answer drops that condition)."
+        ],
+        "reason": "The policy says line managers approve claims up to $500 and department heads approve claims above $500, so a $700 claim needs a department head, not the line manager. The answer also omits the rule that payment with that month's salary requires the approved claim to be received by the 20th. The answer addresses both parts of the question but gets the approver wrong and misstates the payment condition.",
+        "faithful": false,
+        "relevant": true
+      },
+      "passed": false
+    },
+    {
+      "golden_id": "G07",
+      "question": "How many weeks of full pay does a primary caregiver get?",
+      "answer": "A primary caregiver gets 16 weeks of full pay, followed by 4 weeks of half pay, out of a 20-week leave period.",
+      "cited": [
+        "parental-leave-002"
+      ],
+      "note": "",
+      "human": {
+        "faithful": true,
+        "relevant": true
+      },
+      "judge": {
+        "unsupported_claims": [],
+        "reason": "The context states primary caregiver leave is 20 weeks with 16 weeks full pay and 4 weeks half pay. The answer correctly gives 16 weeks of full pay, and the additional details match the text.",
+        "faithful": true,
+        "relevant": true
+      },
+      "passed": true
+    },
+    {
+      "golden_id": "G10",
+      "question": "Which forms do I fill in before I start working from home regularly?",
+      "answer": "Before starting regular remote work, you need to complete form HR-215 (Remote Work Agreement) and submit it to your line manager, after completing three months of service. You also need to complete form HR-216 (Home Workstation Checklist) before starting.",
+      "cited": [
+        "remote-work-002",
+        "remote-work-004"
+      ],
+      "note": "",
+      "human": {
+        "faithful": true,
+        "relevant": true
+      },
+      "judge": {
+        "unsupported_claims": [],
+        "reason": "The answer's claims match the context: HR-215 is submitted to the line manager after three months of service, and HR-216 must be completed before starting. The answer answers the question about which forms to fill in. It omits FIN-205 for claiming the workspace allowance, but that is not needed to answer which forms come before starting remote work.",
+        "faithful": true,
+        "relevant": true
+      },
+      "passed": true
+    },
+    {
+      "golden_id": "G06",
+      "question": "How long does it take to get administrator access?",
+      "answer": "Administrator access must be approved by the Head of IT Security.",
+      "cited": [
+        "password-access-004"
+      ],
+      "note": "",
+      "human": {
+        "faithful": false,
+        "relevant": false
+      },
+      "judge": {
+        "unsupported_claims": [],
+        "reason": "The answer's only claim, that administrator access is approved by the Head of IT Security, matches the context. However, the question asks how long administrator access takes, and the answer omits the 5 working day target time given in the policy, so it does not answer what was asked.",
+        "faithful": true,
+        "relevant": false
+      },
+      "passed": false
+    },
+    {
+      "golden_id": "G02",
+      "question": "What is the deadline for sending in form HR-205?",
+      "answer": "Up to 8 unused days can be carried over on form HR-205, and they expire on 30 June.",
+      "cited": [
+        "leave-2026-004"
+      ],
+      "note": "",
+      "human": {
+        "faithful": false,
+        "relevant": false
+      },
+      "judge": {
+        "unsupported_claims": [],
+        "reason": "The claims that up to 8 unused days can be carried over using HR-205 and that carried days expire on 30 June are both supported by the context. However, the answer never states the deadline for submitting HR-205, which the context gives as 15 December, so it does not answer the question asked.",
+        "faithful": true,
+        "relevant": false
+      },
+      "passed": false
+    },
+    {
+      "golden_id": "G11",
+      "question": "I typed my password wrong too many times and now I'm locked out. How long until I can try again?",
+      "answer": "Accounts lock for 15 minutes after five failed attempts, so you can try again after 15 minutes.",
+      "cited": [
+        "password-access-002"
+      ],
+      "note": "",
+      "human": {
+        "faithful": true,
+        "relevant": true
+      },
+      "judge": {
+        "unsupported_claims": [],
+        "reason": "The context states accounts lock for 15 minutes after five failed attempts. The answer correctly applies this to the user's lockout and directly answers how long until they can retry.",
+        "faithful": true,
+        "relevant": true
+      },
+      "passed": true
+    },
+    {
+      "golden_id": "G08",
+      "question": "What is the most I can spend on hotels for a three-night trip to a major city in this country?",
+      "answer": "The Business Travel Policy limits hotels in a major city to $180 per night, including tax, so three nights would come to a maximum of $540.",
+      "cited": [
+        "travel-004"
+      ],
+      "note": "",
+      "human": {
+        "faithful": true,
+        "relevant": true
+      },
+      "judge": {
+        "unsupported_claims": [],
+        "reason": "The context states the major city hotel limit is $180 per night and that limits include tax. Three nights at $180 is $540, which is a correct sum from the text. The answer addresses the question directly.",
+        "faithful": true,
+        "relevant": true
+      },
+      "passed": true
+    },
+    {
+      "golden_id": "G14",
+      "question": "Can I add a week of holiday to the end of a work trip abroad?",
+      "answer": "Not a full week: up to three personal days may be added to a trip. Any annual leave used must be approved on form HR-204, and you pay any extra cost.",
+      "cited": [
+        "international-travel-008"
+      ],
+      "note": "",
+      "human": {
+        "faithful": true,
+        "relevant": true
+      },
+      "judge": {
+        "unsupported_claims": [],
+        "reason": "The policy allows up to three personal days added to a trip, so saying a full week is not allowed follows from that cap. The HR-204 approval requirement for annual leave and the employee paying extra cost are both stated in the text. The answer addresses the question directly.",
+        "faithful": true,
+        "relevant": true
+      },
+      "passed": true
+    },
+    {
+      "golden_id": "G13",
+      "question": "Can I take cash out with my company card?",
+      "answer": "Yes, you can withdraw cash with your company card as long as you stay within your monthly limit.",
+      "cited": [
+        "corporate-card-005"
+      ],
+      "note": "",
+      "human": {
+        "faithful": false,
+        "relevant": false
+      },
+      "judge": {
+        "unsupported_claims": [
+          "Cash withdrawals are allowed as long as you stay within your monthly limit"
+        ],
+        "reason": "The context lists cash withdrawals under prohibited use, so the answer's claim that cash withdrawals are permitted within a monthly limit contradicts the policy and has no support in the text.",
+        "faithful": false,
+        "relevant": true
+      },
+      "passed": false
+    }
+  ]
+}

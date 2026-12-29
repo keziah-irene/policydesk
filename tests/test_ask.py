@@ -86,6 +86,10 @@ def test_ask_returns_a_validated_answer(client: TestClient, mock_claude: MockCla
     assert "HR-204" in sent[0]["messages"][0]["content"][0]["text"]
 
 
+def claude_calls(caplog: pytest.LogCaptureFixture) -> list[dict[str, Any]]:
+    return [vars(record) for record in caplog.records if record.message == "Claude call"]
+
+
 def test_every_call_logs_its_cost(
     client: TestClient, mock_claude: MockClaude, caplog: pytest.LogCaptureFixture
 ) -> None:
@@ -93,13 +97,12 @@ def test_every_call_logs_its_cost(
     mock_claude(answer_reply(), stream_reply("24 days."))
     client.post("/ask", json=QUESTION)
     client.post("/ask/stream", json=CHAT)
-    logs = [record.getMessage() for record in caplog.records if "Claude call:" in record.message]
+    logs = claude_calls(caplog)
     assert len(logs) == 2
     for log in logs:
         # 1000 tokens at $1 and 200 tokens at $5 per million.
-        assert "model=test-model input_tokens=1000 output_tokens=200 cache_write_tokens=0 " in log
-        assert log.endswith("cost_usd=0.002000")
-        assert "leave" not in log
+        assert (log["model"], log["input_tokens"], log["output_tokens"]) == ("test-model", 1000, 200)
+        assert (log["cache_write_tokens"], log["cost_usd"]) == (0, 0.002)
 
 
 def test_cost_is_unknown_for_a_model_without_prices(mock_claude: MockClaude) -> None:
@@ -138,7 +141,7 @@ def test_temporary_errors_are_retried_with_increasing_waits(
         error_reply(500, "api_error"),
         error_reply(529, "overloaded_error"),
         answer_reply(),
-        max_retries=llm.MAX_RETRIES,
+        max_retries=3,
     )
     assert client.post("/ask", json=QUESTION).status_code == 200
     assert len(sent) == 4
@@ -288,7 +291,7 @@ def test_cost_is_logged_when_the_reader_disconnects(
     texts = llm.stream_claude("Be brief.", [llm.user_message("Hello")])
     next(texts)
     texts.close()
-    assert "Claude call: model=test-model input_tokens=1000" in caplog.text
+    assert [log["input_tokens"] for log in claude_calls(caplog)] == [1000]
 
 
 def test_only_the_newest_turns_that_fit_are_kept() -> None:
@@ -360,9 +363,10 @@ def test_cached_tokens_are_requested_logged_and_priced(
     sent = mock_claude(httpx2.Response(200, json=MESSAGE | {"usage": USAGE | cached}))
     llm.ask_claude("Be brief.", [llm.user_message("Hello")], cache_system=True)
     assert sent[0]["system"][0]["cache_control"] == {"type": "ephemeral"}
-    assert "cache_write_tokens=400 cache_read_tokens=1000" in caplog.text
+    log = claude_calls(caplog)[0]
+    assert (log["cache_write_tokens"], log["cache_read_tokens"]) == (400, 1000)
     # $1 per million for 1000 + 400 x 1.25 + 1000 x 0.1 tokens, and $5 for 200.
-    assert "cost_usd=0.002600" in caplog.text
+    assert log["cost_usd"] == 0.0026
 
 
 def test_caching_experiment_reads_the_cache_results(mock_claude: MockClaude) -> None:

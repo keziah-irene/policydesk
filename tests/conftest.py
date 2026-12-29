@@ -47,6 +47,17 @@ def client(monkeypatch: pytest.MonkeyPatch) -> Iterator[TestClient]:
         yield test_client
 
 
+@pytest.fixture(autouse=True)
+def default_search_settings(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Search with the default settings, whatever is in .env on this computer."""
+    settings = Settings(anthropic_api_key="dummy-value", claude_model="test-model")
+    defaults = {
+        name: Settings.model_fields[name].default for name in ("search_results", "min_similarity")
+    }
+    settings = settings.model_copy(update=defaults)
+    monkeypatch.setattr("app.rag.retrieve.get_settings", lambda: settings)
+
+
 MockClaude = Callable[..., list[dict[str, Any]]]
 
 

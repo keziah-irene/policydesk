@@ -1,6 +1,7 @@
 """Application settings, loaded from environment variables and .env."""
 
 from pathlib import Path
+from typing import Literal
 
 from pydantic import Field, SecretStr, ValidationError
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -35,6 +36,19 @@ class Settings(BaseSettings):
     max_input_tokens: int = Field(default=8000, gt=0)
     # Policy text sent with each question. Lower-ranked chunks that do not fit are left out.
     context_token_budget: int = Field(default=2000, gt=0)
+    # Policy chunks found for each question. With 5, questions that ask several things at once
+    # missed a chunk they needed (Step 13.5).
+    search_results: int = Field(default=12, gt=0)
+    # If even the best chunk scores lower, the question is unrelated to the policies. Kept low,
+    # because short but fair questions score about the same as some that are not covered.
+    min_similarity: float = Field(default=0.2, ge=0, le=1)
+    # Covers Claude's thinking as well as the visible answer.
+    max_output_tokens: int = Field(default=4096, gt=0)
+    # For each attempt. Answers normally take about 2 seconds.
+    claude_timeout_seconds: float = Field(default=30.0, gt=0)
+    # The SDK retries timeouts, rate limits and server errors, waiting longer each time.
+    claude_max_retries: int = Field(default=3, ge=0)
+    log_level: Literal["DEBUG", "INFO", "WARNING", "ERROR"] = "INFO"
 
 
 def load_settings(env_file: Path | None = ENV_FILE) -> Settings:

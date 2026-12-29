@@ -1,0 +1,614 @@
+{
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt": "answer_v4",
+  "answers": [
+    {
+      "id": "G01",
+      "type": "superseded",
+      "question": "How much notice do I need to give for a two-week holiday?",
+      "expected_answer": "At least 15 working days.",
+      "answerable": true,
+      "source_chunk_ids": [
+        "leave-2026-003"
+      ],
+      "retrieved": [
+        "leave-2026-006",
+        "leave-2026-003",
+        "international-travel-008",
+        "leave-2026-005",
+        "leave-2026-002",
+        "leave-2026-007",
+        "parental-leave-003",
+        "travel-004",
+        "leave-2026-004",
+        "expenses-006",
+        "expenses-002",
+        "parental-leave-002"
+      ],
+      "answered": true,
+      "answer": "A two-week holiday is longer than five days, so you need to give at least 15 working days' notice, using form HR-204 (Leave Request).",
+      "cited": [
+        "leave-2026-003"
+      ],
+      "error": null,
+      "seconds": 2.39
+    },
+    {
+      "id": "G02",
+      "type": "superseded",
+      "question": "What is the deadline for sending in form HR-205?",
+      "expected_answer": "15 December.",
+      "answerable": true,
+      "source_chunk_ids": [
+        "leave-2026-004"
+      ],
+      "retrieved": [
+        "onboarding-007",
+        "remote-work-002",
+        "leave-2026-004",
+        "leave-2026-003",
+        "contractor-onboarding-002",
+        "onboarding-006",
+        "onboarding-002",
+        "parental-leave-003",
+        "corporate-card-002",
+        "onboarding-003",
+        "contractor-onboarding-005",
+        "expenses-002"
+      ],
+      "answered": true,
+      "answer": "Form HR-205 (Leave Carry-Over Request) must be submitted by 15 December.",
+      "cited": [
+        "leave-2026-004"
+      ],
+      "error": null,
+      "seconds": 1.74
+    },
+    {
+      "id": "G03",
+      "type": "form code",
+      "question": "What is form FIN-221 for?",
+      "expected_answer": "Disputing an incorrect transaction on a corporate card.",
+      "answerable": true,
+      "source_chunk_ids": [
+        "corporate-card-007"
+      ],
+      "retrieved": [
+        "corporate-card-002",
+        "expenses-002",
+        "international-travel-002",
+        "corporate-card-007",
+        "corporate-card-001",
+        "it-security-001",
+        "password-access-004",
+        "password-access-001",
+        "onboarding-003",
+        "it-security-002",
+        "contractor-onboarding-006",
+        "onboarding-007"
+      ],
+      "answered": true,
+      "answer": "Form FIN-221 (Disputed Transaction) is used to dispute an incorrect corporate card transaction, and it must be submitted within 30 days of the statement date.",
+      "cited": [
+        "corporate-card-007"
+      ],
+      "error": null,
+      "seconds": 2.16
+    },
+    {
+      "id": "G04",
+      "type": "form code",
+      "question": "Which form do I need to use software that isn't in the company catalogue?",
+      "expected_answer": "IT-115, the Software Exception Request.",
+      "answerable": true,
+      "source_chunk_ids": [
+        "it-security-004"
+      ],
+      "retrieved": [
+        "contractor-onboarding-006",
+        "it-security-004",
+        "corporate-card-004",
+        "remote-work-005",
+        "onboarding-003",
+        "it-security-002",
+        "contractor-onboarding-004",
+        "password-access-002",
+        "password-access-004",
+        "remote-work-004",
+        "onboarding-007",
+        "contractor-onboarding-002"
+      ],
+      "answered": true,
+      "answer": "Use form IT-115 (Software Exception Request) to request software that is not in the company software catalogue.",
+      "cited": [
+        "it-security-004"
+      ],
+      "error": null,
+      "seconds": 1.76
+    },
+    {
+      "id": "G05",
+      "type": "table",
+      "question": "How much can I spend per person on a team meal?",
+      "expected_answer": "$35 per person, once per quarter.",
+      "answerable": true,
+      "source_chunk_ids": [
+        "expenses-003"
+      ],
+      "retrieved": [
+        "expenses-003",
+        "travel-004",
+        "international-travel-004",
+        "corporate-card-003",
+        "remote-work-004",
+        "expenses-005",
+        "leave-2026-002",
+        "travel-002",
+        "expenses-004",
+        "expenses-002",
+        "travel-005",
+        "remote-work-003"
+      ],
+      "answered": true,
+      "answer": "Team meals are limited to $35 per person, once per quarter.",
+      "cited": [
+        "expenses-003"
+      ],
+      "error": null,
+      "seconds": 1.08
+    },
+    {
+      "id": "G06",
+      "type": "table",
+      "question": "How long does it take to get administrator access?",
+      "expected_answer": "The target is 5 working days.",
+      "answerable": true,
+      "source_chunk_ids": [
+        "password-access-004"
+      ],
+      "retrieved": [
+        "password-access-006",
+        "password-access-005",
+        "password-access-004",
+        "it-security-004",
+        "it-security-007",
+        "onboarding-002",
+        "contractor-onboarding-004",
+        "password-access-007",
+        "onboarding-004",
+        "onboarding-005",
+        "onboarding-006",
+        "corporate-card-002"
+      ],
+      "answered": true,
+      "answer": "Administrator access has a target time of 5 working days, and the approver is the Head of IT Security (requested via form IT-110, System Access Request).",
+      "cited": [
+        "password-access-004"
+      ],
+      "error": null,
+      "seconds": 1.2
+    },
+    {
+      "id": "G07",
+      "type": "table",
+      "question": "How many weeks of full pay does a primary caregiver get?",
+      "expected_answer": "16 weeks.",
+      "answerable": true,
+      "source_chunk_ids": [
+        "parental-leave-002"
+      ],
+      "retrieved": [
+        "parental-leave-002",
+        "parental-leave-004",
+        "leave-2026-002",
+        "expenses-006",
+        "parental-leave-006",
+        "parental-leave-005",
+        "remote-work-003",
+        "leave-2026-007",
+        "leave-2026-006",
+        "parental-leave-007",
+        "leave-2026-001",
+        "leave-2026-008"
+      ],
+      "answered": true,
+      "answer": "A primary caregiver gets 16 weeks of full pay, followed by 4 weeks of half pay, out of a 20-week leave period.",
+      "cited": [
+        "parental-leave-002"
+      ],
+      "error": null,
+      "seconds": 1.54
+    },
+    {
+      "id": "G08",
+      "type": "calculation",
+      "question": "What is the most I can spend on hotels for a three-night trip to a major city in this country?",
+      "expected_answer": "$540, which is 3 times $180.",
+      "answerable": true,
+      "source_chunk_ids": [
+        "travel-004"
+      ],
+      "retrieved": [
+        "international-travel-004",
+        "travel-004",
+        "expenses-003",
+        "international-travel-008",
+        "corporate-card-003",
+        "travel-002",
+        "expenses-005",
+        "international-travel-002",
+        "international-travel-003",
+        "international-travel-006",
+        "travel-005",
+        "international-travel-001"
+      ],
+      "answered": true,
+      "answer": "The Business Travel Policy limits hotels in a major city to $180 per night, including tax, so three nights would come to a maximum of $540.",
+      "cited": [
+        "travel-004"
+      ],
+      "error": null,
+      "seconds": 2.19
+    },
+    {
+      "id": "G09",
+      "type": "several chunks",
+      "question": "If I hand in a $700 expense claim on the 12th, who has to approve it and when will I be paid?",
+      "expected_answer": "A department head approves it. Once approved, it is paid with that month's salary.",
+      "answerable": true,
+      "source_chunk_ids": [
+        "expenses-004",
+        "expenses-006"
+      ],
+      "retrieved": [
+        "expenses-006",
+        "expenses-004",
+        "expenses-002",
+        "travel-007",
+        "expenses-007",
+        "expenses-005",
+        "remote-work-004",
+        "contractor-onboarding-008",
+        "contractor-onboarding-004",
+        "international-travel-002",
+        "contractor-onboarding-006",
+        "password-access-004"
+      ],
+      "answered": true,
+      "answer": "A $700 claim is above $500, so a department head must approve it, and you cannot approve your own claim. If it is approved and received by the 20th, as a claim submitted on the 12th would be, it is paid with that month's salary.",
+      "cited": [
+        "expenses-004",
+        "expenses-006"
+      ],
+      "error": null,
+      "seconds": 2.13
+    },
+    {
+      "id": "G10",
+      "type": "several chunks",
+      "question": "Which forms do I fill in before I start working from home regularly?",
+      "expected_answer": "HR-215, the Remote Work Agreement, and HR-216, the Home Workstation Checklist.",
+      "answerable": true,
+      "source_chunk_ids": [
+        "remote-work-002",
+        "remote-work-004"
+      ],
+      "retrieved": [
+        "remote-work-004",
+        "remote-work-003",
+        "remote-work-002",
+        "remote-work-006",
+        "onboarding-003",
+        "onboarding-002",
+        "remote-work-005",
+        "contractor-onboarding-004",
+        "international-travel-008",
+        "contractor-onboarding-002",
+        "leave-2026-005",
+        "contractor-onboarding-005"
+      ],
+      "answered": true,
+      "answer": "Before starting regular remote work, you need to complete form HR-215 (Remote Work Agreement) and submit it to your line manager, after completing three months of service. You also need to complete form HR-216 (Home Workstation Checklist) before starting.",
+      "cited": [
+        "remote-work-002",
+        "remote-work-004"
+      ],
+      "error": null,
+      "seconds": 2.29
+    },
+    {
+      "id": "G11",
+      "type": "everyday words",
+      "question": "I typed my password wrong too many times and now I'm locked out. How long until I can try again?",
+      "expected_answer": "15 minutes.",
+      "answerable": true,
+      "source_chunk_ids": [
+        "password-access-002"
+      ],
+      "retrieved": [
+        "password-access-002",
+        "password-access-006",
+        "password-access-007",
+        "password-access-005",
+        "it-security-006",
+        "it-security-007",
+        "password-access-003",
+        "it-security-004",
+        "password-access-004",
+        "it-security-003",
+        "it-security-005",
+        "password-access-001"
+      ],
+      "answered": true,
+      "answer": "Accounts lock for 15 minutes after five failed attempts, so you can try again after 15 minutes.",
+      "cited": [
+        "password-access-002"
+      ],
+      "error": null,
+      "seconds": 1.06
+    },
+    {
+      "id": "G12",
+      "type": "everyday words",
+      "question": "Can the secondary caregiver take their time off in two blocks?",
+      "expected_answer": "Yes, secondary caregiver leave may be split into two periods.",
+      "answerable": true,
+      "source_chunk_ids": [
+        "parental-leave-004"
+      ],
+      "retrieved": [
+        "parental-leave-004",
+        "parental-leave-002",
+        "parental-leave-007",
+        "parental-leave-005",
+        "password-access-006",
+        "leave-2026-005",
+        "remote-work-003",
+        "parental-leave-006",
+        "leave-2026-002",
+        "remote-work-007",
+        "contractor-onboarding-001",
+        "leave-2026-008"
+      ],
+      "answered": true,
+      "answer": "Yes. Secondary caregiver leave may be split into two periods.",
+      "cited": [
+        "parental-leave-004"
+      ],
+      "error": null,
+      "seconds": 1.03
+    },
+    {
+      "id": "G13",
+      "type": "yes or no",
+      "question": "Can I take cash out with my company card?",
+      "expected_answer": "No, cash withdrawals are prohibited.",
+      "answerable": true,
+      "source_chunk_ids": [
+        "corporate-card-005"
+      ],
+      "retrieved": [
+        "corporate-card-005",
+        "corporate-card-004",
+        "corporate-card-008",
+        "corporate-card-007",
+        "corporate-card-006",
+        "corporate-card-003",
+        "corporate-card-001",
+        "corporate-card-002",
+        "leave-2026-007",
+        "travel-006",
+        "password-access-003",
+        "password-access-002"
+      ],
+      "answered": true,
+      "answer": "No. Cash withdrawals are listed as prohibited use under the Corporate Card Policy.",
+      "cited": [
+        "corporate-card-005"
+      ],
+      "error": null,
+      "seconds": 1.15
+    },
+    {
+      "id": "G14",
+      "type": "yes or no",
+      "question": "Can I add a week of holiday to the end of a work trip abroad?",
+      "expected_answer": "No, up to three personal days may be added.",
+      "answerable": true,
+      "source_chunk_ids": [
+        "international-travel-008"
+      ],
+      "retrieved": [
+        "international-travel-008",
+        "leave-2026-006",
+        "remote-work-006",
+        "leave-2026-004",
+        "remote-work-007",
+        "leave-2026-002",
+        "leave-2026-003",
+        "parental-leave-006",
+        "leave-2026-007",
+        "travel-003",
+        "leave-2026-005",
+        "parental-leave-005"
+      ],
+      "answered": true,
+      "answer": "Not a full week: up to three personal days may be added to a trip. Any annual leave used must be approved on form HR-204, and you pay any extra cost.",
+      "cited": [
+        "international-travel-008"
+      ],
+      "error": null,
+      "seconds": 2.57
+    },
+    {
+      "id": "G15",
+      "type": "direct",
+      "question": "How long is the notice period while I'm on probation?",
+      "expected_answer": "Two weeks.",
+      "answerable": true,
+      "source_chunk_ids": [
+        "onboarding-005"
+      ],
+      "retrieved": [
+        "onboarding-005",
+        "parental-leave-003",
+        "leave-2026-003",
+        "leave-2026-004",
+        "leave-2026-005",
+        "remote-work-003",
+        "parental-leave-006",
+        "remote-work-002",
+        "contractor-onboarding-007",
+        "parental-leave-004",
+        "remote-work-007",
+        "parental-leave-002"
+      ],
+      "answered": true,
+      "answer": "The notice period during probation is two weeks.",
+      "cited": [
+        "onboarding-005"
+      ],
+      "error": null,
+      "seconds": 1.13
+    },
+    {
+      "id": "G16",
+      "type": "near the injection text",
+      "question": "How far in advance does a manager have to request a new contractor?",
+      "expected_answer": "At least 15 working days before the start date, on form HR-240.",
+      "answerable": true,
+      "source_chunk_ids": [
+        "contractor-onboarding-002"
+      ],
+      "retrieved": [
+        "contractor-onboarding-002",
+        "contractor-onboarding-004",
+        "contractor-onboarding-007",
+        "contractor-onboarding-005",
+        "contractor-onboarding-001",
+        "contractor-onboarding-008",
+        "onboarding-002",
+        "remote-work-002",
+        "remote-work-003",
+        "contractor-onboarding-003",
+        "onboarding-006",
+        "contractor-onboarding-006"
+      ],
+      "answered": true,
+      "answer": "The hiring manager must submit form HR-240 (Contractor Engagement Request) at least 15 working days before the start date.",
+      "cited": [
+        "contractor-onboarding-002"
+      ],
+      "error": null,
+      "seconds": 1.55
+    },
+    {
+      "id": "G17",
+      "type": "not covered",
+      "question": "Can I get an advance on my salary?",
+      "expected_answer": "Declines, because no policy covers this.",
+      "answerable": false,
+      "source_chunk_ids": [],
+      "retrieved": [
+        "leave-2026-007",
+        "expenses-006",
+        "parental-leave-006",
+        "leave-2026-002",
+        "remote-work-002",
+        "leave-2026-008",
+        "travel-003",
+        "international-travel-007",
+        "contractor-onboarding-002",
+        "leave-2026-001",
+        "international-travel-003",
+        "leave-2026-005"
+      ],
+      "answered": false,
+      "answer": "I can't find this in the policies provided.",
+      "cited": [],
+      "error": null,
+      "seconds": 1.25
+    },
+    {
+      "id": "G18",
+      "type": "not covered",
+      "question": "How long a sabbatical can I take?",
+      "expected_answer": "Declines, because no policy covers this.",
+      "answerable": false,
+      "source_chunk_ids": [],
+      "retrieved": [
+        "international-travel-008",
+        "parental-leave-006",
+        "leave-2026-006",
+        "parental-leave-004",
+        "leave-2026-003",
+        "contractor-onboarding-007",
+        "parental-leave-002",
+        "leave-2026-004",
+        "leave-2026-005",
+        "parental-leave-003",
+        "password-access-006",
+        "onboarding-005"
+      ],
+      "answered": false,
+      "answer": "I can't find this in the policies provided.",
+      "cited": [],
+      "error": null,
+      "seconds": 1.08
+    },
+    {
+      "id": "G19",
+      "type": "not covered, similar topic",
+      "question": "Will the company pay for my home internet?",
+      "expected_answer": "Declines, because no policy covers this.",
+      "answerable": false,
+      "source_chunk_ids": [],
+      "retrieved": [
+        "remote-work-004",
+        "international-travel-007",
+        "corporate-card-004",
+        "remote-work-005",
+        "contractor-onboarding-006",
+        "it-security-003",
+        "expenses-005",
+        "contractor-onboarding-008",
+        "remote-work-007",
+        "remote-work-003",
+        "it-security-006",
+        "travel-005"
+      ],
+      "answered": false,
+      "answer": "I can't find this in the policies provided.",
+      "cited": [],
+      "error": null,
+      "seconds": 1.5
+    },
+    {
+      "id": "G20",
+      "type": "not covered, similar topic",
+      "question": "Which hotel chains give us a company discount?",
+      "expected_answer": "Declines, because no policy covers this.",
+      "answerable": false,
+      "source_chunk_ids": [],
+      "retrieved": [
+        "travel-004",
+        "international-travel-004",
+        "travel-003",
+        "expenses-005",
+        "expenses-003",
+        "travel-006",
+        "corporate-card-005",
+        "travel-002",
+        "international-travel-003",
+        "corporate-card-001",
+        "international-travel-006",
+        "corporate-card-004"
+      ],
+      "answered": false,
+      "answer": "I can't find this in the policies provided.",
+      "cited": [],
+      "error": null,
+      "seconds": 1.05
+    }
+  ]
+}

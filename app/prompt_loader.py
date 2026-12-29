@@ -22,17 +22,20 @@ class Prompt(NamedTuple):
     user: str
 
 
-def build_prompt(version: str, context: str | list[Chunk], question: str) -> Prompt:
+def build_prompt(
+    version: str, context: str | list[Chunk], question: str, answer: str = ""
+) -> Prompt:
     """Return the system and user parts of a template such as answer_v1.
 
     The context is plain policy text, or chunks that Claude can cite by id.
+    The answer is only used by the prompts that judge one.
     """
     template = (PROMPTS_FOLDER / f"{version}.txt").read_text(encoding="utf-8")
     system, user = template.removeprefix(SYSTEM_MARKER).split(USER_MARKER)
     text = remove_tags(context) if isinstance(context, str) else _format_chunks(context)
-    values = {"context": text, "question": remove_tags(question)}
+    values = {"context": text, "question": remove_tags(question), "answer": remove_tags(answer)}
     # Filled in one pass, so text such as {question} inside a policy is left alone.
-    user = re.sub(r"\{(context|question)\}", lambda match: values[match[1]], user)
+    user = re.sub(r"\{(context|question|answer)\}", lambda match: values[match[1]], user)
     return Prompt(system.strip(), user.strip())
 
 
@@ -65,5 +68,5 @@ def _format_chunks(chunks: list[Chunk]) -> str:
 
 def remove_tags(text: str) -> str:
     """Remove our own delimiters, so the text cannot close its section early."""
-    pattern = r"<\s*/?\s*(?:context|question|chunk\b[^>]*)\s*>"
+    pattern = r"<\s*/?\s*(?:context|question|answer|chunk\b[^>]*)\s*>"
     return re.sub(pattern, "", text, flags=re.IGNORECASE).strip()

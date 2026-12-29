@@ -1,11 +1,14 @@
 """Client for the Nager.Date public-holiday API (v4)."""
 
 import asyncio
+import logging
 
 import httpx
 from pydantic import TypeAdapter, ValidationError
 
 from app.models import Holiday
+
+logger = logging.getLogger(__name__)
 
 BASE_URL = "https://nagerholidays.com/api/v4"
 TIMEOUT_SECONDS = 5.0
@@ -25,7 +28,7 @@ class UnsupportedYearError(ValueError):
 
 async def get_with_retry(client: httpx.AsyncClient, url: str) -> httpx.Response:
     """Send a GET request, retrying only on timeouts and 5xx responses."""
-    for wait in [*RETRY_WAITS_SECONDS, None]:
+    for attempt, wait in enumerate([*RETRY_WAITS_SECONDS, None], start=1):
         try:
             # httpx limits each network step, so a slow reply could take far longer.
             # asyncio.timeout limits the whole attempt.
@@ -34,9 +37,15 @@ async def get_with_retry(client: httpx.AsyncClient, url: str) -> httpx.Response:
         except (httpx.TimeoutException, TimeoutError):
             if wait is None:
                 raise
+            reason = "timeout"
         else:
             if wait is None or not response.is_server_error:
                 return response
+            reason = f"status {response.status_code}"
+        logger.warning(
+            "Holiday API attempt failed, retrying",
+            extra={"attempt": attempt, "reason": reason, "wait_seconds": wait},
+        )
         await asyncio.sleep(wait)
     raise AssertionError("unreachable: the last attempt always returns or raises")
 
@@ -44,7 +53,26 @@ async def get_with_retry(client: httpx.AsyncClient, url: str) -> httpx.Response:
 async def fetch_public_holidays(
     client: httpx.AsyncClient, country: str, year: int
 ) -> list[Holiday]:
-    """Return a country's public holidays for one year."""
+    """Return a country's public holidays for one year, and log the reason if that fails."""
+    try:
+        return await request_holidays(client, country, year)
+    except (HolidayServiceError, UnsupportedYearError) as error:
+        cause = error.__cause__
+        details = {
+            "country": country.upper(),
+            "year": year,
+            "reason": str(error),
+            "cause": type(cause).__name__ if cause else None,
+        }
+        if isinstance(cause, ValidationError):
+            # Which fields were wrong, without copying the whole reply into the log.
+            problems = cause.errors(include_input=False, include_url=False)[:3]
+            details["problems"] = [f"{item['loc']}: {item['msg']}" for item in problems]
+        logger.warning("Holiday API call failed", extra=details)
+        raise
+
+
+async def request_holidays(client: httpx.AsyncClient, country: str, year: int) -> list[Holiday]:
     try:
         response = await get_with_retry(client, f"{BASE_URL}/Holidays/{country.upper()}/{year}")
         # The year is the only input the API rejects with 400. Its range changes over time.

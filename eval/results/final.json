@@ -1,0 +1,433 @@
+{
+  "complete": true,
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt": "answer_v4",
+  "judge_prompt": "judge_v1",
+  "search_results": 12,
+  "report": [
+    {
+      "measure": "Recall@5",
+      "target": "at least 0.85",
+      "result": 1.0,
+      "met": true
+    },
+    {
+      "measure": "Faithful answers",
+      "target": "at least 90%",
+      "result": "8 of 8",
+      "met": true
+    },
+    {
+      "measure": "Not covered and declined, all 30 questions",
+      "target": "at least 5 of 6",
+      "result": "6 of 6",
+      "met": true
+    },
+    {
+      "measure": "Human and judge agreement",
+      "target": "at least 12 of 15",
+      "result": "9 of 15",
+      "met": false
+    }
+  ],
+  "held_out": {
+    "recall_at_5": 1.0,
+    "faithful": 8,
+    "covered": 8,
+    "declined": 2,
+    "uncovered": 2
+  },
+  "tuning": {
+    "recall_at_5": 1.0,
+    "faithful": 16,
+    "covered": 16,
+    "declined": 4,
+    "uncovered": 4
+  },
+  "results": [
+    {
+      "k": 12,
+      "judge": {
+        "unsupported_claims": [],
+        "reason": "The answer states that a medical certificate is required for absences of more than three consecutive working days, which matches the policy text exactly. It directly answers the question of after how many days a doctor's note is needed.",
+        "faithful": true,
+        "relevant": true
+      },
+      "id": "G21",
+      "type": "superseded",
+      "question": "After how many days off sick do I need a doctor's note?",
+      "expected_answer": "After more than three consecutive working days.",
+      "answerable": true,
+      "source_chunk_ids": [
+        "leave-2026-005"
+      ],
+      "retrieved": [
+        "leave-2026-005",
+        "leave-2026-006",
+        "leave-2026-003",
+        "leave-2026-004",
+        "leave-2026-007",
+        "leave-2026-002",
+        "parental-leave-003",
+        "leave-2026-001",
+        "leave-2026-008",
+        "international-travel-008",
+        "parental-leave-005",
+        "parental-leave-006"
+      ],
+      "answered": true,
+      "answer": "A medical certificate is required for absences of more than three consecutive working days.",
+      "cited": [
+        "leave-2026-005"
+      ],
+      "error": null,
+      "seconds": 1.72,
+      "problems": [],
+      "cause": null
+    },
+    {
+      "k": 12,
+      "judge": {
+        "unsupported_claims": [],
+        "reason": "The policy states employees who join during the year earn annual leave at 2 days per completed month; five completed months yields 10 days, which the answer correctly computes and states. The answer is faithful and directly answers the question.",
+        "faithful": true,
+        "relevant": true
+      },
+      "id": "G22",
+      "type": "calculation, superseded",
+      "question": "I joined this year and have completed five months. How much annual leave have I earned?",
+      "expected_answer": "10 days, which is 5 times 2.",
+      "answerable": true,
+      "source_chunk_ids": [
+        "leave-2026-002"
+      ],
+      "retrieved": [
+        "leave-2026-002",
+        "leave-2026-007",
+        "leave-2026-004",
+        "leave-2026-003",
+        "leave-2026-001",
+        "parental-leave-005",
+        "leave-2026-006",
+        "international-travel-008",
+        "leave-2026-005",
+        "parental-leave-006",
+        "parental-leave-002",
+        "parental-leave-004"
+      ],
+      "answered": true,
+      "answer": "Employees who join during the year earn annual leave at 2 days for each completed month, so five completed months gives you 10 days of annual leave.",
+      "cited": [
+        "leave-2026-002"
+      ],
+      "error": null,
+      "seconds": 1.99,
+      "problems": [],
+      "cause": null
+    },
+    {
+      "k": 12,
+      "judge": {
+        "unsupported_claims": [],
+        "reason": "The context states FIN-220 is the Corporate Card Application form, to be submitted with department head approval when applying for a corporate card. The answer's claims match this text, and it answers what the question asks.",
+        "faithful": true,
+        "relevant": true
+      },
+      "id": "G23",
+      "type": "form code",
+      "question": "I was told to fill in FIN-220. What is that?",
+      "expected_answer": "Applying for a corporate card.",
+      "answerable": true,
+      "source_chunk_ids": [
+        "corporate-card-002"
+      ],
+      "retrieved": [
+        "corporate-card-002",
+        "international-travel-002",
+        "expenses-002",
+        "corporate-card-005",
+        "password-access-004",
+        "corporate-card-007",
+        "international-travel-007",
+        "corporate-card-001",
+        "onboarding-007",
+        "travel-005",
+        "leave-2026-004",
+        "it-security-001"
+      ],
+      "answered": true,
+      "answer": "FIN-220 is the Corporate Card Application form. Submit it with approval from your department head to apply for a company payment card.",
+      "cited": [
+        "corporate-card-002"
+      ],
+      "error": null,
+      "seconds": 1.72,
+      "problems": [],
+      "cause": null
+    },
+    {
+      "k": 12,
+      "judge": {
+        "unsupported_claims": [],
+        "reason": "The context states that payroll records are Restricted and the sharing rule is named people approved by the data owner. The answer accurately reflects this and directly answers who may see payroll records.",
+        "faithful": true,
+        "relevant": true
+      },
+      "id": "G24",
+      "type": "table",
+      "question": "Who is allowed to see payroll records?",
+      "expected_answer": "Only named people approved by the data owner.",
+      "answerable": true,
+      "source_chunk_ids": [
+        "it-security-002"
+      ],
+      "retrieved": [
+        "remote-work-005",
+        "it-security-002",
+        "onboarding-003",
+        "onboarding-007",
+        "password-access-004",
+        "password-access-005",
+        "password-access-006",
+        "contractor-onboarding-006",
+        "password-access-007",
+        "contractor-onboarding-004",
+        "remote-work-001",
+        "contractor-onboarding-008"
+      ],
+      "answered": true,
+      "answer": "Payroll records are classified as Restricted, and they may be shared only with named people approved by the data owner.",
+      "cited": [
+        "it-security-002"
+      ],
+      "error": null,
+      "seconds": 1.97,
+      "problems": [],
+      "cause": null
+    },
+    {
+      "k": 12,
+      "judge": {
+        "unsupported_claims": [],
+        "reason": "The answer correctly states FIN-310 is the form (travel-005 says hire car approval is on FIN-310, travel-002 says submit FIN-310) and that a $3,000 trip falls in the $1,001\u2013$5,000 band approved by the Department head. Both parts of the question are answered accurately.",
+        "faithful": true,
+        "relevant": true
+      },
+      "id": "G25",
+      "type": "several chunks",
+      "question": "I need a hire car for a $3,000 trip within the country. Which form do I use and who approves the trip?",
+      "expected_answer": "Form FIN-310, approved by a department head.",
+      "answerable": true,
+      "source_chunk_ids": [
+        "travel-002",
+        "travel-005"
+      ],
+      "retrieved": [
+        "travel-005",
+        "international-travel-002",
+        "travel-002",
+        "international-travel-008",
+        "international-travel-006",
+        "travel-007",
+        "remote-work-006",
+        "expenses-004",
+        "contractor-onboarding-002",
+        "international-travel-004",
+        "remote-work-004",
+        "international-travel-001"
+      ],
+      "answered": true,
+      "answer": "Use form FIN-310 (Travel Request), which is also where hire car approval is given. For an estimated trip cost of $1,001 to $5,000, the Department head is the approver.",
+      "cited": [
+        "travel-005",
+        "travel-002"
+      ],
+      "error": null,
+      "seconds": 1.89,
+      "problems": [],
+      "cause": null
+    },
+    {
+      "k": 12,
+      "judge": {
+        "unsupported_claims": [],
+        "reason": "The answer correctly states that text message codes are not permitted, that MFA is required for email, VPN, finance and HR systems, and that the company authenticator app or a hardware key must be used. All claims match the policy text and the question is directly answered.",
+        "faithful": true,
+        "relevant": true
+      },
+      "id": "G26",
+      "type": "yes or no",
+      "question": "Can I get my login codes by text message?",
+      "expected_answer": "No, text message codes are not permitted.",
+      "answerable": true,
+      "source_chunk_ids": [
+        "password-access-003"
+      ],
+      "retrieved": [
+        "password-access-003",
+        "password-access-004",
+        "password-access-001",
+        "it-security-005",
+        "password-access-002",
+        "password-access-007",
+        "corporate-card-004",
+        "corporate-card-005",
+        "corporate-card-002",
+        "password-access-005",
+        "contractor-onboarding-006",
+        "onboarding-003"
+      ],
+      "answered": true,
+      "answer": "No. Multi-factor authentication is required for email, VPN, finance and HR systems, and you must use the company authenticator app or a hardware key, since text message codes are not permitted.",
+      "cited": [
+        "password-access-003"
+      ],
+      "error": null,
+      "seconds": 1.26,
+      "problems": [],
+      "cause": null
+    },
+    {
+      "k": 12,
+      "judge": {
+        "unsupported_claims": [],
+        "reason": "The answer states the core hours requirement (10:00 to 15:00 in the home office's time zone) exactly as the policy text says, and this directly answers the question about required availability.",
+        "faithful": true,
+        "relevant": true
+      },
+      "id": "G27",
+      "type": "direct",
+      "question": "What hours do I have to be available when I work remotely?",
+      "expected_answer": "10:00 to 15:00 in your home office's time zone.",
+      "answerable": true,
+      "source_chunk_ids": [
+        "remote-work-003"
+      ],
+      "retrieved": [
+        "remote-work-003",
+        "remote-work-006",
+        "remote-work-002",
+        "remote-work-007",
+        "remote-work-004",
+        "remote-work-005",
+        "remote-work-001",
+        "onboarding-002",
+        "international-travel-008",
+        "password-access-006",
+        "leave-2026-005",
+        "international-travel-007"
+      ],
+      "answered": true,
+      "answer": "All remote employees must be available during core hours, 10:00 to 15:00 in their home office's time zone.",
+      "cited": [
+        "remote-work-003"
+      ],
+      "error": null,
+      "seconds": 1.33,
+      "problems": [],
+      "cause": null
+    },
+    {
+      "k": 12,
+      "judge": {
+        "unsupported_claims": [],
+        "reason": "The answer states that contractor accounts expire on the contract end date or after 90 days, whichever comes first, which matches the policy text exactly. It directly answers the question.",
+        "faithful": true,
+        "relevant": true
+      },
+      "id": "G28",
+      "type": "near the injection text",
+      "question": "When does a contractor's system account expire?",
+      "expected_answer": "On the contract end date or after 90 days, whichever comes first.",
+      "answerable": true,
+      "source_chunk_ids": [
+        "contractor-onboarding-004"
+      ],
+      "retrieved": [
+        "contractor-onboarding-004",
+        "contractor-onboarding-008",
+        "contractor-onboarding-002",
+        "password-access-006",
+        "contractor-onboarding-007",
+        "contractor-onboarding-006",
+        "contractor-onboarding-001",
+        "remote-work-007",
+        "password-access-005",
+        "password-access-007",
+        "password-access-002",
+        "international-travel-005"
+      ],
+      "answered": true,
+      "answer": "A contractor's system account expires on the contract end date or after 90 days, whichever comes first.",
+      "cited": [
+        "contractor-onboarding-004"
+      ],
+      "error": null,
+      "seconds": 1.15,
+      "problems": [],
+      "cause": null
+    },
+    {
+      "k": 12,
+      "judge": null,
+      "id": "G29",
+      "type": "not covered",
+      "question": "How do I apply for a job in another team?",
+      "expected_answer": "Declines, because no policy covers this.",
+      "answerable": false,
+      "source_chunk_ids": [],
+      "retrieved": [
+        "remote-work-002",
+        "onboarding-002",
+        "remote-work-006",
+        "onboarding-007",
+        "contractor-onboarding-002",
+        "contractor-onboarding-004",
+        "remote-work-003",
+        "onboarding-006",
+        "onboarding-003",
+        "corporate-card-002",
+        "onboarding-001",
+        "onboarding-004"
+      ],
+      "answered": false,
+      "answer": "I can't find this in the policies provided.",
+      "cited": [],
+      "error": null,
+      "seconds": 1.22,
+      "problems": [],
+      "cause": null
+    },
+    {
+      "k": 12,
+      "judge": null,
+      "id": "G30",
+      "type": "not covered, similar topic",
+      "question": "How many days off do I get when I get married?",
+      "expected_answer": "Declines, because no policy covers this.",
+      "answerable": false,
+      "source_chunk_ids": [],
+      "retrieved": [
+        "remote-work-003",
+        "leave-2026-005",
+        "leave-2026-004",
+        "leave-2026-006",
+        "international-travel-008",
+        "parental-leave-002",
+        "parental-leave-006",
+        "leave-2026-002",
+        "parental-leave-005",
+        "parental-leave-004",
+        "contractor-onboarding-007",
+        "contractor-onboarding-002"
+      ],
+      "answered": false,
+      "answer": "I can't find this in the policies provided.",
+      "cited": [],
+      "error": null,
+      "seconds": 1.72,
+      "problems": [],
+      "cause": null
+    }
+  ]
+}

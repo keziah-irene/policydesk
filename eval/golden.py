@@ -10,8 +10,10 @@ from pydantic import BaseModel, ConfigDict, Field, TypeAdapter
 from app.config import PROJECT_ROOT
 
 GOLDEN_PATH = PROJECT_ROOT / "eval" / "golden.json"
+# Harder questions for finding failures to fix. They are not part of the final scores.
+PRACTICE_PATH = PROJECT_ROOT / "eval" / "practice.json"
 
-Split = Literal["tune", "held_out"]
+Split = Literal["tune", "held_out", "practice"]
 
 
 class GoldenQuestion(BaseModel):
@@ -33,5 +35,6 @@ class GoldenQuestion(BaseModel):
 
 def load_golden(split: Split = "tune") -> list[GoldenQuestion]:
     """Return one split. The held-out questions are only for the final run, so ask by name."""
-    questions = TypeAdapter(list[GoldenQuestion]).validate_json(GOLDEN_PATH.read_bytes())
+    path = PRACTICE_PATH if split == "practice" else GOLDEN_PATH
+    questions = TypeAdapter(list[GoldenQuestion]).validate_json(path.read_bytes())
     return [question for question in questions if question.split == split]

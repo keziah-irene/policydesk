@@ -15,12 +15,6 @@ from app.config import Settings, load_settings
 
 logger = logging.getLogger(__name__)
 
-# Covers Claude's thinking as well as the visible answer.
-MAX_OUTPUT_TOKENS = 4096
-# For each attempt. Answers normally take about 2 seconds.
-TIMEOUT_SECONDS = 30.0
-# The SDK retries timeouts, rate limits and server errors, waiting about 0.5, 1 then 2 seconds.
-MAX_RETRIES = 3
 # Real calls averaged about 2.7 bytes per token, so this estimate is slightly high.
 BYTES_PER_TOKEN = 2.5
 # Claude adds its own instructions to a request that has tools.
@@ -49,10 +43,14 @@ def get_client() -> Anthropic:
         return Anthropic(
             auth_token=key,
             base_url=settings.anthropic_base_url,
-            timeout=TIMEOUT_SECONDS,
-            max_retries=MAX_RETRIES,
+            timeout=settings.claude_timeout_seconds,
+            max_retries=settings.claude_max_retries,
         )
-    return Anthropic(api_key=key, timeout=TIMEOUT_SECONDS, max_retries=MAX_RETRIES)
+    return Anthropic(
+        api_key=key,
+        timeout=settings.claude_timeout_seconds,
+        max_retries=settings.claude_max_retries,
+    )
 
 
 def user_message(text: str) -> MessageParam:
@@ -65,17 +63,18 @@ def ask_claude(
     messages: list[MessageParam],
     model: str | None = None,
     extra_body: dict[str, object] | None = None,
-    max_tokens: int = MAX_OUTPUT_TOKENS,
+    max_tokens: int | None = None,
     tools: list[ToolParam] | None = None,
     cache_system: bool = False,
 ) -> Message:
     """Send a conversation to Claude and return the full reply.
 
-    The model comes from settings unless another is given.
+    The model and max_tokens come from settings unless others are given.
     extra_body sends settings the SDK has no argument for, such as temperature.
     cache_system asks Claude to cache the fixed part: the tools and system prompt.
     """
-    model = model or get_settings().claude_model
+    settings = get_settings()
+    model = model or settings.claude_model
     check_size(model, system, messages, tools)
     system_block: TextBlockParam = {"type": "text", "text": system}
     if cache_system:
@@ -83,7 +82,7 @@ def ask_claude(
     start = time.perf_counter()
     message = get_client().messages.create(
         model=model,
-        max_tokens=max_tokens,
+        max_tokens=max_tokens or settings.max_output_tokens,
         system=[system_block],
         messages=messages,
         tools=omit if tools is None else tools,
@@ -97,12 +96,13 @@ def stream_claude(
     system: str, messages: list[MessageParam]
 ) -> Generator[str, None, Message]:
     """Yield Claude's text as it arrives, then return the full reply."""
-    model = get_settings().claude_model
+    settings = get_settings()
+    model = settings.claude_model
     check_size(model, system, messages)
     start = time.perf_counter()
     with get_client().messages.stream(
         model=model,
-        max_tokens=MAX_OUTPUT_TOKENS,
+        max_tokens=settings.max_output_tokens,
         system=[{"type": "text", "text": system}],
         messages=messages,
     ) as stream:
@@ -172,15 +172,17 @@ def log_usage(model: str, message: Message, seconds: float) -> None:
     """Log what one call used. Questions and answers are not logged."""
     cost = estimate_cost(model, message)
     logger.info(
-        "Claude call: model=%s input_tokens=%d output_tokens=%d cache_write_tokens=%d "
-        "cache_read_tokens=%d seconds=%.2f cost_usd=%s",
-        model,
-        message.usage.input_tokens,
-        message.usage.output_tokens,
-        message.usage.cache_creation_input_tokens or 0,
-        message.usage.cache_read_input_tokens or 0,
-        seconds,
-        "unknown" if cost is None else f"{cost:.6f}",
+        "Claude call",
+        extra={
+            "model": model,
+            "input_tokens": message.usage.input_tokens,
+            "output_tokens": message.usage.output_tokens,
+            "cache_write_tokens": message.usage.cache_creation_input_tokens or 0,
+            "cache_read_tokens": message.usage.cache_read_input_tokens or 0,
+            "stop_reason": message.stop_reason,
+            "seconds": round(seconds, 2),
+            "cost_usd": None if cost is None else round(cost, 6),
+        },
     )
 
 

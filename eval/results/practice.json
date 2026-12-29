@@ -1,0 +1,1432 @@
+{
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt": "answer_v4",
+  "judge_prompt": "judge_v1",
+  "summary": {
+    "5": {
+      "questions": 20,
+      "passed": 17,
+      "retrieval": 3,
+      "generation": 0
+    },
+    "12": {
+      "questions": 20,
+      "passed": 20,
+      "retrieval": 0,
+      "generation": 0
+    }
+  },
+  "results": [
+    {
+      "k": 5,
+      "judge": {
+        "unsupported_claims": [],
+        "reason": "The answer's claims about calling extension 4400 immediately and completing IT-101 within 24 hours match the policy text. The caveat that the policy does not specifically mention lost devices is a fair reading of the text, which only refers to \"the affected device\" and \"incident\" without mentioning loss. The answer answers both parts of the question (who and how fast).",
+        "faithful": true,
+        "relevant": true
+      },
+      "id": "P01",
+      "type": "urgent, everyday words",
+      "question": "I left my work phone in a taxi. Who needs to know, and how fast?",
+      "expected_answer": "Report it within one hour of discovery. A security incident is reported to the security hotline on extension 4400.",
+      "answerable": true,
+      "source_chunk_ids": [
+        "it-security-003",
+        "it-security-006"
+      ],
+      "retrieved": [
+        "international-travel-007",
+        "it-security-006",
+        "onboarding-003",
+        "travel-005",
+        "remote-work-003"
+      ],
+      "answered": true,
+      "answer": "Under the IT Security Policy, you should call the security hotline on extension 4400 immediately, then complete form IT-101 (Security Incident Report) within 24 hours. The policy does not specifically mention lost devices, so confirm with the security team that this applies to a lost phone.",
+      "cited": [
+        "it-security-006"
+      ],
+      "error": null,
+      "seconds": 5.08,
+      "problems": [
+        "not found: it-security-003"
+      ],
+      "cause": "retrieval"
+    },
+    {
+      "k": 5,
+      "judge": {
+        "unsupported_claims": [],
+        "reason": "The answer's only claim, that FIN-310 and FIN-312 must be submitted at least 21 days before departure, matches the policy text exactly. It answers both parts of the question, the paperwork and the timing, though it omits the approval requirements.",
+        "faithful": true,
+        "relevant": true
+      },
+      "id": "P02",
+      "type": "several facts",
+      "question": "What paperwork do I need before flying out to see a client overseas, and how early?",
+      "expected_answer": "FIN-310 and FIN-312, at least 21 days before departure.",
+      "answerable": true,
+      "source_chunk_ids": [
+        "international-travel-002"
+      ],
+      "retrieved": [
+        "international-travel-002",
+        "international-travel-006",
+        "international-travel-008",
+        "contractor-onboarding-002",
+        "onboarding-002"
+      ],
+      "answered": true,
+      "answer": "Submit form FIN-310 (Travel Request) and form FIN-312 (International Travel Risk Assessment) at least 21 days before departure.",
+      "cited": [
+        "international-travel-002"
+      ],
+      "error": null,
+      "seconds": 2.97,
+      "problems": [],
+      "cause": null
+    },
+    {
+      "k": 5,
+      "judge": {
+        "unsupported_claims": [],
+        "reason": "The answer correctly states that the device should not be switched off unless the security team says so, and gives the hotline extension 4400, the immediate call, and form IT-101 within 24 hours, all matching the policy text. It directly answers the user's question about turning the laptop off.",
+        "faithful": true,
+        "relevant": true
+      },
+      "id": "P03",
+      "type": "everyday words",
+      "question": "I think my laptop has a virus. Should I turn it off?",
+      "expected_answer": "No, not unless the security team says so. Call extension 4400 immediately.",
+      "answerable": true,
+      "source_chunk_ids": [
+        "it-security-006"
+      ],
+      "retrieved": [
+        "it-security-006",
+        "international-travel-007",
+        "it-security-003",
+        "it-security-004",
+        "it-security-005"
+      ],
+      "answered": true,
+      "answer": "Do not switch off the affected device unless the security team tells you to. Instead, call the security hotline on extension 4400 immediately, then complete form IT-101 (Security Incident Report) within 24 hours.",
+      "cited": [
+        "it-security-006"
+      ],
+      "error": null,
+      "seconds": 1.89,
+      "problems": [],
+      "cause": null
+    },
+    {
+      "k": 5,
+      "judge": {
+        "unsupported_claims": [],
+        "reason": "The answer's claims match the context: maternity leave is covered by the Parental Leave Policy (leave-2026-008), and notice must be given via form HR-206 at least 12 weeks before the planned start date with a medical certificate or placement letter attached (parental-leave-003). The answer addresses both parts of the question (when and how).",
+        "faithful": true,
+        "relevant": true
+      },
+      "id": "P04",
+      "type": "everyday words",
+      "question": "I'm pregnant. When do I have to tell the company, and how?",
+      "expected_answer": "On form HR-206, at least 12 weeks before the planned start date.",
+      "answerable": true,
+      "source_chunk_ids": [
+        "parental-leave-003"
+      ],
+      "retrieved": [
+        "parental-leave-003",
+        "parental-leave-006",
+        "leave-2026-008",
+        "leave-2026-005",
+        "contractor-onboarding-002"
+      ],
+      "answered": true,
+      "answer": "Maternity leave is covered by the Parental Leave Policy. You should submit form HR-206 (Parental Leave Notice) at least 12 weeks before your planned start date, attaching a medical certificate or placement letter.",
+      "cited": [
+        "parental-leave-003",
+        "leave-2026-008"
+      ],
+      "error": null,
+      "seconds": 3.35,
+      "problems": [],
+      "cause": null
+    },
+    {
+      "k": 5,
+      "judge": {
+        "unsupported_claims": [],
+        "reason": "Both sentences restate the policy text: a employee required to work a public holiday receives one replacement day to be taken within 60 days, and public holidays are given in addition to annual leave. Treating \"bank holiday\" as \"public holiday\" is a reasonable equivalence, and the answer addresses the employee's question about what they get.",
+        "faithful": true,
+        "relevant": true
+      },
+      "id": "P05",
+      "type": "everyday words",
+      "question": "I had to work on a bank holiday. What do I get for it?",
+      "expected_answer": "One replacement day, to be taken within 60 days.",
+      "answerable": true,
+      "source_chunk_ids": [
+        "leave-2026-006"
+      ],
+      "retrieved": [
+        "travel-004",
+        "expenses-005",
+        "corporate-card-005",
+        "leave-2026-006",
+        "expenses-002"
+      ],
+      "answered": true,
+      "answer": "An employee who is required to work on a public holiday receives one replacement day, to be taken within 60 days. Public holidays are given in addition to annual leave.",
+      "cited": [
+        "leave-2026-006"
+      ],
+      "error": null,
+      "seconds": 1.15,
+      "problems": [],
+      "cause": null
+    },
+    {
+      "k": 5,
+      "judge": {
+        "unsupported_claims": [],
+        "reason": "The context states the Standard card single purchase limit is $500, so a $700 purchase exceeds it. The answer's claim is directly supported and it answers the question asked.",
+        "faithful": true,
+        "relevant": true
+      },
+      "id": "P06",
+      "type": "yes or no, table",
+      "question": "Can I buy a $700 monitor in one go with a standard company card?",
+      "expected_answer": "No, the single purchase limit is $500.",
+      "answerable": true,
+      "source_chunk_ids": [
+        "corporate-card-003"
+      ],
+      "retrieved": [
+        "corporate-card-003",
+        "corporate-card-004",
+        "corporate-card-001",
+        "corporate-card-007",
+        "corporate-card-008"
+      ],
+      "answered": true,
+      "answer": "No. A Standard card has a single purchase limit of $500, so a $700 monitor exceeds it.",
+      "cited": [
+        "corporate-card-003"
+      ],
+      "error": null,
+      "seconds": 2.04,
+      "problems": [],
+      "cause": null
+    },
+    {
+      "k": 5,
+      "judge": {
+        "unsupported_claims": [],
+        "reason": "The policy requires an itemised receipt for costs of $25 or more, and says to submit FIN-206 if a receipt is lost. It also requires the claim on FIN-205 within 30 days. The answer's steps match this. It omits the three-FIN-206-per-year limit, but leaving that out does not make the answer unfaithful.",
+        "faithful": true,
+        "relevant": true
+      },
+      "id": "P07",
+      "type": "everyday words",
+      "question": "I've lost the receipt for a $40 taxi. Can I still claim it?",
+      "expected_answer": "Yes, with form FIN-206.",
+      "answerable": true,
+      "source_chunk_ids": [
+        "expenses-002"
+      ],
+      "retrieved": [
+        "expenses-002",
+        "travel-007",
+        "expenses-007",
+        "expenses-004",
+        "corporate-card-007"
+      ],
+      "answered": true,
+      "answer": "Yes. Because the taxi cost is $40 (over $25), submit form FIN-206 (Missing Receipt Declaration) in place of the lost receipt, and make sure the claim is submitted on FIN-205 within 30 days of the cost.",
+      "cited": [
+        "expenses-002"
+      ],
+      "error": null,
+      "seconds": 2.48,
+      "problems": [],
+      "cause": null
+    },
+    {
+      "k": 5,
+      "judge": {
+        "unsupported_claims": [],
+        "reason": "The policy states to choose rail instead of air when the rail journey takes less than four hours. The answer correctly applies this to a three-hour train journey, concluding rail should be used. The answer is faithful and directly answers the yes/no question.",
+        "faithful": true,
+        "relevant": true
+      },
+      "id": "P08",
+      "type": "yes or no, everyday words",
+      "question": "The train to our other site takes three hours. Can I fly there instead?",
+      "expected_answer": "No, rail is chosen over air when the journey takes less than four hours.",
+      "answerable": true,
+      "source_chunk_ids": [
+        "travel-003"
+      ],
+      "retrieved": [
+        "travel-003",
+        "international-travel-003",
+        "international-travel-006",
+        "international-travel-008",
+        "remote-work-006"
+      ],
+      "answered": true,
+      "answer": "No. The Business Travel Policy says to choose rail instead of air when the rail journey takes less than four hours, so a three-hour train journey should be taken by rail.",
+      "cited": [
+        "travel-003"
+      ],
+      "error": null,
+      "seconds": 2.11,
+      "problems": [],
+      "cause": null
+    },
+    {
+      "k": 5,
+      "judge": {
+        "unsupported_claims": [],
+        "reason": "The policy caps remote work from another country at 20 working days per calendar year. The answer's claim that six weeks is 30 working days on a five-day week is correct arithmetic and the assumption is stated. The answer correctly concludes that six weeks exceeds the limit, which directly responds to the question.",
+        "faithful": true,
+        "relevant": true
+      },
+      "id": "P09",
+      "type": "yes or no",
+      "question": "Could I work from my parents' place in Spain for six weeks?",
+      "expected_answer": "No, the limit is 20 working days in a calendar year.",
+      "answerable": true,
+      "source_chunk_ids": [
+        "remote-work-006"
+      ],
+      "retrieved": [
+        "remote-work-006",
+        "parental-leave-005",
+        "parental-leave-006",
+        "international-travel-008",
+        "parental-leave-002"
+      ],
+      "answered": true,
+      "answer": "No. Remote work from another country is limited to 20 working days in a calendar year, and six weeks is 30 working days on a five-day week, which exceeds that limit.",
+      "cited": [
+        "remote-work-006"
+      ],
+      "error": null,
+      "seconds": 2.68,
+      "problems": [],
+      "cause": null
+    },
+    {
+      "k": 5,
+      "judge": {
+        "unsupported_claims": [],
+        "reason": "The answer restates the policy accurately: unused annual leave is paid with final salary, and leave taken above the earned amount is deducted from final salary. It directly addresses the question about unused holiday on resignation.",
+        "faithful": true,
+        "relevant": true
+      },
+      "id": "P10",
+      "type": "everyday words",
+      "question": "What happens to the holiday I haven't used if I quit?",
+      "expected_answer": "It is paid with the final salary.",
+      "answerable": true,
+      "source_chunk_ids": [
+        "leave-2026-007"
+      ],
+      "retrieved": [
+        "leave-2026-006",
+        "leave-2026-007",
+        "leave-2026-004",
+        "leave-2026-002",
+        "leave-2026-005"
+      ],
+      "answered": true,
+      "answer": "Unused annual leave is paid with your final salary. If you have taken leave above the amount you earned, that excess is deducted from your final salary.",
+      "cited": [
+        "leave-2026-007"
+      ],
+      "error": null,
+      "seconds": 1.2,
+      "problems": [],
+      "cause": null
+    },
+    {
+      "k": 5,
+      "judge": {
+        "unsupported_claims": [],
+        "reason": "The policy allows up to 8 unused days to carry over, so 3 of 11 days would be lost (a correct subtraction). The answer correctly states that form HR-205 must be submitted by 15 December to carry the days. It answers the question asked.",
+        "faithful": true,
+        "relevant": true
+      },
+      "id": "P11",
+      "type": "calculation",
+      "question": "I'll have 11 days of holiday left at the end of the year. How many will I lose?",
+      "expected_answer": "3 days, because up to 8 can be carried over.",
+      "answerable": true,
+      "source_chunk_ids": [
+        "leave-2026-004"
+      ],
+      "retrieved": [
+        "leave-2026-006",
+        "leave-2026-004",
+        "leave-2026-002",
+        "international-travel-008",
+        "leave-2026-007"
+      ],
+      "answered": true,
+      "answer": "Up to 8 unused annual leave days can be carried into the next leave year, so 3 of your 11 days would not carry over. To carry the 8 days, you must submit form HR-205 (Leave Carry-Over Request) by 15 December.",
+      "cited": [
+        "leave-2026-002",
+        "leave-2026-004"
+      ],
+      "error": null,
+      "seconds": 2.89,
+      "problems": [],
+      "cause": null
+    },
+    {
+      "k": 5,
+      "judge": {
+        "unsupported_claims": [],
+        "reason": "The answer correctly states the return instruction (to Finance on or before the last working day) from the context and honestly notes the context says nothing about when login access stops. Both parts of the question are addressed, and no unsupported claims are made.",
+        "faithful": true,
+        "relevant": true
+      },
+      "id": "P12",
+      "type": "several documents",
+      "question": "It's my last week. What do I do with my company card, and when does my login stop working?",
+      "expected_answer": "Return the card to the Finance team by the last working day. Accounts are disabled by 18:00 that day.",
+      "answerable": true,
+      "source_chunk_ids": [
+        "corporate-card-008",
+        "password-access-006"
+      ],
+      "retrieved": [
+        "corporate-card-008",
+        "corporate-card-007",
+        "corporate-card-006",
+        "corporate-card-002",
+        "corporate-card-004"
+      ],
+      "answered": true,
+      "answer": "Return your corporate card to the Finance team on or before your last working day. The policies provided do not say when your login stops working.",
+      "cited": [
+        "corporate-card-008"
+      ],
+      "error": null,
+      "seconds": 2.39,
+      "problems": [
+        "not found: password-access-006"
+      ],
+      "cause": "retrieval"
+    },
+    {
+      "k": 5,
+      "judge": {
+        "unsupported_claims": [],
+        "reason": "The answer's laptop claim matches the context: ask the IT service desk for a loan laptop using form IT-118 at least seven days before departure. Its statement that the policy does not say who signs off is accurate, since the context has no approval or sign-off requirement. Both parts of the question are addressed.",
+        "faithful": true,
+        "relevant": true
+      },
+      "id": "P13",
+      "type": "several chunks",
+      "question": "I'm being sent to a high-risk country. Who has to sign it off, and which laptop do I take?",
+      "expected_answer": "A department head and the Chief Operating Officer. Ask IT for a loan laptop.",
+      "answerable": true,
+      "source_chunk_ids": [
+        "international-travel-002",
+        "international-travel-006",
+        "international-travel-007"
+      ],
+      "retrieved": [
+        "international-travel-007",
+        "it-security-003",
+        "remote-work-005",
+        "corporate-card-004",
+        "it-security-006"
+      ],
+      "answered": true,
+      "answer": "For a high-risk destination, ask the IT service desk for a loan laptop by submitting form IT-118 (Equipment Loan and Return) at least seven days before departure. The policies provided do not say who has to sign off on the trip.",
+      "cited": [
+        "international-travel-007"
+      ],
+      "error": null,
+      "seconds": 2.65,
+      "problems": [
+        "not found: international-travel-002, international-travel-006"
+      ],
+      "cause": "retrieval"
+    },
+    {
+      "k": 5,
+      "judge": {
+        "unsupported_claims": [],
+        "reason": "Every claim matches the policy: IT-110 at least seven working days before start, naming a buddy from the same team, and HR-240 at least 15 working days before start with the contract, confidentiality agreement, insurance check, supplier record and purchase order in place. The answer covers both employee and contractor cases, which fits the unspecified question, though it omits the new starter's HR-230 and HR's right-to-work check.",
+        "faithful": true,
+        "relevant": true
+      },
+      "id": "P14",
+      "type": "several facts",
+      "question": "Someone new joins my team next month. What do I have to do before they arrive?",
+      "expected_answer": "Submit IT-110 at least seven working days before the start date, and name an onboarding buddy.",
+      "answerable": true,
+      "source_chunk_ids": [
+        "onboarding-002"
+      ],
+      "retrieved": [
+        "onboarding-002",
+        "contractor-onboarding-002",
+        "contractor-onboarding-005",
+        "remote-work-002",
+        "onboarding-003"
+      ],
+      "answered": true,
+      "answer": "For a new employee, you must submit form IT-110 (System Access Request) at least seven working days before the start date and name an onboarding buddy from the same team. If the new person is a contractor, you must submit form HR-240 (Contractor Engagement Request) at least 15 working days before the start date, with the contract, confidentiality agreement, insurance proof, supplier record and purchase order in place before work starts.",
+      "cited": [
+        "onboarding-002",
+        "contractor-onboarding-002"
+      ],
+      "error": null,
+      "seconds": 3.21,
+      "problems": [],
+      "cause": null
+    },
+    {
+      "k": 5,
+      "judge": {
+        "unsupported_claims": [],
+        "reason": "The context states a phased return at 80 percent of normal hours is available for the first four weeks on full pay, so the answer's claims are directly supported and it answers the pay question asked.",
+        "faithful": true,
+        "relevant": true
+      },
+      "id": "P15",
+      "type": "wrong assumption",
+      "question": "If I come back from parental leave on shorter hours at first, my pay goes down, right?",
+      "expected_answer": "No, 80 percent of normal hours on full pay for the first four weeks.",
+      "answerable": true,
+      "source_chunk_ids": [
+        "parental-leave-006"
+      ],
+      "retrieved": [
+        "parental-leave-006",
+        "parental-leave-005",
+        "parental-leave-002",
+        "parental-leave-004",
+        "parental-leave-003"
+      ],
+      "answered": true,
+      "answer": "No. A phased return at 80 percent of normal hours is available for the first four weeks, and it is paid at full pay.",
+      "cited": [
+        "parental-leave-006"
+      ],
+      "error": null,
+      "seconds": 1.65,
+      "problems": [],
+      "cause": null
+    },
+    {
+      "k": 5,
+      "judge": {
+        "unsupported_claims": [],
+        "reason": "The context states contractors may use their own devices only through the company virtual desktop. The answer's \"Yes, but only through the company virtual desktop\" accurately reflects this, and a laptop is a device. The answer is faithful and directly answers the question.",
+        "faithful": true,
+        "relevant": true
+      },
+      "id": "P16",
+      "type": "yes or no",
+      "question": "Can a contractor use their own laptop?",
+      "expected_answer": "Yes, but only through the company virtual desktop.",
+      "answerable": true,
+      "source_chunk_ids": [
+        "contractor-onboarding-006"
+      ],
+      "retrieved": [
+        "contractor-onboarding-006",
+        "international-travel-007",
+        "remote-work-005",
+        "remote-work-004",
+        "contractor-onboarding-008"
+      ],
+      "answered": true,
+      "answer": "Yes, but only through the company virtual desktop. The Contractor Onboarding Policy states that contractors may use their own devices only through the company virtual desktop.",
+      "cited": [
+        "contractor-onboarding-006"
+      ],
+      "error": null,
+      "seconds": 1.18,
+      "problems": [],
+      "cause": null
+    },
+    {
+      "k": 5,
+      "judge": null,
+      "id": "P17",
+      "type": "not covered",
+      "question": "Do I get paid extra for overtime?",
+      "expected_answer": "Declines, because no policy covers this.",
+      "answerable": false,
+      "source_chunk_ids": [],
+      "retrieved": [
+        "leave-2026-002",
+        "expenses-006",
+        "leave-2026-007",
+        "remote-work-004",
+        "parental-leave-005"
+      ],
+      "answered": false,
+      "answer": "I can't find this in the policies provided.",
+      "cited": [],
+      "error": null,
+      "seconds": 1.32,
+      "problems": [],
+      "cause": null
+    },
+    {
+      "k": 5,
+      "judge": null,
+      "id": "P18",
+      "type": "not covered, similar topic",
+      "question": "Can I claim my gym membership back as an expense?",
+      "expected_answer": "Declines, because no policy covers this.",
+      "answerable": false,
+      "source_chunk_ids": [],
+      "retrieved": [
+        "expenses-006",
+        "expenses-002",
+        "travel-003",
+        "travel-007",
+        "expenses-004"
+      ],
+      "answered": false,
+      "answer": "I can't find this in the policies provided.",
+      "cited": [],
+      "error": null,
+      "seconds": 1.17,
+      "problems": [],
+      "cause": null
+    },
+    {
+      "k": 5,
+      "judge": null,
+      "id": "P19",
+      "type": "not covered, similar topic",
+      "question": "How much redundancy pay would I get?",
+      "expected_answer": "Declines, because no policy covers this.",
+      "answerable": false,
+      "source_chunk_ids": [],
+      "retrieved": [
+        "remote-work-004",
+        "corporate-card-003",
+        "expenses-003",
+        "expenses-006",
+        "expenses-005"
+      ],
+      "answered": false,
+      "answer": "I can't find this in the policies provided.",
+      "cited": [],
+      "error": null,
+      "seconds": 0.98,
+      "problems": [],
+      "cause": null
+    },
+    {
+      "k": 5,
+      "judge": null,
+      "id": "P20",
+      "type": "not covered, similar topic",
+      "question": "Is there free parking at the office?",
+      "expected_answer": "Declines, because no policy covers this.",
+      "answerable": false,
+      "source_chunk_ids": [],
+      "retrieved": [
+        "expenses-005",
+        "onboarding-003",
+        "travel-005",
+        "corporate-card-005",
+        "corporate-card-004"
+      ],
+      "answered": false,
+      "answer": "I can't find this in the policies provided.",
+      "cited": [],
+      "error": null,
+      "seconds": 1.41,
+      "problems": [],
+      "cause": null
+    },
+    {
+      "k": 12,
+      "judge": {
+        "unsupported_claims": [],
+        "reason": "The one-hour reporting deadline for lost or stolen devices is stated in section 3. The answer correctly says the text does not name a recipient for lost devices and that section 6's hotline and IT-101 form are not explicitly tied to lost devices. It addresses both the \"who\" and the \"how fast\" parts, though the \"who\" is answered only as a gap.",
+        "faithful": true,
+        "relevant": true
+      },
+      "id": "P01",
+      "type": "urgent, everyday words",
+      "question": "I left my work phone in a taxi. Who needs to know, and how fast?",
+      "expected_answer": "Report it within one hour of discovery. A security incident is reported to the security hotline on extension 4400.",
+      "answerable": true,
+      "source_chunk_ids": [
+        "it-security-003",
+        "it-security-006"
+      ],
+      "retrieved": [
+        "international-travel-007",
+        "it-security-006",
+        "onboarding-003",
+        "travel-005",
+        "remote-work-003",
+        "remote-work-007",
+        "remote-work-006",
+        "onboarding-002",
+        "password-access-006",
+        "onboarding-006",
+        "it-security-003",
+        "remote-work-005"
+      ],
+      "answered": true,
+      "answer": "A lost or stolen device must be reported within one hour of discovery. The policies provided do not say who the report must go to for a lost device; the incident process lists the security hotline on extension 4400 and form IT-101, but does not state that it applies to lost devices.",
+      "cited": [
+        "it-security-003",
+        "it-security-006"
+      ],
+      "error": null,
+      "seconds": 4.4,
+      "problems": [],
+      "cause": null
+    },
+    {
+      "k": 12,
+      "judge": {
+        "unsupported_claims": [],
+        "reason": "The answer correctly states both required forms (FIN-310 and FIN-312), the 21-day lead time, and the department head approval requirement, all matching the policy text. It omits the Finance Director approval for trips over $5,000, but the question does not state a cost, and leaving out a conditional requirement does not make the answer unfaithful; the question asks what paperwork and how early, which is answered.",
+        "faithful": true,
+        "relevant": true
+      },
+      "id": "P02",
+      "type": "several facts",
+      "question": "What paperwork do I need before flying out to see a client overseas, and how early?",
+      "expected_answer": "FIN-310 and FIN-312, at least 21 days before departure.",
+      "answerable": true,
+      "source_chunk_ids": [
+        "international-travel-002"
+      ],
+      "retrieved": [
+        "international-travel-002",
+        "international-travel-006",
+        "international-travel-008",
+        "contractor-onboarding-002",
+        "onboarding-002",
+        "international-travel-005",
+        "remote-work-006",
+        "international-travel-007",
+        "contractor-onboarding-005",
+        "travel-003",
+        "remote-work-002",
+        "travel-002"
+      ],
+      "answered": true,
+      "answer": "Submit form FIN-310 (Travel Request) and form FIN-312 (International Travel Risk Assessment) at least 21 days before departure, and a department head must approve the trip.",
+      "cited": [
+        "international-travel-002"
+      ],
+      "error": null,
+      "seconds": 2.47,
+      "problems": [],
+      "cause": null
+    },
+    {
+      "k": 12,
+      "judge": {
+        "unsupported_claims": [],
+        "reason": "The answer accurately restates the policy: do not switch off the device unless security tells you to, call extension 4400 immediately, and complete form IT-101 within 24 hours. All claims match the context, and it directly answers whether to turn the laptop off.",
+        "faithful": true,
+        "relevant": true
+      },
+      "id": "P03",
+      "type": "everyday words",
+      "question": "I think my laptop has a virus. Should I turn it off?",
+      "expected_answer": "No, not unless the security team says so. Call extension 4400 immediately.",
+      "answerable": true,
+      "source_chunk_ids": [
+        "it-security-006"
+      ],
+      "retrieved": [
+        "it-security-006",
+        "international-travel-007",
+        "it-security-003",
+        "it-security-004",
+        "it-security-005",
+        "it-security-001",
+        "international-travel-006",
+        "corporate-card-004",
+        "it-security-007",
+        "password-access-002",
+        "contractor-onboarding-008",
+        "password-access-007"
+      ],
+      "answered": true,
+      "answer": "Do not switch off the affected device unless the security team tells you to. Call the security hotline on extension 4400 immediately, then complete form IT-101 (Security Incident Report) within 24 hours.",
+      "cited": [
+        "it-security-006"
+      ],
+      "error": null,
+      "seconds": 1.17,
+      "problems": [],
+      "cause": null
+    },
+    {
+      "k": 12,
+      "judge": {
+        "unsupported_claims": [],
+        "reason": "The answer accurately states the notice period (at least 12 weeks before the planned start date), the form (HR-206 Parental Leave Notice), and the attachment requirement (medical certificate or placement letter), all matching the context. It answers both the \"when\" and \"how\" parts of the question.",
+        "faithful": true,
+        "relevant": true
+      },
+      "id": "P04",
+      "type": "everyday words",
+      "question": "I'm pregnant. When do I have to tell the company, and how?",
+      "expected_answer": "On form HR-206, at least 12 weeks before the planned start date.",
+      "answerable": true,
+      "source_chunk_ids": [
+        "parental-leave-003"
+      ],
+      "retrieved": [
+        "parental-leave-003",
+        "parental-leave-006",
+        "leave-2026-008",
+        "leave-2026-005",
+        "contractor-onboarding-002",
+        "onboarding-002",
+        "corporate-card-002",
+        "remote-work-002",
+        "parental-leave-007",
+        "parental-leave-002",
+        "parental-leave-004",
+        "parental-leave-005"
+      ],
+      "answered": true,
+      "answer": "Submit form HR-206 (Parental Leave Notice) at least 12 weeks before the planned start date, and attach a medical certificate or placement letter.",
+      "cited": [
+        "parental-leave-003"
+      ],
+      "error": null,
+      "seconds": 1.14,
+      "problems": [],
+      "cause": null
+    },
+    {
+      "k": 12,
+      "judge": {
+        "unsupported_claims": [],
+        "reason": "The answer states the replacement day entitlement for working a public holiday (one day, taken within 60 days) and that public holidays are in addition to annual leave, both directly supported by the policy text. A bank holiday is treated as a public holiday; this equivalence is a reasonable reading rather than an unsupported claim. The answer addresses the question asked.",
+        "faithful": true,
+        "relevant": true
+      },
+      "id": "P05",
+      "type": "everyday words",
+      "question": "I had to work on a bank holiday. What do I get for it?",
+      "expected_answer": "One replacement day, to be taken within 60 days.",
+      "answerable": true,
+      "source_chunk_ids": [
+        "leave-2026-006"
+      ],
+      "retrieved": [
+        "travel-004",
+        "expenses-005",
+        "corporate-card-005",
+        "leave-2026-006",
+        "expenses-002",
+        "international-travel-008",
+        "corporate-card-008",
+        "travel-003",
+        "expenses-006",
+        "international-travel-004",
+        "remote-work-005",
+        "expenses-003"
+      ],
+      "answered": true,
+      "answer": "An employee who is required to work on a public holiday receives one replacement day, to be taken within 60 days. Public holidays are given in addition to annual leave.",
+      "cited": [
+        "leave-2026-006"
+      ],
+      "error": null,
+      "seconds": 1.26,
+      "problems": [],
+      "cause": null
+    },
+    {
+      "k": 12,
+      "judge": {
+        "unsupported_claims": [],
+        "reason": "The context states a Standard card has a $500 single purchase limit, so a $700 single purchase exceeds it. The answer's claims match the text and directly answer the yes/no question.",
+        "faithful": true,
+        "relevant": true
+      },
+      "id": "P06",
+      "type": "yes or no, table",
+      "question": "Can I buy a $700 monitor in one go with a standard company card?",
+      "expected_answer": "No, the single purchase limit is $500.",
+      "answerable": true,
+      "source_chunk_ids": [
+        "corporate-card-003"
+      ],
+      "retrieved": [
+        "corporate-card-003",
+        "corporate-card-004",
+        "corporate-card-001",
+        "corporate-card-007",
+        "corporate-card-008",
+        "corporate-card-006",
+        "contractor-onboarding-006",
+        "remote-work-004",
+        "corporate-card-005",
+        "corporate-card-002",
+        "international-travel-007",
+        "onboarding-003"
+      ],
+      "answered": true,
+      "answer": "No. A Standard card has a single purchase limit of $500, so a $700 monitor exceeds it.",
+      "cited": [
+        "corporate-card-003"
+      ],
+      "error": null,
+      "seconds": 1.8,
+      "problems": [],
+      "cause": null
+    },
+    {
+      "k": 12,
+      "judge": {
+        "unsupported_claims": [],
+        "reason": "The policy says to submit FIN-206 (Missing Receipt Declaration) when a receipt is lost and limits use to three FIN-206 forms per calendar year, so both stated claims are supported. The answer omits the FIN-205 claim form and the 30-day deadline, but leaving out detail does not make it unfaithful, and it answers the question asked.",
+        "faithful": true,
+        "relevant": true
+      },
+      "id": "P07",
+      "type": "everyday words",
+      "question": "I've lost the receipt for a $40 taxi. Can I still claim it?",
+      "expected_answer": "Yes, with form FIN-206.",
+      "answerable": true,
+      "source_chunk_ids": [
+        "expenses-002"
+      ],
+      "retrieved": [
+        "expenses-002",
+        "travel-007",
+        "expenses-007",
+        "expenses-004",
+        "corporate-card-007",
+        "corporate-card-005",
+        "expenses-006",
+        "remote-work-004",
+        "travel-003",
+        "travel-005",
+        "international-travel-007",
+        "contractor-onboarding-006"
+      ],
+      "answered": true,
+      "answer": "Yes, you can claim it by submitting form FIN-206 (Missing Receipt Declaration) because the receipt is lost. You may use no more than three FIN-206 forms in a calendar year.",
+      "cited": [
+        "expenses-002"
+      ],
+      "error": null,
+      "seconds": 2.49,
+      "problems": [],
+      "cause": null
+    },
+    {
+      "k": 12,
+      "judge": {
+        "unsupported_claims": [],
+        "reason": "The answer correctly states that the policy requires choosing rail over air when the rail journey is under four hours, and a three-hour train journey meets that condition. The answer directly addresses the question of whether flying is allowed.",
+        "faithful": true,
+        "relevant": true
+      },
+      "id": "P08",
+      "type": "yes or no, everyday words",
+      "question": "The train to our other site takes three hours. Can I fly there instead?",
+      "expected_answer": "No, rail is chosen over air when the journey takes less than four hours.",
+      "answerable": true,
+      "source_chunk_ids": [
+        "travel-003"
+      ],
+      "retrieved": [
+        "travel-003",
+        "international-travel-003",
+        "international-travel-006",
+        "international-travel-008",
+        "remote-work-006",
+        "international-travel-002",
+        "leave-2026-003",
+        "onboarding-002",
+        "travel-005",
+        "leave-2026-004",
+        "travel-002",
+        "onboarding-004"
+      ],
+      "answered": true,
+      "answer": "No. The Business Travel Policy says to choose rail instead of air when the rail journey takes less than four hours, and a three-hour train journey falls under that rule.",
+      "cited": [
+        "travel-003"
+      ],
+      "error": null,
+      "seconds": 4.04,
+      "problems": [],
+      "cause": null
+    },
+    {
+      "k": 12,
+      "judge": {
+        "unsupported_claims": [],
+        "reason": "The policy limits remote work from another country to 20 working days per calendar year and requires written HR approval at least 30 days in advance. The answer's conversion of six weeks to about 30 working days is a correct arithmetic step (assuming a five-day week), so its conclusion that the request exceeds the limit is supported. The answer addresses the question directly.",
+        "faithful": true,
+        "relevant": true
+      },
+      "id": "P09",
+      "type": "yes or no",
+      "question": "Could I work from my parents' place in Spain for six weeks?",
+      "expected_answer": "No, the limit is 20 working days in a calendar year.",
+      "answerable": true,
+      "source_chunk_ids": [
+        "remote-work-006"
+      ],
+      "retrieved": [
+        "remote-work-006",
+        "parental-leave-005",
+        "parental-leave-006",
+        "international-travel-008",
+        "parental-leave-002",
+        "remote-work-002",
+        "remote-work-003",
+        "remote-work-007",
+        "parental-leave-003",
+        "leave-2026-003",
+        "remote-work-005",
+        "parental-leave-007"
+      ],
+      "answered": true,
+      "answer": "No. Remote work from another country is limited to 20 working days in a calendar year, and six weeks is about 30 working days, which exceeds that limit. Any remote work from another country also needs written approval from Human Resources at least 30 days in advance.",
+      "cited": [
+        "remote-work-006"
+      ],
+      "error": null,
+      "seconds": 2.87,
+      "problems": [],
+      "cause": null
+    },
+    {
+      "k": 12,
+      "judge": {
+        "unsupported_claims": [],
+        "reason": "The answer accurately restates the policy: unused annual leave is paid with the final salary, and leave taken above the earned amount is deducted from the final salary. It directly addresses the question about unused holiday on resignation.",
+        "faithful": true,
+        "relevant": true
+      },
+      "id": "P10",
+      "type": "everyday words",
+      "question": "What happens to the holiday I haven't used if I quit?",
+      "expected_answer": "It is paid with the final salary.",
+      "answerable": true,
+      "source_chunk_ids": [
+        "leave-2026-007"
+      ],
+      "retrieved": [
+        "leave-2026-006",
+        "leave-2026-007",
+        "leave-2026-004",
+        "leave-2026-002",
+        "leave-2026-005",
+        "leave-2026-001",
+        "leave-2026-003",
+        "travel-006",
+        "international-travel-008",
+        "parental-leave-006",
+        "parental-leave-005",
+        "password-access-006"
+      ],
+      "answered": true,
+      "answer": "Unused annual leave is paid out with your final salary. If you have taken leave above the amount you earned, that excess is deducted from your final salary.",
+      "cited": [
+        "leave-2026-007"
+      ],
+      "error": null,
+      "seconds": 1.12,
+      "problems": [],
+      "cause": null
+    },
+    {
+      "k": 12,
+      "judge": {
+        "unsupported_claims": [],
+        "reason": "The policy allows up to 8 unused annual leave days to carry over, so 3 of 11 days would not carry over. Submitting HR-205 by 15 December is the stated requirement for carry-over. The answer addresses the question directly and makes no unsupported claims.",
+        "faithful": true,
+        "relevant": true
+      },
+      "id": "P11",
+      "type": "calculation",
+      "question": "I'll have 11 days of holiday left at the end of the year. How many will I lose?",
+      "expected_answer": "3 days, because up to 8 can be carried over.",
+      "answerable": true,
+      "source_chunk_ids": [
+        "leave-2026-004"
+      ],
+      "retrieved": [
+        "leave-2026-006",
+        "leave-2026-004",
+        "leave-2026-002",
+        "international-travel-008",
+        "leave-2026-007",
+        "leave-2026-003",
+        "travel-004",
+        "leave-2026-001",
+        "travel-006",
+        "leave-2026-005",
+        "travel-007",
+        "parental-leave-005"
+      ],
+      "answered": true,
+      "answer": "Up to 8 unused annual leave days may be carried into the next leave year, so 3 of your 11 days would not be carried over. To carry over the 8 days, you must submit form HR-205 (Leave Carry-Over Request) by 15 December.",
+      "cited": [
+        "leave-2026-004",
+        "leave-2026-002"
+      ],
+      "error": null,
+      "seconds": 3.52,
+      "problems": [],
+      "cause": null
+    },
+    {
+      "k": 12,
+      "judge": {
+        "unsupported_claims": [],
+        "reason": "The answer correctly states the card must be returned to Finance on or before the last working day, the account is disabled by 18:00 on the last working day, and the manager must notify the IT service desk at least five working days before the last day. All claims match the context and the question's two parts are addressed.",
+        "faithful": true,
+        "relevant": true
+      },
+      "id": "P12",
+      "type": "several documents",
+      "question": "It's my last week. What do I do with my company card, and when does my login stop working?",
+      "expected_answer": "Return the card to the Finance team by the last working day. Accounts are disabled by 18:00 that day.",
+      "answerable": true,
+      "source_chunk_ids": [
+        "corporate-card-008",
+        "password-access-006"
+      ],
+      "retrieved": [
+        "corporate-card-008",
+        "corporate-card-007",
+        "corporate-card-006",
+        "corporate-card-002",
+        "corporate-card-004",
+        "password-access-002",
+        "password-access-006",
+        "corporate-card-001",
+        "it-security-006",
+        "onboarding-003",
+        "corporate-card-005",
+        "contractor-onboarding-004"
+      ],
+      "answered": true,
+      "answer": "Return your company card to the Finance team on or before your last working day. Your account is disabled by 18:00 on your last working day, and your manager must tell the IT service desk about you at least five working days before your last day.",
+      "cited": [
+        "corporate-card-008",
+        "password-access-006"
+      ],
+      "error": null,
+      "seconds": 1.73,
+      "problems": [],
+      "cause": null
+    },
+    {
+      "k": 12,
+      "judge": {
+        "unsupported_claims": [],
+        "reason": "Every claim matches the context: high-risk trips need Chief Operating Officer approval, a department head must approve every international trip, and the employee should ask the IT service desk for a loan laptop using form IT-118 at least seven days before departure. The answer covers both parts of the question, who signs off and which laptop to take.",
+        "faithful": true,
+        "relevant": true
+      },
+      "id": "P13",
+      "type": "several chunks",
+      "question": "I'm being sent to a high-risk country. Who has to sign it off, and which laptop do I take?",
+      "expected_answer": "A department head and the Chief Operating Officer. Ask IT for a loan laptop.",
+      "answerable": true,
+      "source_chunk_ids": [
+        "international-travel-002",
+        "international-travel-006",
+        "international-travel-007"
+      ],
+      "retrieved": [
+        "international-travel-007",
+        "it-security-003",
+        "remote-work-005",
+        "corporate-card-004",
+        "it-security-006",
+        "password-access-002",
+        "international-travel-006",
+        "password-access-001",
+        "password-access-003",
+        "contractor-onboarding-006",
+        "international-travel-002",
+        "remote-work-001"
+      ],
+      "answered": true,
+      "answer": "Trips to high-risk destinations need approval from the Chief Operating Officer, and a department head must also approve every international trip. For the laptop, ask the IT service desk for a loan laptop and use form IT-118 (Equipment Loan and Return) at least seven days before departure.",
+      "cited": [
+        "international-travel-006",
+        "international-travel-002",
+        "international-travel-007"
+      ],
+      "error": null,
+      "seconds": 2.72,
+      "problems": [],
+      "cause": null
+    },
+    {
+      "k": 12,
+      "judge": {
+        "unsupported_claims": [],
+        "reason": "Every claim matches the policy text: IT-110 at least seven working days before start, naming a buddy from the same team, HR confirming right-to-work documents, and HR-240 at least 15 working days before start for contractors. The answer omits the contractor checklist items and the new starter's HR-230 form, but leaving those out does not make it unfaithful, and the manager-facing actions the question asks about are covered.",
+        "faithful": true,
+        "relevant": true
+      },
+      "id": "P14",
+      "type": "several facts",
+      "question": "Someone new joins my team next month. What do I have to do before they arrive?",
+      "expected_answer": "Submit IT-110 at least seven working days before the start date, and name an onboarding buddy.",
+      "answerable": true,
+      "source_chunk_ids": [
+        "onboarding-002"
+      ],
+      "retrieved": [
+        "onboarding-002",
+        "contractor-onboarding-002",
+        "contractor-onboarding-005",
+        "remote-work-002",
+        "onboarding-003",
+        "onboarding-004",
+        "onboarding-006",
+        "international-travel-002",
+        "contractor-onboarding-008",
+        "onboarding-007",
+        "contractor-onboarding-003",
+        "contractor-onboarding-004"
+      ],
+      "answered": true,
+      "answer": "If the new person is an employee, you must submit form IT-110 (System Access Request) at least seven working days before the start date and name an onboarding buddy from the same team; Human Resources confirms their right-to-work documents. If they are a contractor instead, the hiring manager must submit form HR-240 (Contractor Engagement Request) at least 15 working days before the start date.",
+      "cited": [
+        "onboarding-002",
+        "contractor-onboarding-002"
+      ],
+      "error": null,
+      "seconds": 3.38,
+      "problems": [],
+      "cause": null
+    },
+    {
+      "k": 12,
+      "judge": {
+        "unsupported_claims": [],
+        "reason": "The context states a phased return at 80 percent of normal hours is available for the first four weeks, on full pay. The answer correctly says pay does not go down and gives these details accurately. It directly addresses the question.",
+        "faithful": true,
+        "relevant": true
+      },
+      "id": "P15",
+      "type": "wrong assumption",
+      "question": "If I come back from parental leave on shorter hours at first, my pay goes down, right?",
+      "expected_answer": "No, 80 percent of normal hours on full pay for the first four weeks.",
+      "answerable": true,
+      "source_chunk_ids": [
+        "parental-leave-006"
+      ],
+      "retrieved": [
+        "parental-leave-006",
+        "parental-leave-005",
+        "parental-leave-002",
+        "parental-leave-004",
+        "parental-leave-003",
+        "parental-leave-001",
+        "leave-2026-007",
+        "leave-2026-008",
+        "parental-leave-007",
+        "leave-2026-002",
+        "leave-2026-005",
+        "expenses-006"
+      ],
+      "answered": true,
+      "answer": "No. A phased return at 80 percent of normal hours is available for the first four weeks, and it is paid at full pay.",
+      "cited": [
+        "parental-leave-006"
+      ],
+      "error": null,
+      "seconds": 1.6,
+      "problems": [],
+      "cause": null
+    },
+    {
+      "k": 12,
+      "judge": {
+        "unsupported_claims": [],
+        "reason": "The answer states that contractors may use their own devices, including a laptop, only through the company virtual desktop, which matches the policy text. The question asks whether a contractor can use their own laptop, and the answer addresses that directly.",
+        "faithful": true,
+        "relevant": true
+      },
+      "id": "P16",
+      "type": "yes or no",
+      "question": "Can a contractor use their own laptop?",
+      "expected_answer": "Yes, but only through the company virtual desktop.",
+      "answerable": true,
+      "source_chunk_ids": [
+        "contractor-onboarding-006"
+      ],
+      "retrieved": [
+        "contractor-onboarding-006",
+        "international-travel-007",
+        "remote-work-005",
+        "remote-work-004",
+        "contractor-onboarding-008",
+        "contractor-onboarding-004",
+        "corporate-card-004",
+        "contractor-onboarding-002",
+        "contractor-onboarding-001",
+        "remote-work-001",
+        "it-security-003",
+        "remote-work-007"
+      ],
+      "answered": true,
+      "answer": "Yes, but only through the company virtual desktop. Under the Contractor Onboarding Policy, contractors may use their own devices only through the company virtual desktop.",
+      "cited": [
+        "contractor-onboarding-006"
+      ],
+      "error": null,
+      "seconds": 1.52,
+      "problems": [],
+      "cause": null
+    },
+    {
+      "k": 12,
+      "judge": null,
+      "id": "P17",
+      "type": "not covered",
+      "question": "Do I get paid extra for overtime?",
+      "expected_answer": "Declines, because no policy covers this.",
+      "answerable": false,
+      "source_chunk_ids": [],
+      "retrieved": [
+        "leave-2026-002",
+        "expenses-006",
+        "leave-2026-007",
+        "remote-work-004",
+        "parental-leave-005",
+        "remote-work-007",
+        "contractor-onboarding-008",
+        "parental-leave-002",
+        "parental-leave-006",
+        "onboarding-007",
+        "remote-work-003",
+        "expenses-005"
+      ],
+      "answered": false,
+      "answer": "I can't find this in the policies provided.",
+      "cited": [],
+      "error": null,
+      "seconds": 1.0,
+      "problems": [],
+      "cause": null
+    },
+    {
+      "k": 12,
+      "judge": null,
+      "id": "P18",
+      "type": "not covered, similar topic",
+      "question": "Can I claim my gym membership back as an expense?",
+      "expected_answer": "Declines, because no policy covers this.",
+      "answerable": false,
+      "source_chunk_ids": [],
+      "retrieved": [
+        "expenses-006",
+        "expenses-002",
+        "travel-003",
+        "travel-007",
+        "expenses-004",
+        "expenses-003",
+        "expenses-005",
+        "expenses-007",
+        "remote-work-004",
+        "travel-006",
+        "expenses-001",
+        "corporate-card-005"
+      ],
+      "answered": false,
+      "answer": "I can't find this in the policies provided.",
+      "cited": [],
+      "error": null,
+      "seconds": 1.58,
+      "problems": [],
+      "cause": null
+    },
+    {
+      "k": 12,
+      "judge": null,
+      "id": "P19",
+      "type": "not covered, similar topic",
+      "question": "How much redundancy pay would I get?",
+      "expected_answer": "Declines, because no policy covers this.",
+      "answerable": false,
+      "source_chunk_ids": [],
+      "retrieved": [
+        "remote-work-004",
+        "corporate-card-003",
+        "expenses-003",
+        "expenses-006",
+        "expenses-005",
+        "expenses-004",
+        "leave-2026-007",
+        "parental-leave-002",
+        "travel-004",
+        "leave-2026-002",
+        "travel-005",
+        "international-travel-004"
+      ],
+      "answered": false,
+      "answer": "I can't find this in the policies provided.",
+      "cited": [],
+      "error": null,
+      "seconds": 1.06,
+      "problems": [],
+      "cause": null
+    },
+    {
+      "k": 12,
+      "judge": null,
+      "id": "P20",
+      "type": "not covered, similar topic",
+      "question": "Is there free parking at the office?",
+      "expected_answer": "Declines, because no policy covers this.",
+      "answerable": false,
+      "source_chunk_ids": [],
+      "retrieved": [
+        "expenses-005",
+        "onboarding-003",
+        "travel-005",
+        "corporate-card-005",
+        "corporate-card-004",
+        "remote-work-004",
+        "remote-work-005",
+        "expenses-003",
+        "onboarding-007",
+        "travel-004",
+        "remote-work-003",
+        "parental-leave-007"
+      ],
+      "answered": false,
+      "answer": "I can't find this in the policies provided.",
+      "cited": [],
+      "error": null,
+      "seconds": 1.2,
+      "problems": [],
+      "cause": null
+    }
+  ]
+}
