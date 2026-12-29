@@ -126,9 +126,9 @@ Tick an item only after it has been checked by a person.
 
 ### Step 12. Advanced RAG
 
-- [ ] **12.1** Metadata filtering excludes superseded policies by default and allows filtering by department.
-- [ ] **12.2** BM25 search is merged with vector results using reciprocal rank fusion.
-- [ ] **12.3** A local cross-encoder re-ranks 20 retrieved candidates down to 5.
+- [x] **12.1** Metadata filtering excludes superseded policies by default and allows filtering by department.
+- [x] **12.2** BM25 search is merged with vector results using reciprocal rank fusion.
+- [x] **12.3** A local cross-encoder re-ranks 20 retrieved candidates down to 5.
 - [ ] **12.4** Query rewriting and multi-query with three variants were added as two separate experiments.
 - [ ] **12.5** One thing was changed at a time, with a tuning set run and a new experiment table row after each change.
 - [ ] **12.6** Each technique was kept only if its gain justified its added cost and response time.

@@ -13,6 +13,7 @@ from app.config import Settings
 from app.documents import DocumentCatalogue
 from app.main import CATALOGUE_PATH, app
 from app.models import Chunk
+from app.rag.retrieve import SearchOptions
 from eval.caching import load_sample_chunks
 
 
@@ -35,11 +36,11 @@ def client(monkeypatch: pytest.MonkeyPatch) -> Iterator[TestClient]:
     """A test client for the running app, using dummy settings and one sample chunk."""
     chunks = load_sample_chunks(DocumentCatalogue.load(CATALOGUE_PATH))
 
-    def fake_retrieve(question: str) -> list[Chunk]:
+    def fake_retrieve(question: str, options: SearchOptions | None = None) -> list[Chunk]:
         return chunks
 
     monkeypatch.setattr("app.main.prepare_search", lambda: None)
-    monkeypatch.setattr("app.main.retrieve_relevant", fake_retrieve)
+    monkeypatch.setattr("app.main.retrieve", fake_retrieve)
     monkeypatch.setenv("ANTHROPIC_API_KEY", "dummy-value")
     monkeypatch.setenv("CLAUDE_MODEL", "test-model")
     with TestClient(app) as test_client:

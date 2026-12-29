@@ -109,12 +109,18 @@ def save_batch(collection: chromadb.Collection, chunks: list[Chunk]) -> None:
     )
 
 
-def search(collection: chromadb.Collection, query: str, k: int = 5) -> list[SearchResult]:
-    """Return the k chunks closest in meaning to the query, best first."""
+def search(
+    collection: chromadb.Collection, query: str, k: int = 5, where: dict[str, Any] | None = None
+) -> list[SearchResult]:
+    """Return the k chunks closest in meaning to the query, best first.
+
+    where limits the search to chunks with matching details, such as {"status": "current"}.
+    """
     found = collection.query(
         # A long question can still be searched by its first 200 words or so.
         query_embeddings=embed([query], allow_long=True),  # type: ignore[arg-type]
         n_results=k,
+        where=where,
         include=["documents", "metadatas", "distances"],
     )
     assert found["documents"] and found["metadatas"] and found["distances"]
@@ -126,6 +132,20 @@ def search(collection: chromadb.Collection, query: str, k: int = 5) -> list[Sear
             found["metadatas"][0],
             found["distances"][0],
             strict=True,
+        )
+    ]
+
+
+def get_chunks(
+    collection: chromadb.Collection, where: dict[str, Any] | None = None
+) -> list[Chunk]:
+    """Return every chunk with matching details."""
+    found = collection.get(where=where, include=["documents", "metadatas"])
+    assert found["documents"] is not None and found["metadatas"] is not None
+    return [
+        to_chunk(chunk_id, text, dict(metadata))
+        for chunk_id, text, metadata in zip(
+            found["ids"], found["documents"], found["metadatas"], strict=True
         )
     ]
 

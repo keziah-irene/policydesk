@@ -23,7 +23,7 @@ from app.holidays import (
 )
 from app.llm import RequestTooLargeError, api_error_message
 from app.models import AskRequest, AskResponse, ChatRequest, Document, Holiday
-from app.rag.retrieve import prepare_search, retrieve_relevant
+from app.rag.retrieve import SearchOptions, prepare_search, retrieve
 
 CATALOGUE_PATH = PROJECT_ROOT / "data" / "documents.csv"
 CLAUDE_ERRORS: dict[int | str, dict[str, Any]] = {
@@ -91,6 +91,11 @@ def list_documents(
     """List the policy documents, optionally for one department."""
     if department is None:
         return catalogue.list()
+    return find_department(catalogue, department)
+
+
+def find_department(catalogue: DocumentCatalogue, department: str) -> list[Document]:
+    """Return a department's documents, or a 404 error if there are none."""
     documents = catalogue.filter_by_department(department)
     if not documents:
         raise HTTPException(status_code=404, detail=f"Unknown department: {department}")
@@ -115,16 +120,22 @@ async def list_holidays(
         raise HTTPException(status_code=502, detail=str(error)) from error
 
 
-@app.post("/ask", responses=CLAUDE_ERRORS)
+@app.post("/ask", responses=CLAUDE_ERRORS | {404: {"description": "Unknown department"}})
 def ask(
     request: AskRequest,
     catalogue: Annotated[DocumentCatalogue, Depends(get_catalogue)],
 ) -> AskResponse:
     """Answer one question from the policies, with citations.
 
-    The department and include_superseded options have no effect yet.
+    Only current policies are used, unless include_superseded is true.
     """
-    return answer_question(request.question, retrieve_relevant(request.question), catalogue)
+    department = request.department
+    if department is not None:
+        # The catalogue's spelling is needed, because the search filter is case-sensitive.
+        department = find_department(catalogue, department)[0].department
+    options = SearchOptions(department, request.include_superseded)
+    chunks = retrieve(request.question, options=options)
+    return answer_question(request.question, chunks, catalogue)
 
 
 @app.post(
@@ -137,7 +148,7 @@ def ask_stream(request: ChatRequest) -> StreamingResponse:
 
     Sends server-sent events: "text" for each piece, then "done", or "error" if it fails partway.
     """
-    chunks = retrieve_relevant(search_text(request.messages))
+    chunks = retrieve(search_text(request.messages))
     texts = stream_answer(request.messages, chunks)
     # Wait for the first piece, so a failure before it can still return a 502.
     first = next(texts)
