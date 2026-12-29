@@ -6,20 +6,18 @@ It is a small-scale rehearsal for the Enterprise Knowledge Assistant capstone.
 
 ## Status
 
-The API runs, but **`/ask` returns a fixed response** until Claude is connected in Part B.
+`/ask` and `/ask/stream` answer with Claude, but **only from one sample leave policy** until retrieval is built in Part C.
 
 | Part | Scope | Status |
 |------|-------|--------|
 | Setup | Folder structure, requirements, synthetic data | Complete |
 | A (Steps 1 to 4) | Python, API and testing | Complete |
-| B (Steps 5 to 8) | Claude API, prompting and structured outputs | Steps 5 to 7 complete |
+| B (Steps 5 to 8) | Claude API, prompting and structured outputs | Steps 5 to 7 complete, Step 8 in progress |
 | C (Steps 9 to 13) | RAG build and evaluation | Not started |
 
 [REVIEW_CHECKLIST.md](REVIEW_CHECKLIST.md) lists every task and acceptance check.
 
 ## Endpoints
-
-`/ask/stream` is planned for Step 8. The others are available now.
 
 | Endpoint | Purpose |
 |----------|---------|
@@ -43,7 +41,7 @@ venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 ```
 
-The service needs `ANTHROPIC_API_KEY` and `CLAUDE_MODEL` in a `.env` file to start. To use a compatible service such as OpenRouter, also set `ANTHROPIC_BASE_URL`. The model comparison also needs `CLAUDE_CAPABLE_MODEL`. List `.env` and `venv/` in `.gitignore`, and commit only `.env.example` with blank values.
+The service needs `ANTHROPIC_API_KEY` and `CLAUDE_MODEL` in a `.env` file to start. To use a compatible service such as OpenRouter, also set `ANTHROPIC_BASE_URL`. The model comparison also needs `CLAUDE_CAPABLE_MODEL`. Set `INPUT_PRICE_PER_MTOK` and `OUTPUT_PRICE_PER_MTOK` from the current pricing page, or the cost of each call is logged as unknown. List `.env` and `venv/` in `.gitignore`, and commit only `.env.example` with blank values.
 
 ## Commands
 
@@ -73,6 +71,7 @@ policydesk/
     holidays.py        # external API client
     llm.py             # Claude API wrapper
     answers.py         # checks Claude's answer and builds the response
+    conversation.py    # streams answers to follow-up questions
     prompt_loader.py   # fills in a prompt template
     catalogue_summary.py  # documents per department, saved as JSON
     word_count.py      # setup exercise
@@ -212,7 +211,7 @@ The retrieval experiments (Step 12) will be added here with their evidence.
 
 ## Known limits
 
-- Claude answers, retrieval and evaluation are not built yet.
+- Retrieval and evaluation are not built yet, so answers come from one leave policy and the `department` and `include_superseded` options have no effect.
 - The holiday API has no data for some countries, including India, and covers only a few years (2025 to 2031 when checked).
 - Package versions are not pinned, so installs may differ over time.
 - The corpus is small and synthetic, so results may not carry over to real policy documents.

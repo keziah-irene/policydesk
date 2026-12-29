@@ -26,9 +26,12 @@ class Settings(BaseSettings):
     claude_capable_model: str | None = None
     # Only for a service compatible with the Claude API. Blank means Anthropic.
     anthropic_base_url: str | None = None
-    # Optional until the steps that use them: 8 and 10.
+    # USD per million tokens for claude_model. Without them, the cost is logged as unknown.
     input_price_per_mtok: float | None = Field(default=None, ge=0)
     output_price_per_mtok: float | None = Field(default=None, ge=0)
+    # Earlier conversation sent with a follow-up question.
+    history_token_budget: int = Field(default=1000, gt=0)
+    # Optional until the steps that use them: 8.5 and 10.
     max_input_tokens: int | None = Field(default=None, gt=0)
     context_token_budget: int | None = Field(default=None, gt=0)
 

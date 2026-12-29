@@ -4,12 +4,10 @@ from typing import Any
 
 import httpx2
 import pytest
-from anthropic import Anthropic, DefaultHttpxClient
 from anthropic.types import Message
-from fastapi import FastAPI
-from fastapi.testclient import TestClient
+from conftest import MockClaude
 
-from app import answers, llm, main
+from app import answers
 from app.answers import (
     SUBMIT_ANSWER_TOOL,
     AnswerError,
@@ -18,7 +16,6 @@ from app.answers import (
     build_response,
     read_submission,
 )
-from app.config import Settings
 from app.documents import DocumentCatalogue
 from app.main import CATALOGUE_PATH
 from app.models import AskResponse, Chunk, Citation, SubmittedAnswer
@@ -136,20 +133,8 @@ def test_policy_text_cannot_imitate_another_chunk() -> None:
     assert "DOC-999" not in prompt.user
 
 
-def mock_replies(monkeypatch: pytest.MonkeyPatch, *replies: Message) -> list[dict[str, Any]]:
-    """Make the real client return these replies in turn, and record what was sent."""
-    sent: list[dict[str, Any]] = []
-
-    def handler(request: httpx2.Request) -> httpx2.Response:
-        sent.append(json.loads(request.content))
-        return httpx2.Response(200, json=replies[len(sent) - 1].model_dump(mode="json"))
-
-    http_client = DefaultHttpxClient(transport=httpx2.MockTransport(handler))
-    client = Anthropic(api_key="dummy-value", http_client=http_client, max_retries=0)
-    settings = Settings(anthropic_api_key="dummy-value", claude_model="test-model")
-    monkeypatch.setattr(llm, "get_client", lambda: client)
-    monkeypatch.setattr(llm, "get_settings", lambda: settings)
-    return sent
+def as_responses(*replies: Message) -> list[httpx2.Response]:
+    return [httpx2.Response(200, json=reply.model_dump(mode="json")) for reply in replies]
 
 
 TEXT_ONLY = make_message({"type": "text", "text": "24 days."}, stop_reason="end_turn")
@@ -166,9 +151,9 @@ CALLED_TWICE = make_message(tool_call(VALID), tool_call(VALID) | {"id": "toolu_2
     ],
 )
 def test_an_invalid_answer_is_repaired_once(
-    monkeypatch: pytest.MonkeyPatch, invalid: Message, problem: str, results: list[str]
+    mock_claude: MockClaude, invalid: Message, problem: str, results: list[str]
 ) -> None:
-    sent = mock_replies(monkeypatch, invalid, make_message(tool_call(VALID)))
+    sent = mock_claude(*as_responses(invalid, make_message(tool_call(VALID))))
     response = answer_question("How much leave?", CHUNKS, CATALOGUE)
     assert response.answered and response.answer == "24 days."
 
@@ -180,8 +165,8 @@ def test_an_invalid_answer_is_repaired_once(
     assert [b["tool_use_id"] for b in repair["content"] if b["type"] == "tool_result"] == results
 
 
-def test_a_failed_repair_is_reported(monkeypatch: pytest.MonkeyPatch) -> None:
-    sent = mock_replies(monkeypatch, TEXT_ONLY, UNKNOWN_CHUNK)
+def test_a_failed_repair_is_reported(mock_claude: MockClaude) -> None:
+    sent = mock_claude(*as_responses(TEXT_ONLY, UNKNOWN_CHUNK))
     with pytest.raises(AnswerError, match="still invalid after one repair"):
         answer_question("How much leave?", CHUNKS, CATALOGUE)
     assert len(sent) == 2
@@ -201,29 +186,15 @@ UNUSABLE = [
 
 @pytest.mark.parametrize(("reply", "problem"), UNUSABLE)
 def test_unusable_replies_are_reported_without_a_repair(
-    monkeypatch: pytest.MonkeyPatch, reply: Message, problem: str
+    mock_claude: MockClaude, reply: Message, problem: str
 ) -> None:
-    sent = mock_replies(monkeypatch, reply)
+    sent = mock_claude(*as_responses(reply))
     with pytest.raises(AnswerError, match=problem):
         answer_question("How much leave?", CHUNKS, CATALOGUE)
     assert len(sent) == 1
 
 
-def test_the_repaired_reply_is_also_checked(monkeypatch: pytest.MonkeyPatch) -> None:
-    mock_replies(monkeypatch, TEXT_ONLY, make_message(stop_reason="refusal"))
+def test_the_repaired_reply_is_also_checked(mock_claude: MockClaude) -> None:
+    mock_claude(*as_responses(TEXT_ONLY, make_message(stop_reason="refusal")))
     with pytest.raises(AnswerError, match="refused"):
         answer_question("How much leave?", CHUNKS, CATALOGUE)
-
-
-def test_an_answer_error_becomes_a_502() -> None:
-    # A small app is used because /ask does not call Claude until Step 8.
-    assert main.app.exception_handlers[AnswerError] is main.answer_error_response
-    app = FastAPI(exception_handlers={AnswerError: main.answer_error_response})
-
-    @app.get("/fail")
-    def fail() -> None:
-        raise AnswerError("Claude returned an empty answer.")
-
-    response = TestClient(app).get("/fail")
-    assert response.status_code == 502
-    assert response.json() == {"detail": "Claude returned an empty answer."}
