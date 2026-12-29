@@ -1,0 +1,76 @@
+from functools import partial
+
+import httpx
+import pytest
+from fastapi.testclient import TestClient
+
+from app.config import ConfigError, load_settings
+from app.main import app, get_http_client
+from app.models import AskResponse
+
+
+def test_health(client: TestClient) -> None:
+    response = client.get("/health")
+    assert response.status_code == 200
+    assert response.json() == {"status": "ok"}
+
+
+def test_documents_lists_clean_records(client: TestClient) -> None:
+    response = client.get("/documents")
+    assert response.status_code == 200
+    assert len(response.json()) == 12
+    assert response.json()[2]["effective_date"] == "2025-04-15"
+
+
+def test_documents_filters_by_department(client: TestClient) -> None:
+    documents = client.get("/documents", params={"department": "finance"}).json()
+    assert len(documents) == 4
+    assert {doc["department"] for doc in documents} == {"Finance"}
+
+
+def test_ask_returns_the_fixed_response(client: TestClient) -> None:
+    response = client.post("/ask", json={"question": "How many leave days do I get?"})
+    assert response.status_code == 200
+    answer = AskResponse.model_validate(response.json())
+    assert answer.answered is False
+    assert answer.citations == []
+
+
+def test_holidays_route_returns_holidays(client: TestClient) -> None:
+    def handler(request: httpx.Request) -> httpx.Response:
+        assert request.url.path == "/api/v4/Holidays/GB/2026"
+        holiday = {
+            "date": "2026-04-03",
+            "name": "Good Friday",
+            "countryCode": "GB",
+            "nationalHoliday": True,
+            "subdivisionCodes": None,
+            "holidayTypes": ["Public"],
+        }
+        return httpx.Response(200, json=[holiday])
+
+    mock_client = httpx.AsyncClient(transport=httpx.MockTransport(handler))
+    app.dependency_overrides[get_http_client] = lambda: mock_client
+    try:
+        response = client.get("/holidays/gb/2026")
+    finally:
+        app.dependency_overrides.clear()
+
+    assert response.status_code == 200
+    assert response.json() == [
+        {
+            "date": "2026-04-03",
+            "name": "Good Friday",
+            "country_code": "GB",
+            "national_holiday": True,
+            "subdivision_codes": None,
+            "holiday_types": ["Public"],
+        }
+    ]
+
+
+def test_app_does_not_start_without_api_key(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
+    monkeypatch.setattr("app.main.load_settings", partial(load_settings, env_file=None))
+    with pytest.raises(ConfigError, match="ANTHROPIC_API_KEY"), TestClient(app):
+        pass

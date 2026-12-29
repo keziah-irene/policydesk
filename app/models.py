@@ -49,3 +49,15 @@ class AskResponse(BaseModel):
     answer: str
     answered: bool
     citations: list[Citation]
+
+
+class Holiday(BaseModel):
+    """One public holiday. The aliases are the external API's field names."""
+
+    date: date
+    name: str
+    country_code: str = Field(validation_alias="countryCode")
+    national_holiday: bool = Field(validation_alias="nationalHoliday")
+    # Regions that observe the holiday, or None when it is not regional.
+    subdivision_codes: list[str] | None = Field(validation_alias="subdivisionCodes")
+    holiday_types: list[str] = Field(validation_alias="holidayTypes")

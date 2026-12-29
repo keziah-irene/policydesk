@@ -1,0 +1,73 @@
+"""FastAPI application and routes."""
+
+from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager
+from typing import Annotated
+
+import httpx
+from fastapi import Depends, FastAPI, Path, Request
+
+from app.config import PROJECT_ROOT, load_settings
+from app.documents import DocumentCatalogue
+from app.holidays import fetch_public_holidays
+from app.models import AskRequest, AskResponse, Document, Holiday
+
+CATALOGUE_PATH = PROJECT_ROOT / "data" / "documents.csv"
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI) -> AsyncIterator[None]:
+    """Prepare shared resources. An error here stops the app from starting."""
+    load_settings()
+    app.state.catalogue = DocumentCatalogue.load(CATALOGUE_PATH)
+    async with httpx.AsyncClient() as client:
+        app.state.http_client = client
+        yield
+
+
+app = FastAPI(title="PolicyDesk", lifespan=lifespan)
+
+
+def get_catalogue(request: Request) -> DocumentCatalogue:
+    catalogue: DocumentCatalogue = request.app.state.catalogue
+    return catalogue
+
+
+def get_http_client(request: Request) -> httpx.AsyncClient:
+    client: httpx.AsyncClient = request.app.state.http_client
+    return client
+
+
+@app.get("/health")
+def health() -> dict[str, str]:
+    """Confirm that the service is running."""
+    return {"status": "ok"}
+
+
+@app.get("/documents")
+def list_documents(
+    catalogue: Annotated[DocumentCatalogue, Depends(get_catalogue)],
+    department: str | None = None,
+) -> list[Document]:
+    """List the policy documents, optionally for one department."""
+    if department is None:
+        return catalogue.list()
+    return catalogue.filter_by_department(department)
+
+
+@app.get("/holidays/{country}/{year}")
+async def list_holidays(
+    client: Annotated[httpx.AsyncClient, Depends(get_http_client)],
+    country: Annotated[str, Path(pattern="^[A-Za-z]{2}$", description="Two-letter country code")],
+    year: Annotated[int, Path(ge=1900, le=2100)],
+) -> list[Holiday]:
+    """List a country's public holidays for one year."""
+    return await fetch_public_holidays(client, country, year)
+
+
+@app.post("/ask")
+def ask(request: AskRequest) -> AskResponse:
+    """Return a fixed response until Claude is connected in Part B."""
+    return AskResponse(
+        answer="PolicyDesk cannot answer questions yet.", answered=False, citations=[]
+    )
