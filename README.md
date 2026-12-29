@@ -6,18 +6,20 @@ It is a small-scale rehearsal for the Enterprise Knowledge Assistant capstone.
 
 ## Status
 
-Setup is complete, but **the API is not built yet**.
+The API runs, but **`/ask` returns a fixed response** until Claude is connected in Part B.
 
 | Part | Scope | Status |
 |------|-------|--------|
 | Setup | Folder structure, requirements, synthetic data | Complete |
-| A (Steps 1 to 4) | Python, API and testing | Step 1 complete, Step 2 in progress |
+| A (Steps 1 to 4) | Python, API and testing | Steps 1 and 2 complete, Step 3 in progress |
 | B (Steps 5 to 8) | Claude API, prompting and structured outputs | Not started |
 | C (Steps 9 to 13) | RAG build and evaluation | Not started |
 
 [REVIEW_CHECKLIST.md](REVIEW_CHECKLIST.md) lists every task and acceptance check.
 
-## Planned endpoints
+## Endpoints
+
+`/ask/stream` is planned for Step 8. The others are available now.
 
 | Endpoint | Purpose |
 |----------|---------|
@@ -41,7 +43,7 @@ venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 ```
 
-From Step 2, the service will also need a Claude API key in a `.env` file. List `.env` and `venv/` in `.gitignore`, and commit only `.env.example` with blank values.
+The service needs a Claude API key to start, set as `ANTHROPIC_API_KEY` in a `.env` file. List `.env` and `venv/` in `.gitignore`, and commit only `.env.example` with blank values.
 
 ## Commands
 
@@ -52,7 +54,7 @@ From Step 2, the service will also need a Claude API key in a `.env` file. List 
 | Run the tests | `python -m pytest` | Now |
 | Lint | `ruff check .` | Now |
 | Check types | `mypy app` | Now |
-| Start the API, with docs at `http://127.0.0.1:8000/docs` | `uvicorn app.main:app --reload` | From Step 3 |
+| Start the API, with docs at `http://127.0.0.1:8000/docs` | `uvicorn app.main:app --reload` | Now |
 | Run the evaluation | `python eval/run_eval.py` | From Step 11 |
 
 ## Project structure
@@ -86,7 +88,7 @@ policydesk/
   README.md
 ```
 
-`main.py`, `holidays.py`, `llm.py` and the files in `eval/` are empty placeholders for now.
+`llm.py` and the files in `eval/` are empty placeholders for now.
 
 ## Synthetic data
 
@@ -138,7 +140,8 @@ The model choice (Step 5), prompt comparison (Step 6) and retrieval experiments 
 
 ## Known limits
 
-- The API, retrieval and evaluation are not built yet.
+- Claude answers, retrieval and evaluation are not built yet.
+- The holiday API has no data for some countries, including India.
 - Package versions are not pinned, so installs may differ over time.
 - The corpus is small and synthetic, so results may not carry over to real policy documents.
 

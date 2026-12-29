@@ -27,17 +27,17 @@ Tick an item only after it has been checked by a person.
 - [x] **2.1** The script is in the `app` package, and every function has type hints.
 - [x] **2.2** A `Chunk` dataclass and a `DocumentCatalogue` class with `load`, `list` and `filter_by_department` methods exist.
 - [x] **2.3** The `AskRequest`, `Citation` and `AskResponse` Pydantic models match the project specification.
-- [ ] **2.4** `config.py` loads settings from `.env`, and startup fails clearly if the API key is missing.
+- [x] **2.4** `config.py` loads settings from `.env`, and startup fails clearly if the API key is missing.
 - [x] **2.5** Pandas removes the duplicate row, fills the missing department with `Unassigned` and standardises dates.
 - [x] **Done when:** The catalogue holds 12 clean records, and an invalid `AskRequest` raises a validation error.
 
 ### Step 3. FastAPI, external API and Git
 
-- [ ] **3.1** `/health`, `/documents` and a stubbed `/ask` that returns a fixed `AskResponse` are built.
-- [ ] **3.2** `/holidays/{country}/{year}` uses httpx to call a public-holiday API such as Nager.Date.
-- [ ] **3.3** The holiday call has a 5-second timeout and retries up to three times with increasing waits, only on timeouts and 5xx responses.
-- [ ] **3.4** Routes return 200 for success, 404 for an unknown department, 422 for invalid input and 502 when the external API fails.
-- [ ] **3.5** Every route has been checked in the auto-generated docs at `/docs`.
+- [x] **3.1** `/health`, `/documents` and a stubbed `/ask` that returns a fixed `AskResponse` are built.
+- [x] **3.2** `/holidays/{country}/{year}` uses httpx to call a public-holiday API such as Nager.Date.
+- [x] **3.3** The holiday call has a 5-second timeout and retries up to three times with increasing waits, only on timeouts and 5xx responses.
+- [x] **3.4** Routes return 200 for success, 404 for an unknown department, 422 for invalid input and 502 when the external API fails.
+- [x] **3.5** Every route has been checked in the auto-generated docs at `/docs`.
 - [ ] **3.6** The commit message and pull request description were drafted with Claude Code and then edited by hand.
 - [ ] **Done when:** All routes work from `/docs`, and a reviewer has approved the pull request.
 
