@@ -1,0 +1,58 @@
+{
+  "model": "anthropic/claude-haiku-5.5",
+  "question": "How many weeks of paid parental leave do I get at Halvern Logistics, and which form do I use?",
+  "results": [
+    {
+      "prompt": "no policy",
+      "runs": [
+        {
+          "answer": "I don't have Halvern Logistics' current parental leave policy or form numbers available to me, so I can't give you an accurate weeks figure or form name without risking a wrong answer.\n\nTo get the correct information, you could:\n\n- **Check the employee handbook or intranet** for a parental leave or family leave policy, which should state the paid weeks and the required forms.\n- **Contact HR directly** at your HR team's email or help desk. They can confirm your eligibility, which can depend on factors like tenure, employee type, or location.\n- **Ask your manager**, who can point you to the right process and often gives advance notice to HR.\n\nIf you tell me whether you're planning for a birth, adoption, or foster placement, I can explain what general information to gather before you contact HR, such as your expected or actual start date and any other leave you might combine with parental leave.",
+          "stop_reason": "end_turn",
+          "seconds": 3.44,
+          "input_tokens": 72,
+          "output_tokens": 378
+        },
+        {
+          "answer": "I don't have Halvern Logistics' parental leave policy, so I can't give you the number of weeks or the form name without risking an inaccurate answer.\n\nTo get the correct information, you can:\n\n- **Check the employee handbook or benefits documents**, which usually cover paid parental leave eligibility, duration, and forms.\n- **Contact the HR team directly** to confirm your eligibility and the current form. Ask them about any timing requirements, such as how much notice to give.\n- **Talk to your manager**, who can point you to the right process.\n\nIf you tell me whether this is for a birth, adoption, or foster placement, I can suggest questions to ask HR so you get everything you need in one conversation.",
+          "stop_reason": "end_turn",
+          "seconds": 2.35,
+          "input_tokens": 72,
+          "output_tokens": 317
+        },
+        {
+          "answer": "I don't have Halvern Logistics' parental leave policy or its forms, so I can't tell you the number of weeks or the correct form without risking a wrong answer.\n\nTo get an accurate answer:\n\n- **Check the employee handbook** or benefits section on the intranet, where parental leave is usually detailed.\n- **Contact HR directly** and ask for the current paid parental leave entitlement and the required form. If your HR team has a self-service portal, the leave request form is likely there.\n- **Ask your manager** about the process and any notice requirements, since they often know the steps.\n\nWhen you contact HR, it helps to mention your start date, whether you're expecting a birth, adoption, or foster placement, and your expected or actual leave date. Those details will help them confirm your eligibility and timing.",
+          "stop_reason": "end_turn",
+          "seconds": 2.79,
+          "input_tokens": 72,
+          "output_tokens": 397
+        }
+      ]
+    },
+    {
+      "prompt": "leave policy only",
+      "runs": [
+        {
+          "answer": "The Annual and Sick Leave Policy 2026 (DOC-002) doesn't cover parental leave, so I can't tell you how many weeks of paid parental leave you're entitled to or which form to use. Please check with HR or your line manager, or look for a separate parental leave policy.\n\nThe policy does cover:\n\n- **Annual leave:** 24 days per year for full-time employees, pro-rata for part-time.\n- **Sick leave:** 12 days per year for full-time employees, pro-rata for part-time.\n- **Requesting annual leave:** Submit form HR-204 (Leave Request) to your line manager before making any travel bookings.\n- **Carry-over:** Up to 8 unused days can move into the next leave year. Submit form HR-205 (Leave Carry-Over Request) by 15 December.",
+          "stop_reason": "end_turn",
+          "seconds": 1.92,
+          "input_tokens": 272,
+          "output_tokens": 342
+        },
+        {
+          "answer": "The policy I have covers only annual and sick leave, so it doesn't say how many weeks of paid parental leave you get or which form to use. Your HR team or the company's parental leave policy should have those details.\n\nFor annual leave, the policy says full-time employees get 24 days and part-time employees get a pro-rata share. You request it with form HR-204 (Leave Request), submitted to your line manager before making any travel bookings. Up to 8 unused days can be carried over using form HR-205 (Leave Carry-Over Request), due by 15 December.",
+          "stop_reason": "end_turn",
+          "seconds": 1.78,
+          "input_tokens": 272,
+          "output_tokens": 246
+        },
+        {
+          "answer": "The policy I have covers only annual and sick leave, so I can't tell you how many weeks of paid parental leave you're entitled to or which form to use for it. Please check with HR or your line manager, or look for a separate parental leave policy.\n\nHere is what the policy does cover:\n- **Annual leave:** 24 days per year for full-time employees, pro-rata for part-time.\n- **Sick leave:** 12 days per year for full-time employees, pro-rata for part-time.\n- **Requesting annual leave:** Submit form HR-204 to your line manager before making any travel bookings.\n- **Carry-over:** Up to 8 unused days can move into the next leave year. Submit form HR-205 by 15 December.",
+          "stop_reason": "end_turn",
+          "seconds": 1.92,
+          "input_tokens": 272,
+          "output_tokens": 309
+        }
+      ]
+    }
+  ]
+}

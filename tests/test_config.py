@@ -19,7 +19,7 @@ def write_env(folder: Path, content: str) -> Path:
 
 
 def test_settings_load_from_env_file(tmp_path: Path) -> None:
-    content = "ANTHROPIC_API_KEY=dummy-value\nMAX_INPUT_TOKENS=\nCONTEXT_TOKEN_BUDGET=2000\n"
+    content = "ANTHROPIC_API_KEY=dummy-value\nCLAUDE_MODEL=test-model\nMAX_INPUT_TOKENS=\nCONTEXT_TOKEN_BUDGET=2000\n"
     settings = load_settings(write_env(tmp_path, content))
     assert settings.anthropic_api_key.get_secret_value() == "dummy-value"
     assert settings.max_input_tokens is None
@@ -34,7 +34,7 @@ def test_missing_api_key_fails_clearly(tmp_path: Path, content: str) -> None:
 
 
 def test_invalid_setting_is_named_without_showing_values(tmp_path: Path) -> None:
-    content = "ANTHROPIC_API_KEY=dummy-value\nMAX_INPUT_TOKENS=private\n"
+    content = "ANTHROPIC_API_KEY=dummy-value\nCLAUDE_MODEL=test-model\nMAX_INPUT_TOKENS=private\n"
     with pytest.raises(ConfigError, match="MAX_INPUT_TOKENS") as caught:
         load_settings(write_env(tmp_path, content))
     assert "dummy-value" not in str(caught.value)

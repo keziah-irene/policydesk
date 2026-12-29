@@ -1,0 +1,102 @@
+{
+  "model": "anthropic/claude-haiku-5.5",
+  "question": "How many days of annual leave do I get, and how do I request them?",
+  "results": [
+    {
+      "setting": "default",
+      "accepted": true,
+      "different_answers": 4,
+      "runs": [
+        {
+          "answer": "**Entitlement:** If you're a full-time employee, you get **24 days of annual leave** per year. If you're part-time, you get a pro-rata share based on your contracted hours. The policy doesn't specify the exact calculation, so check with HR if you need the figure.\n\n**How to request it:** Submit **form HR-204 (Leave Request)** to your line manager. Do this **before making any travel bookings**.",
+          "has_expected_facts": true,
+          "stop_reason": "end_turn",
+          "seconds": 2.42,
+          "input_tokens": 259,
+          "output_tokens": 324
+        },
+        {
+          "answer": "**Annual leave:** Full-time employees receive **24 days** of annual leave per year. Part-time employees receive a pro-rata share based on their contracted hours.\n\n**How to request it:** Submit **form HR-204 (Leave Request)** to your line manager. Do this **before making any travel bookings**.",
+          "has_expected_facts": true,
+          "stop_reason": "end_turn",
+          "seconds": 1.65,
+          "input_tokens": 259,
+          "output_tokens": 215
+        },
+        {
+          "answer": "**Annual leave:** Full-time employees receive **24 days** of annual leave per year. If you're part-time, you receive a pro-rata share based on your contracted hours.\n\n**How to request it:** Submit **form HR-204 (Leave Request)** to your line manager **before making any travel bookings**.",
+          "has_expected_facts": true,
+          "stop_reason": "end_turn",
+          "seconds": 1.49,
+          "input_tokens": 259,
+          "output_tokens": 196
+        },
+        {
+          "answer": "**Annual leave:** Full-time employees receive **24 days** of annual leave per year. Part-time employees receive a pro-rata share based on their contracted hours.\n\n**How to request it:** Submit **form HR-204 (Leave Request)** to your line manager. Do this **before making any travel bookings**.",
+          "has_expected_facts": true,
+          "stop_reason": "end_turn",
+          "seconds": 1.81,
+          "input_tokens": 259,
+          "output_tokens": 239
+        },
+        {
+          "answer": "**Annual leave:** Full-time employees receive **24 days of annual leave** per year. Part-time employees receive a pro-rata share based on their contracted hours.\n\n**How to request it:** Submit **form HR-204 (Leave Request)** to your line manager. Do this **before making any travel bookings**.",
+          "has_expected_facts": true,
+          "stop_reason": "end_turn",
+          "seconds": 1.74,
+          "input_tokens": 259,
+          "output_tokens": 236
+        }
+      ]
+    },
+    {
+      "setting": {
+        "temperature": 0.2
+      },
+      "accepted": true,
+      "different_answers": 5,
+      "runs": [
+        {
+          "answer": "**Annual leave:** Full-time employees receive **24 days** of annual leave per year. Part-time employees receive a pro-rata share based on their contracted hours. If you're part-time, the policy doesn't give a specific figure, so check with HR or your line manager for your exact entitlement.\n\n**How to request it:** Submit form **HR-204 (Leave Request)** to your line manager. Do this **before making any travel bookings**.",
+          "has_expected_facts": true,
+          "stop_reason": "end_turn",
+          "seconds": 1.85,
+          "input_tokens": 259,
+          "output_tokens": 262
+        },
+        {
+          "answer": "**Annual leave:** Full-time employees receive **24 days** of annual leave per year. Part-time employees receive a pro-rata share based on their contracted hours. The policy doesn't give a specific part-time figure, so check with HR if you need the exact number.\n\n**How to request it:** Submit **form HR-204 (Leave Request)** to your line manager. Do this before making any travel bookings.",
+          "has_expected_facts": true,
+          "stop_reason": "end_turn",
+          "seconds": 1.74,
+          "input_tokens": 259,
+          "output_tokens": 246
+        },
+        {
+          "answer": "**Entitlement:** Full-time employees get **24 days of annual leave** per year. Part-time employees get a pro-rata share based on their contracted hours.\n\n**How to request it:** Submit **form HR-204 (Leave Request)** to your line manager. Do this **before making any travel bookings**.\n\nThe policy doesn't set a minimum notice period or approval timeframe, so check with your manager or HR if you need that detail.",
+          "has_expected_facts": true,
+          "stop_reason": "end_turn",
+          "seconds": 2.76,
+          "input_tokens": 259,
+          "output_tokens": 331
+        },
+        {
+          "answer": "**Annual leave:** Full-time employees receive **24 days** of annual leave per year. Part-time employees receive a pro-rata share based on their contracted hours.\n\n**How to request it:** Submit **form HR-204 (Leave Request)** to your line manager. Do this **before making any travel bookings**.",
+          "has_expected_facts": true,
+          "stop_reason": "end_turn",
+          "seconds": 1.95,
+          "input_tokens": 259,
+          "output_tokens": 265
+        },
+        {
+          "answer": "**Annual leave:** Full-time employees receive **24 days** of annual leave per year. If you work part-time, you receive a pro-rata share based on your contracted hours.\n\n**How to request it:** Submit form **HR-204 (Leave Request)** to your line manager. Do this **before making any travel bookings**.\n\nIf you have unused days at the end of the leave year, up to 8 can be carried into the next year. To do this, submit form HR-205 (Leave Carry-Over Request) by 15 December.",
+          "has_expected_facts": true,
+          "stop_reason": "end_turn",
+          "seconds": 1.84,
+          "input_tokens": 259,
+          "output_tokens": 248
+        }
+      ]
+    }
+  ]
+}

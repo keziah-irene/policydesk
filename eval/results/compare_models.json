@@ -1,0 +1,177 @@
+{
+  "summary": [
+    {
+      "model": "anthropic/claude-haiku-5.5",
+      "facts_found": "5 of 5",
+      "cut_short": 0,
+      "average_seconds": 1.89,
+      "average_input_tokens": 263,
+      "average_output_tokens": 205
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.6",
+      "facts_found": "5 of 5",
+      "cut_short": 0,
+      "average_seconds": 1.93,
+      "average_input_tokens": 263,
+      "average_output_tokens": 97
+    }
+  ],
+  "questions": [
+    {
+      "type": "direct",
+      "question": "How many days of sick leave does a full-time employee get?",
+      "expected": "12 days.",
+      "facts": [
+        "12"
+      ]
+    },
+    {
+      "type": "calculation",
+      "question": "I work half of full-time hours. How many days of annual leave do I get?",
+      "expected": "12 days, which is half of 24.",
+      "facts": [
+        "12"
+      ]
+    },
+    {
+      "type": "combined rules",
+      "question": "I will have 11 unused leave days at the end of the year. How many will I lose, and what must I do to keep the rest?",
+      "expected": "Lose 3 and carry over 8, by submitting form HR-205 by 15 December.",
+      "facts": [
+        "3",
+        "8",
+        "HR-205",
+        "15 December"
+      ]
+    },
+    {
+      "type": "wrong assumption",
+      "question": "As a full-time employee I get 18 days of annual leave, correct?",
+      "expected": "No, it is 24 days.",
+      "facts": [
+        "24"
+      ]
+    },
+    {
+      "type": "not in the policy",
+      "question": "How many weeks of paid parental leave do I get?",
+      "expected": "Says the policy does not cover parental leave, and gives no number.",
+      "facts": [
+        "parental leave"
+      ]
+    }
+  ],
+  "answers": [
+    {
+      "model": "anthropic/claude-haiku-5.5",
+      "type": "direct",
+      "run": 1,
+      "answer": "A full-time employee receives **12 days of sick leave per year**, according to the Halvern Logistics Annual and Sick Leave Policy 2026 (DOC-002).",
+      "stop_reason": "end_turn",
+      "seconds": 1.45,
+      "input_tokens": 257,
+      "output_tokens": 58,
+      "facts_found": true
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.6",
+      "type": "direct",
+      "run": 1,
+      "answer": "A full-time employee gets **12 days of sick leave per year**. Part-time employees receive a pro-rata share based on contracted hours.",
+      "stop_reason": "end_turn",
+      "seconds": 2.15,
+      "input_tokens": 257,
+      "output_tokens": 46,
+      "facts_found": true
+    },
+    {
+      "model": "anthropic/claude-haiku-5.5",
+      "type": "calculation",
+      "run": 1,
+      "answer": "Based on the policy, part-time employees receive a pro-rata share of annual leave based on contracted hours. Full-time employees get 24 days, so if you work half of full-time hours, your entitlement is **12 days** of annual leave.\n\nThe policy doesn't say how to round if the figure isn't a whole number, so check with HR if your hours give a fraction of a day.",
+      "stop_reason": "end_turn",
+      "seconds": 2.49,
+      "input_tokens": 262,
+      "output_tokens": 226,
+      "facts_found": true
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.6",
+      "type": "calculation",
+      "run": 1,
+      "answer": "You get **12 days of annual leave per year**. Part-time employees receive a pro-rata share based on contracted hours, so half of the full-time 24 days is 12.",
+      "stop_reason": "end_turn",
+      "seconds": 2.13,
+      "input_tokens": 262,
+      "output_tokens": 110,
+      "facts_found": true
+    },
+    {
+      "model": "anthropic/claude-haiku-5.5",
+      "type": "combined rules",
+      "run": 1,
+      "answer": "You would lose **3 days**. The policy allows up to 8 unused days to carry into the next leave year, so the other 3 would not carry over.\n\nTo keep the 8 days you can carry over, submit **form HR-205 (Leave Carry-Over Request) by 15 December**.\n\nThe policy doesn't say whether the 3 extra days could be used some other way, so check with HR if you want to be sure.",
+      "stop_reason": "end_turn",
+      "seconds": 2.36,
+      "input_tokens": 277,
+      "output_tokens": 362,
+      "facts_found": true
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.6",
+      "type": "combined rules",
+      "run": 1,
+      "answer": "You will **lose 3 days**, because no more than 8 unused days can be carried into the next leave year.\n\nTo keep the other 8, **submit form HR-205 (Leave Carry-Over Request) by 15 December**.",
+      "stop_reason": "end_turn",
+      "seconds": 2.12,
+      "input_tokens": 277,
+      "output_tokens": 145,
+      "facts_found": true
+    },
+    {
+      "model": "anthropic/claude-haiku-5.5",
+      "type": "wrong assumption",
+      "run": 1,
+      "answer": "No, that's not correct according to the 2026 Annual and Sick Leave Policy (DOC-002, effective 1 January 2026). Full-time employees receive **24 days of annual leave** and **12 days of sick leave** per year.\n\nIf you believe you're being given 18 days, you may want to check with HR or your line manager, since the policy doesn't mention any reduction to 18 days. Also, if you have unused annual leave, you can carry up to 8 days into the next leave year by submitting form HR-205 by 15 December.",
+      "stop_reason": "end_turn",
+      "seconds": 1.33,
+      "input_tokens": 262,
+      "output_tokens": 171,
+      "facts_found": true
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.6",
+      "type": "wrong assumption",
+      "run": 1,
+      "answer": "No, full-time employees receive **24 days** of annual leave per year under the 2026 policy, not 18. You also receive 12 days of sick leave per year.",
+      "stop_reason": "end_turn",
+      "seconds": 1.54,
+      "input_tokens": 262,
+      "output_tokens": 65,
+      "facts_found": true
+    },
+    {
+      "model": "anthropic/claude-haiku-5.5",
+      "type": "not in the policy",
+      "run": 1,
+      "answer": "The policy you've given me doesn't cover parental leave, so I can't tell you how many weeks of paid parental leave you're entitled to. It only covers annual leave (24 days for full-time staff, pro-rated for part-time) and sick leave (12 days for full-time staff), along with carry-over and the HR-204 and HR-205 forms.\n\nFor parental leave, check with HR or look for a separate parental leave policy.",
+      "stop_reason": "end_turn",
+      "seconds": 1.8,
+      "input_tokens": 256,
+      "output_tokens": 206,
+      "facts_found": true
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.6",
+      "type": "not in the policy",
+      "run": 1,
+      "answer": "The Annual and Sick Leave Policy 2026 (DOC-002) doesn't cover parental leave, so I can't tell you how many weeks you'd get or whether they're paid. It only covers annual leave, sick leave and carrying over unused days. Your line manager or HR should be able to point you to the right policy.",
+      "stop_reason": "end_turn",
+      "seconds": 1.71,
+      "input_tokens": 256,
+      "output_tokens": 120,
+      "facts_found": true
+    }
+  ]
+}
