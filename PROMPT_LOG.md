@@ -14,3 +14,5 @@
 | 10 | 2026-12-29 | Start Step 1 on `feature/python-core` | `scripts/catalogue_summary.py`, settings, sample policy and tests | Ruff's suggestion to raise `TypeError` | Bad file content is a `ValueError`; reason noted in the code |
 | 11 | 2026-12-29 | Explain `load_catalogue` line by line | Explanation, after checking it | None | Review completed |
 | 12 | 2026-12-29 | Introduce a `KeyError` bug, trace it and fix it | Fix using `counts.get(department, 0)` | First debugger run | Its breakpoint was not set, so it was repeated with `pdb`, then in the VS Code debugger |
+| 13 | 2026-12-29 | Draft the Step 1 pull request description | Short summary, features and file list | None | Branch reviewed against `main` first |
+| 14 | 2026-12-29 | Start Step 2 on `feature/data-models` | Data models, pandas catalogue, `.env` settings and tests | Guessing unknown date formats | An unreadable date raises an error instead |

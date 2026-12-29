@@ -11,7 +11,7 @@ Setup is complete, but **the API is not built yet**.
 | Part | Scope | Status |
 |------|-------|--------|
 | Setup | Folder structure, requirements, synthetic data | Complete |
-| A (Steps 1 to 4) | Python, API and testing | Step 1 complete |
+| A (Steps 1 to 4) | Python, API and testing | Step 1 complete, Step 2 in progress |
 | B (Steps 5 to 8) | Claude API, prompting and structured outputs | Not started |
 | C (Steps 9 to 13) | RAG build and evaluation | Not started |
 
@@ -48,7 +48,7 @@ From Step 2, the service will also need a Claude API key in a `.env` file. List 
 | Task | Command | Available |
 |------|---------|-----------|
 | Count the words in a text file | `python app/word_count.py <file>` | Now |
-| Count documents per department | `python scripts/catalogue_summary.py` | Now |
+| Count documents per department | `python -m app.catalogue_summary` | Now |
 | Run the tests | `python -m pytest` | Now |
 | Lint | `ruff check .` | Now |
 | Check types | `mypy app` | Now |
@@ -66,12 +66,15 @@ policydesk/
     documents.py       # catalogue loading and cleaning
     holidays.py        # external API client
     llm.py             # Claude API wrapper
+    catalogue_summary.py  # documents per department, saved as JSON
     word_count.py      # setup exercise
     prompts/           # versioned prompt templates
     rag/               # parse, chunk, index, retrieve, answer
   data/
     raw/               # 12 synthetic policies
     documents.csv      # document catalogue
+    samples/           # plain-text sample for the summary
+    summary_settings.json  # paths for the summary
   eval/
     golden.json        # 30 golden questions
     run_eval.py        # evaluation script
@@ -83,7 +86,7 @@ policydesk/
   README.md
 ```
 
-Apart from `word_count.py`, the files in `app/` and `eval/` are empty placeholders for now.
+`main.py`, `holidays.py`, `llm.py` and the files in `eval/` are empty placeholders for now.
 
 ## Synthetic data
 

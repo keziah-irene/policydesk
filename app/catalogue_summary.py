@@ -1,18 +1,19 @@
 """Count the catalogue's documents per department and save the result as JSON.
 
-Run from the project root: python scripts/catalogue_summary.py [settings file]
+Run from the project root: python -m app.catalogue_summary [settings file]
 Paths in the settings file are relative to the project root.
 """
 
-import csv
 import json
 import sys
 from pathlib import Path
 
-PROJECT_ROOT = Path(__file__).resolve().parent.parent
-DEFAULT_SETTINGS = PROJECT_ROOT / "scripts" / "settings.json"
+from app.config import PROJECT_ROOT
+from app.documents import DocumentCatalogue
+from app.models import Document
+
+DEFAULT_SETTINGS = PROJECT_ROOT / "data" / "summary_settings.json"
 REQUIRED_SETTINGS = ["policy_path", "catalogue_path", "output_path"]
-REQUIRED_COLUMNS = ["doc_id", "title", "department", "effective_date", "status", "file_path"]
 
 
 def read_text(path: Path) -> str:
@@ -20,13 +21,12 @@ def read_text(path: Path) -> str:
     if not path.is_file():
         raise FileNotFoundError(f"{path}: file not found")
     try:
-        # utf-8-sig also accepts the invisible marker Excel adds to CSV files.
         return path.read_text(encoding="utf-8-sig")
     except UnicodeDecodeError as error:
         raise ValueError(f"{path}: not a UTF-8 text file") from error
 
 
-def load_settings(path: Path) -> dict[str, str]:
+def load_summary_settings(path: Path) -> dict[str, str]:
     """Read the JSON settings file and check that every setting is present."""
     try:
         settings = json.loads(read_text(path))
@@ -44,26 +44,11 @@ def load_settings(path: Path) -> dict[str, str]:
     return settings
 
 
-def load_catalogue(path: Path) -> list[dict[str, str]]:
-    """Read the CSV catalogue as a list with one dictionary per row."""
-    reader = csv.DictReader(read_text(path).splitlines())
-    columns = reader.fieldnames or []
-    missing = [name for name in REQUIRED_COLUMNS if name not in columns]
-    if missing:
-        raise ValueError(f"{path}: missing column(s): {', '.join(missing)}")
-    return list(reader)
-
-
-def count_by_department(rows: list[dict[str, str]]) -> dict[str, int]:
-    """Count documents per department, counting each doc_id only once."""
+def count_by_department(documents: list[Document]) -> dict[str, int]:
+    """Count the documents in each department."""
     counts: dict[str, int] = {}
-    seen_ids = set()
-    for row in rows:
-        if row["doc_id"] in seen_ids:
-            continue
-        seen_ids.add(row["doc_id"])
-        department = (row["department"] or "").strip() or "Unassigned"
-        counts[department] = counts.get(department, 0) + 1
+    for document in documents:
+        counts[document.department] = counts.get(document.department, 0) + 1
     return counts
 
 
@@ -75,18 +60,17 @@ def save_json(path: Path, data: dict[str, object]) -> None:
 
 def run(settings_path: Path) -> Path:
     """Read the three inputs, save the summary and return its path."""
-    settings = load_settings(settings_path)
+    settings = load_summary_settings(settings_path)
     policy_text = read_text(PROJECT_ROOT / settings["policy_path"])
-    rows = load_catalogue(PROJECT_ROOT / settings["catalogue_path"])
-    counts = count_by_department(rows)
+    documents = DocumentCatalogue.load(PROJECT_ROOT / settings["catalogue_path"]).list()
 
     output_path = PROJECT_ROOT / settings["output_path"]
     save_json(
         output_path,
         {
             "policy": {"path": settings["policy_path"], "words": len(policy_text.split())},
-            "total_documents": sum(counts.values()),
-            "documents_per_department": counts,
+            "total_documents": len(documents),
+            "documents_per_department": count_by_department(documents),
         },
     )
     return output_path
