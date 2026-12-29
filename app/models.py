@@ -21,6 +21,17 @@ class Document(BaseModel):
 
 
 @dataclass(frozen=True)
+class Section:
+    """One numbered section of a policy. Every parser returns these."""
+
+    doc_id: str
+    heading: str
+    text: str
+    # The page the section starts on. Only PDF files have pages.
+    page: int | None = None
+
+
+@dataclass(frozen=True)
 class Chunk:
     """A piece of policy text, with the details needed to filter and cite it."""
 

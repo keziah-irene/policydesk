@@ -13,7 +13,7 @@ It is a small-scale rehearsal for the Enterprise Knowledge Assistant capstone.
 | Setup | Folder structure, requirements, synthetic data | Complete |
 | A (Steps 1 to 4) | Python, API and testing | Complete |
 | B (Steps 5 to 8) | Claude API, prompting and structured outputs | Complete |
-| C (Steps 9 to 13) | RAG build and evaluation | Not started |
+| C (Steps 9 to 13) | RAG build and evaluation | Step 9 complete |
 
 [REVIEW_CHECKLIST.md](REVIEW_CHECKLIST.md) lists every task and acceptance check.
 
@@ -52,6 +52,9 @@ The service needs `ANTHROPIC_API_KEY` and `CLAUDE_MODEL` in a `.env` file to sta
 | Run the tests | `python -m pytest` | Now |
 | Lint | `ruff check .` | Now |
 | Check types | `mypy app` | Now |
+| Show the chunks made from the policies | `python -m app.rag.chunk [doc_id]` | Now |
+| Build or update the search index (downloads a small model once) | `python -m app.rag.index` | Now |
+| Run five test searches (free) | `python -m eval.similarity` | Now |
 | Start the API, with docs at `http://127.0.0.1:8000/docs` | `uvicorn app.main:app --reload` | Now |
 | Repeat one question to see how answers vary (paid calls) | `python -m eval.variation` | Now |
 | Ask about a policy Claude was not given (paid calls) | `python -m eval.unsupplied_policy` | Now |
@@ -92,6 +95,7 @@ policydesk/
     compare_models.py  # compares two Claude models
     compare_prompts.py # tests the three prompt versions
     caching.py         # tries prompt caching
+    similarity.py      # runs five test searches
     prompt_cases.json  # questions for the prompt test
     results/           # saved experiment results
   tests/
@@ -138,7 +142,39 @@ These come from the project brief and will be tested as each step is built.
 | Long context | Small document sets that fit in one request | Sending all 12 policies with every question |
 | Fine-tuning | Teaching a consistent style or a narrow, repeated task | Matching a fixed house style across many answers |
 
-The 12 policies are short enough that long context could work here. PolicyDesk uses RAG because it sends less text per question, makes citations checkable, allows filtering by status and department, and can grow with the document set. Fine-tuning is a poor fit because policy facts change and answers need a traceable source.
+For these 12 policies (88 chunks, about 22,700 characters):
+
+| | RAG | Long context | Fine-tuning |
+|---|---|---|---|
+| Text sent per question | 5 chunks, 1,100 to 1,900 characters in the searches below | All 22,700 characters | Only the question |
+| When a policy changes | Run the indexing command again | Send the new file | Prepare examples and train again |
+| Citations | Checked against the few chunks retrieved | Possible, but every chunk counts as supplied | No source to cite |
+| Superseded policies | Can be filtered out before Claude sees them | Can be left out the same way | Old facts can stay in the model |
+| Main risk | The search misses the right chunk | Similar policies are mixed up, and cost grows with every document | Invented or outdated facts |
+
+- **Long context would work here.** The whole set is estimated at under 10,000 tokens, or at most about $0.001 of input per question on Haiku 5.5, and no search can miss anything.
+- **PolicyDesk still uses RAG** because it sends about 15 times less policy text, makes each citation easy to check, and keeps working when the document set no longer fits in one request.
+- **Fine-tuning is a poor fit** because policy facts change and every answer needs a source.
+
+This comparison is reasoned from the size of the documents. Long context and fine-tuning were not tested.
+
+### Search by meaning
+
+Chunks are embedded on this computer with `all-MiniLM-L6-v2` and stored in Chroma, in the `chroma_db/` folder. Chunks are saved by ID, so indexing twice still gives 88. Five searches were run and their top five results read:
+
+| Search | Result |
+|---|---|
+| How many days of annual leave do I get? | The 2024 and 2026 entitlements score the same (0.67), and the superseded one ranks higher (second against fourth) |
+| What is form HR-205 for? | The current policy's chunk is only fifth. First is a chunk about a different form, HR-231 |
+| Someone stole my laptop, what now? | The incident chunk is second and the device security chunk third. First is a chunk about loan laptops |
+| What can I spend on a hotel when I travel abroad? | The international limits are first, just ahead of the domestic ones (0.56 and 0.55) |
+| Does the company pay for a gym membership? (not covered) | Unrelated chunks, with a best score of 0.32 |
+
+- **Old policies must be filtered out**, because the scores cannot tell them from current ones.
+- **Exact codes need keyword search**, which Step 12 adds.
+- **A score limit alone cannot decide when to decline:** the unanswerable question's best score (0.32) is almost the same as a useful chunk's in the laptop search (0.33).
+
+The results are in [similarity.json](eval/results/similarity.json).
 
 ## Model choice
 
@@ -230,7 +266,7 @@ The retrieval experiments (Step 12) will be added here with their evidence.
 
 ## Known limits
 
-- Retrieval and evaluation are not built yet, so answers come from one leave policy and the `department` and `include_superseded` options have no effect.
+- The search index is not connected to the API yet, so answers come from one leave policy and the `department` and `include_superseded` options have no effect.
 - The holiday API has no data for some countries, including India, and covers only a few years (2025 to 2031 when checked).
 - Package versions are not pinned, so installs may differ over time.
 - The corpus is small and synthetic, so results may not carry over to real policy documents.
