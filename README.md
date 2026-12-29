@@ -62,7 +62,7 @@ The service needs `ANTHROPIC_API_KEY` and `CLAUDE_MODEL` in a `.env` file to sta
 | Compare two Claude models (paid calls) | `python -m eval.compare_models` | Now |
 | Compare the three prompt versions (paid calls) | `python -m eval.compare_prompts` | Now |
 | Try prompt caching (paid calls) | `python -m eval.caching` | Now |
-| Measure the search on the golden questions (free) | `python -m eval.run_eval [experiment]` | Now |
+| Measure the search on the golden questions (free, except `rewrite` and `multi_query`) | `python -m eval.run_eval [experiment]` | Now |
 
 ## Project structure
 
@@ -317,6 +317,8 @@ Each row changes one thing and was measured on the 16 answerable tuning question
 - **Keyword search:** moves every form code question to first place, but two questions that need several chunks lose one from the top five.
 - **Re-ranking:** gives the best order, with a source first for 15 of the 16 questions. It adds nearly a second to each search on this computer's processor.
 - **Both together:** scores the same as re-ranking alone.
+
+Two more experiments are built but not run yet: `rewrite`, where Claude rewords the question, and `multi_query`, where Claude adds three variants of it. Each makes 16 paid calls.
 
 Keyword search and re-ranking are built but **off in the app** until the remaining Step 12 experiments are done. The results are in [eval/results/](eval/results/).
 

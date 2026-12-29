@@ -65,25 +65,36 @@ def get_collection() -> chromadb.Collection:
     return open_collection()
 
 
-def retrieve(question: str, k: int = 5, options: SearchOptions = DEFAULT_OPTIONS) -> list[Chunk]:
-    """Return the k best chunks, best first, or none if the question is unrelated."""
+def retrieve(
+    question: str,
+    k: int = 5,
+    options: SearchOptions = DEFAULT_OPTIONS,
+    queries: list[str] | None = None,
+) -> list[Chunk]:
+    """Return the k best chunks, best first, or none if the question is unrelated.
+
+    If queries are given, they are searched instead of the question and the results are merged.
+    """
     collection = get_collection()
     if collection.count() == 0:
         raise EmptyIndexError(EMPTY_INDEX)
 
     where = options.filter()
-    results = search(collection, question, max(k, CANDIDATES), where)
-    best = results[0].similarity if results else 0.0
+    count = max(k, CANDIDATES)
+    queries = queries or [question]
+    searches = [search(collection, query, count, where) for query in queries]
+    best = max((results[0].similarity for results in searches if results), default=0.0)
     if best < MIN_SIMILARITY:
         logger.info("Nothing relevant found: best similarity %.2f", best)
         return []
 
-    chunks = [result.chunk for result in results]
+    rankings = [[result.chunk for result in results] for results in searches]
     if options.keyword:
-        matches = keyword_search(get_chunks(collection, where), question, max(k, CANDIDATES))
-        chunks = merge_ranks(chunks, matches)
+        allowed = get_chunks(collection, where)
+        rankings += [keyword_search(allowed, query, count) for query in queries]
+    chunks = merge_ranks(*rankings)
     if options.rerank:
-        chunks = rerank(question, chunks[: max(k, CANDIDATES)])
+        chunks = rerank(question, chunks[:count])
     return chunks[:k]
 
 

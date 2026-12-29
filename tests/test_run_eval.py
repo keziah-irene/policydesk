@@ -6,6 +6,7 @@ from test_index import CHUNKS
 
 from app.models import Chunk
 from app.rag.retrieve import SearchOptions
+from app.rag.reword import Reworded
 from eval import common, run_eval
 from eval.golden import GoldenQuestion
 from eval.run_eval import evaluate, score
@@ -39,8 +40,8 @@ def fake_search(monkeypatch: pytest.MonkeyPatch) -> list[str]:
     """Always find the first ten chunks, and record each question searched."""
     searched: list[str] = []
 
-    def retrieve(question: str, k: int = 5, options: SearchOptions | None = None) -> list[Chunk]:
-        searched.append(question)
+    def retrieve(question: str, k: int = 5, options: SearchOptions | None = None, queries: list[str] | None = None) -> list[Chunk]:
+        searched.extend(queries or [question])
         return CHUNKS[:k]
 
     monkeypatch.setattr(run_eval, "retrieve", retrieve)
@@ -57,6 +58,22 @@ def test_only_answerable_questions_are_averaged(fake_search: list[str]) -> None:
         "hit_rate": 0.5, "recall": 0.5, "precision": 0.1, "mrr": 0.125,
     }
     assert [item["source_ranks"] for item in results["questions"]] == [{fourth: 4}, {missing: None}]
+
+
+def test_reworded_questions_are_searched_and_priced(
+    fake_search: list[str], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    replies = [
+        Reworded(["Annual leave"], failed=False, cost_usd=0.001),
+        Reworded(["Question 2"], failed=True, cost_usd=0.003),
+    ]
+    monkeypatch.setattr(run_eval, "reword", lambda question, style: replies.pop(0))
+    questions = [make_question(number, [CHUNKS[0].chunk_id]) for number in (1, 2)]
+    results = evaluate(questions, SearchOptions(), "rewrite")
+    assert fake_search == ["Annual leave", "Question 2"]
+    assert results["average_claude_cost_usd"] == 0.002
+    assert results["unusable_rewordings"] == 1
+    assert results["questions"][0]["queries"] == ["Annual leave"]
 
 
 def test_the_command_saves_the_baseline_without_the_held_out_questions(

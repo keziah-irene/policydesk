@@ -126,3 +126,12 @@ def test_reranking_reorders_twenty_candidates(
 def test_the_app_does_not_start_with_an_empty_index(collection: chromadb.Collection) -> None:
     with pytest.raises(retrieve.EmptyIndexError):
         retrieve.prepare_search()
+
+
+def test_several_queries_are_searched_and_merged(collection: chromadb.Collection) -> None:
+    asyncio.run(index_chunks(collection, CHUNKS))
+    leave, travel = CHUNKS[10], next(c for c in CHUNKS if c.chunk_id == "travel-005")
+    # The question itself matches nothing, so the results come from the queries.
+    chunks = retrieve.retrieve("zebra", 40, queries=[leave.text, travel.text])
+    assert leave in chunks and travel in chunks
+    assert retrieve.retrieve("zebra") == []
