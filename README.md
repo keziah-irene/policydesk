@@ -11,7 +11,7 @@ Setup is complete, but **the API is not built yet**.
 | Part | Scope | Status |
 |------|-------|--------|
 | Setup | Folder structure, requirements, synthetic data | Complete |
-| A (Steps 1 to 4) | Python, API and testing | Not started |
+| A (Steps 1 to 4) | Python, API and testing | Step 1 in progress |
 | B (Steps 5 to 8) | Claude API, prompting and structured outputs | Not started |
 | C (Steps 9 to 13) | RAG build and evaluation | Not started |
 
@@ -48,6 +48,7 @@ From Step 2, the service will also need a Claude API key in a `.env` file. List 
 | Task | Command | Available |
 |------|---------|-----------|
 | Count the words in a text file | `python app/word_count.py <file>` | Now |
+| Count documents per department | `python scripts/catalogue_summary.py` | Now |
 | Run the tests | `python -m pytest` | Now |
 | Lint | `ruff check .` | Now |
 | Check types | `mypy app` | Now |

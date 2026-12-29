@@ -8,3 +8,9 @@
 | 4 | 2026-12-29 | Write, read, run and test a word count function | `app/word_count.py` and its tests | None | 3 tests passed; an empty file returns 0 |
 | 5 | 2026-12-29 | Create 12 synthetic policies and a messy catalogue | 4 PDF, 4 DOCX, 4 HTML and `documents.csv` | Running the generator as a saved script | Script was denied file access, so the code was passed directly to Python after approval |
 | 6 | 2026-12-29 | Fill the review checklist from pages 3 to 9 of the brief | US1 to US6 and all 13 steps, one sentence per task | None | All 77 tasks covered |
+| 7 | 2026-12-29 | Write the README from the brief | README with status, setup, commands and design choices | None | Unbuilt parts and results are marked as not done |
+| 8 | 2026-12-29 | Add `.gitignore` and a blank `.env.example` | Both files | None | Keeps secrets and `venv/` out of Git |
+| 9 | 2026-12-29 | Commit the setup to `main` | First commit, with `.gitattributes` added | Git's default text handling of PDFs | Line-ending changes could corrupt them |
+| 10 | 2026-12-29 | Start Step 1 on `feature/python-core` | `scripts/catalogue_summary.py`, settings, sample policy and tests | Ruff's suggestion to raise `TypeError` | Bad file content is a `ValueError`; reason noted in the code |
+| 11 | 2026-12-29 | Explain `load_catalogue` line by line | Explanation, to be checked in the debugger | None | Review pending |
+| 12 | 2026-12-29 | Introduce a `KeyError` bug, trace it and fix it | Fix using `counts.get(department, 0)` | First debugger run | Its breakpoint was not set, so it was repeated with `pdb` |
