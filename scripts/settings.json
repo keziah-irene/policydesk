@@ -1,0 +1,5 @@
+{
+  "policy_path": "data/samples/leave_policy_2026.txt",
+  "catalogue_path": "data/documents.csv",
+  "output_path": "output/department_counts.json"
+}
