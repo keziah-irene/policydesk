@@ -13,7 +13,7 @@ It is a small-scale rehearsal for the Enterprise Knowledge Assistant capstone.
 | Setup | Folder structure, requirements, synthetic data | Complete |
 | A (Steps 1 to 4) | Python, API and testing | Complete |
 | B (Steps 5 to 8) | Claude API, prompting and structured outputs | Complete |
-| C (Steps 9 to 13) | RAG build and evaluation | Not started |
+| C (Steps 9 to 13) | RAG build and evaluation | Step 9 in progress |
 
 [REVIEW_CHECKLIST.md](REVIEW_CHECKLIST.md) lists every task and acceptance check.
 
@@ -52,6 +52,7 @@ The service needs `ANTHROPIC_API_KEY` and `CLAUDE_MODEL` in a `.env` file to sta
 | Run the tests | `python -m pytest` | Now |
 | Lint | `ruff check .` | Now |
 | Check types | `mypy app` | Now |
+| Show the chunks made from the policies | `python -m app.rag.chunk [doc_id]` | Now |
 | Start the API, with docs at `http://127.0.0.1:8000/docs` | `uvicorn app.main:app --reload` | Now |
 | Repeat one question to see how answers vary (paid calls) | `python -m eval.variation` | Now |
 | Ask about a policy Claude was not given (paid calls) | `python -m eval.unsupplied_policy` | Now |

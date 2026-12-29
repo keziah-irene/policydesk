@@ -96,10 +96,10 @@ Tick an item only after it has been checked by a person.
 
 ### Step 9. Ingestion
 
-- [ ] **9.1** The PDF, DOCX and HTML parsers all return the same structure of `doc_id`, text and section or page.
-- [ ] **9.2** A sample from every file was checked by eye, and lost headings, broken words and leftover HTML were fixed.
-- [ ] **9.3** Documents are chunked by section first and then by size, starting at about 300 words with a 50-word overlap.
-- [ ] **9.4** Each chunk has a stable ID such as `leave-2026-003`, plus department, status and effective date.
+- [x] **9.1** The PDF, DOCX and HTML parsers all return the same structure of `doc_id`, text and section or page.
+- [x] **9.2** A sample from every file was checked by eye, and lost headings, broken words and leftover HTML were fixed.
+- [x] **9.3** Documents are chunked by section first and then by size, starting at about 300 words with a 50-word overlap.
+- [x] **9.4** Each chunk has a stable ID such as `leave-2026-003`, plus department, status and effective date.
 - [ ] **9.5** Chunks are embedded with a local sentence-transformers model and stored in Chroma.
 - [ ] **9.6** Five similarity searches were run, and the top results were inspected.
 - [ ] **9.7** The README compares RAG with long context and fine-tuning for this corpus.
