@@ -13,7 +13,7 @@ It is a small-scale rehearsal for the Enterprise Knowledge Assistant capstone.
 | Setup | Folder structure, requirements, synthetic data | Complete |
 | A (Steps 1 to 4) | Python, API and testing | Complete |
 | B (Steps 5 to 8) | Claude API, prompting and structured outputs | Complete |
-| C (Steps 9 to 13) | RAG build and evaluation | Step 12 in progress |
+| C (Steps 9 to 13) | RAG build and evaluation | Step 12 complete |
 
 [REVIEW_CHECKLIST.md](REVIEW_CHECKLIST.md) lists every task and acceptance check.
 
