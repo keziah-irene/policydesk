@@ -25,10 +25,12 @@ from eval.golden import GoldenQuestion, Split, load_golden
 CALLS_AT_ONCE = 4
 
 
-def answer_one(question: GoldenQuestion, catalogue: DocumentCatalogue) -> dict[str, Any]:
+def answer_one(
+    question: GoldenQuestion, catalogue: DocumentCatalogue, k: int | None = None
+) -> dict[str, Any]:
     """Answer one question and record what was found, sent and cited."""
     start = time.perf_counter()
-    chunks = retrieve(question.question)
+    chunks = retrieve(question.question, k)
     record: dict[str, Any] = {
         "id": question.id,
         "type": question.type,

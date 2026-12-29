@@ -1,7 +1,6 @@
 """FastAPI application and routes."""
 
 import json
-import logging
 from collections.abc import AsyncIterator, Iterable, Iterator
 from contextlib import asynccontextmanager
 from itertools import chain
@@ -22,6 +21,7 @@ from app.holidays import (
     fetch_public_holidays,
 )
 from app.llm import RequestTooLargeError, api_error_message
+from app.logs import RequestLogMiddleware, setup_logging
 from app.models import AskRequest, AskResponse, ChatRequest, Document, Holiday
 from app.rag.retrieve import SearchOptions, prepare_search, retrieve
 
@@ -35,10 +35,7 @@ CLAUDE_ERRORS: dict[int | str, dict[str, Any]] = {
 @asynccontextmanager
 async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     """Prepare shared resources. An error here stops the app from starting."""
-    # Uvicorn does not show the app's own info messages, such as the cost of each call.
-    logging.basicConfig(format="%(asctime)s %(levelname)s %(name)s: %(message)s")
-    logging.getLogger("app").setLevel(logging.INFO)
-    load_settings()
+    setup_logging(load_settings().log_level)
     app.state.catalogue = DocumentCatalogue.load(CATALOGUE_PATH)
     prepare_search()
     async with httpx.AsyncClient() as client:
@@ -47,6 +44,7 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
 
 
 app = FastAPI(title="PolicyDesk", lifespan=lifespan)
+app.add_middleware(RequestLogMiddleware)
 
 
 @app.exception_handler(AnswerError)

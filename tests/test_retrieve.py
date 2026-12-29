@@ -24,10 +24,10 @@ def collection(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> chromadb.Coll
     return collection
 
 
-def test_retrieve_returns_five_chunks_by_default(collection: chromadb.Collection) -> None:
+def test_retrieve_returns_twelve_chunks_by_default(collection: chromadb.Collection) -> None:
     asyncio.run(index_chunks(collection, CHUNKS))
     chunks = retrieve.retrieve(CHUNKS[10].text)
-    assert len(chunks) == 5
+    assert len(chunks) == 12
     assert chunks[0] == CHUNKS[10]
     assert len(retrieve.retrieve(CHUNKS[10].text, k=3)) == 3
 
@@ -120,7 +120,7 @@ def test_reranking_reorders_twenty_candidates(
 
     monkeypatch.setattr("app.rag.rerank.score_pairs", score)
     chunks = retrieve.retrieve(question, options=SearchOptions(rerank=True))
-    assert chunks == candidates[::-1][:5]
+    assert chunks == candidates[::-1][:12]
 
 
 def test_the_app_does_not_start_with_an_empty_index(collection: chromadb.Collection) -> None:

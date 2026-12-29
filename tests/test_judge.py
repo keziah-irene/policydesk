@@ -169,7 +169,7 @@ def test_answers_are_recorded_with_their_citations_and_errors(
 ) -> None:
     catalogue = DocumentCatalogue.load(CATALOGUE_PATH)
     question = load_golden()[0]
-    monkeypatch.setattr(run_answers, "retrieve", lambda text: CHUNKS[:5])
+    monkeypatch.setattr(run_answers, "retrieve", lambda text, k: CHUNKS[:5])
     citation = Citation(chunk_id=CHUNKS[1].chunk_id, doc_id="DOC-001", title="Leave")
     response = AskResponse(answer="15 days.", answered=True, citations=[citation])
     monkeypatch.setattr(run_answers, "answer_question", lambda *args: response)

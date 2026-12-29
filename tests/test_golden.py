@@ -12,6 +12,7 @@ from eval.similarity import SEARCHES
 TUNE = load_golden()
 HELD_OUT = load_golden("held_out")
 GOLDEN = TUNE + HELD_OUT
+PRACTICE = load_golden("practice")
 CHUNKS = {
     chunk.chunk_id: chunk
     for chunk in asyncio.run(chunk_catalogue(DocumentCatalogue.load(CATALOGUE_PATH)))
@@ -29,8 +30,18 @@ def test_the_split_sizes_are_right() -> None:
     assert len({normalise(item.question) for item in GOLDEN}) == 30
 
 
+def test_practice_questions_are_separate_from_the_golden_ones() -> None:
+    assert [len(PRACTICE), sum(item.answerable for item in PRACTICE)] == [20, 16]
+    everything = {normalise(item.question) for item in GOLDEN + PRACTICE}
+    assert len(everything) == 50
+    held_out_sources = {chunk_id for item in HELD_OUT for chunk_id in item.source_chunk_ids}
+    # Fixes are chosen with the practice questions, so they must not reveal the held-out ones.
+    for item in PRACTICE:
+        assert not held_out_sources & set(item.source_chunk_ids), item.id
+
+
 def test_every_source_is_a_chunk_of_a_current_policy() -> None:
-    for item in GOLDEN:
+    for item in GOLDEN + PRACTICE:
         for chunk_id in item.source_chunk_ids:
             assert CHUNKS[chunk_id].status == "current", item.id
 

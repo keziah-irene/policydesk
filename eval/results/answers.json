@@ -16,15 +16,22 @@
         "leave-2026-003",
         "international-travel-008",
         "leave-2026-005",
-        "leave-2026-002"
+        "leave-2026-002",
+        "leave-2026-007",
+        "parental-leave-003",
+        "travel-004",
+        "leave-2026-004",
+        "expenses-006",
+        "expenses-002",
+        "parental-leave-002"
       ],
       "answered": true,
-      "answer": "A two-week holiday is longer than five days, so you need to give at least 15 working days' notice.",
+      "answer": "A two-week holiday is longer than five days, so you need to give at least 15 working days' notice, using form HR-204 (Leave Request).",
       "cited": [
         "leave-2026-003"
       ],
       "error": null,
-      "seconds": 2.63
+      "seconds": 2.39
     },
     {
       "id": "G02",
@@ -40,7 +47,14 @@
         "remote-work-002",
         "leave-2026-004",
         "leave-2026-003",
-        "contractor-onboarding-002"
+        "contractor-onboarding-002",
+        "onboarding-006",
+        "onboarding-002",
+        "parental-leave-003",
+        "corporate-card-002",
+        "onboarding-003",
+        "contractor-onboarding-005",
+        "expenses-002"
       ],
       "answered": true,
       "answer": "Form HR-205 (Leave Carry-Over Request) must be submitted by 15 December.",
@@ -48,7 +62,7 @@
         "leave-2026-004"
       ],
       "error": null,
-      "seconds": 1.68
+      "seconds": 1.74
     },
     {
       "id": "G03",
@@ -64,15 +78,22 @@
         "expenses-002",
         "international-travel-002",
         "corporate-card-007",
-        "corporate-card-001"
+        "corporate-card-001",
+        "it-security-001",
+        "password-access-004",
+        "password-access-001",
+        "onboarding-003",
+        "it-security-002",
+        "contractor-onboarding-006",
+        "onboarding-007"
       ],
       "answered": true,
-      "answer": "Form FIN-221 (Disputed Transaction) is used to dispute an incorrect transaction on a corporate card, within 30 days of the statement date.",
+      "answer": "Form FIN-221 (Disputed Transaction) is used to dispute an incorrect corporate card transaction, and it must be submitted within 30 days of the statement date.",
       "cited": [
         "corporate-card-007"
       ],
       "error": null,
-      "seconds": 1.76
+      "seconds": 2.16
     },
     {
       "id": "G04",
@@ -88,15 +109,22 @@
         "it-security-004",
         "corporate-card-004",
         "remote-work-005",
-        "onboarding-003"
+        "onboarding-003",
+        "it-security-002",
+        "contractor-onboarding-004",
+        "password-access-002",
+        "password-access-004",
+        "remote-work-004",
+        "onboarding-007",
+        "contractor-onboarding-002"
       ],
       "answered": true,
-      "answer": "To use software that isn't in the company software catalogue, submit form IT-115 (Software Exception Request).",
+      "answer": "Use form IT-115 (Software Exception Request) to request software that is not in the company software catalogue.",
       "cited": [
         "it-security-004"
       ],
       "error": null,
-      "seconds": 1.67
+      "seconds": 1.76
     },
     {
       "id": "G05",
@@ -112,15 +140,22 @@
         "travel-004",
         "international-travel-004",
         "corporate-card-003",
-        "remote-work-004"
+        "remote-work-004",
+        "expenses-005",
+        "leave-2026-002",
+        "travel-002",
+        "expenses-004",
+        "expenses-002",
+        "travel-005",
+        "remote-work-003"
       ],
       "answered": true,
-      "answer": "A team meal is limited to $35 per person, once per quarter.",
+      "answer": "Team meals are limited to $35 per person, once per quarter.",
       "cited": [
         "expenses-003"
       ],
       "error": null,
-      "seconds": 1.04
+      "seconds": 1.08
     },
     {
       "id": "G06",
@@ -136,15 +171,22 @@
         "password-access-005",
         "password-access-004",
         "it-security-004",
-        "it-security-007"
+        "it-security-007",
+        "onboarding-002",
+        "contractor-onboarding-004",
+        "password-access-007",
+        "onboarding-004",
+        "onboarding-005",
+        "onboarding-006",
+        "corporate-card-002"
       ],
       "answered": true,
-      "answer": "Administrator access has a target time of 5 working days, and the approver is the Head of IT Security (form IT-110, System Access Request).",
+      "answer": "Administrator access has a target time of 5 working days, and the approver is the Head of IT Security (requested via form IT-110, System Access Request).",
       "cited": [
         "password-access-004"
       ],
       "error": null,
-      "seconds": 1.32
+      "seconds": 1.2
     },
     {
       "id": "G07",
@@ -160,15 +202,22 @@
         "parental-leave-004",
         "leave-2026-002",
         "expenses-006",
-        "parental-leave-006"
+        "parental-leave-006",
+        "parental-leave-005",
+        "remote-work-003",
+        "leave-2026-007",
+        "leave-2026-006",
+        "parental-leave-007",
+        "leave-2026-001",
+        "leave-2026-008"
       ],
       "answered": true,
-      "answer": "A primary caregiver gets 16 weeks of full pay, followed by 4 weeks of half pay, out of a 20-week leave entitlement.",
+      "answer": "A primary caregiver gets 16 weeks of full pay, followed by 4 weeks of half pay, out of a 20-week leave period.",
       "cited": [
         "parental-leave-002"
       ],
       "error": null,
-      "seconds": 1.17
+      "seconds": 1.54
     },
     {
       "id": "G08",
@@ -184,15 +233,22 @@
         "travel-004",
         "expenses-003",
         "international-travel-008",
-        "corporate-card-003"
+        "corporate-card-003",
+        "travel-002",
+        "expenses-005",
+        "international-travel-002",
+        "international-travel-003",
+        "international-travel-006",
+        "travel-005",
+        "international-travel-001"
       ],
       "answered": true,
-      "answer": "The hotel limit for a major city is $180 per night, so the most you can spend on hotels for three nights is $540 (3 \u00d7 $180), and this limit includes tax.",
+      "answer": "The Business Travel Policy limits hotels in a major city to $180 per night, including tax, so three nights would come to a maximum of $540.",
       "cited": [
         "travel-004"
       ],
       "error": null,
-      "seconds": 2.41
+      "seconds": 2.19
     },
     {
       "id": "G09",
@@ -209,16 +265,23 @@
         "expenses-004",
         "expenses-002",
         "travel-007",
-        "expenses-007"
+        "expenses-007",
+        "expenses-005",
+        "remote-work-004",
+        "contractor-onboarding-008",
+        "contractor-onboarding-004",
+        "international-travel-002",
+        "contractor-onboarding-006",
+        "password-access-004"
       ],
       "answered": true,
-      "answer": "A $700 claim is above $500, so a department head must approve it (and you can't approve your own claim). If it is approved and received by the 20th of the month, it is paid with that month's salary.",
+      "answer": "A $700 claim is above $500, so a department head must approve it, and you cannot approve your own claim. If it is approved and received by the 20th, as a claim submitted on the 12th would be, it is paid with that month's salary.",
       "cited": [
         "expenses-004",
         "expenses-006"
       ],
       "error": null,
-      "seconds": 2.11
+      "seconds": 2.13
     },
     {
       "id": "G10",
@@ -235,16 +298,23 @@
         "remote-work-003",
         "remote-work-002",
         "remote-work-006",
-        "onboarding-003"
+        "onboarding-003",
+        "onboarding-002",
+        "remote-work-005",
+        "contractor-onboarding-004",
+        "international-travel-008",
+        "contractor-onboarding-002",
+        "leave-2026-005",
+        "contractor-onboarding-005"
       ],
       "answered": true,
-      "answer": "Before starting, you complete form HR-216 (Home Workstation Checklist). You also submit form HR-215 (Remote Work Agreement) to your line manager, after completing three months of service.",
+      "answer": "Before starting regular remote work, you need to complete form HR-215 (Remote Work Agreement) and submit it to your line manager, after completing three months of service. You also need to complete form HR-216 (Home Workstation Checklist) before starting.",
       "cited": [
         "remote-work-002",
         "remote-work-004"
       ],
       "error": null,
-      "seconds": 2.18
+      "seconds": 2.29
     },
     {
       "id": "G11",
@@ -260,7 +330,14 @@
         "password-access-006",
         "password-access-007",
         "password-access-005",
-        "it-security-006"
+        "it-security-006",
+        "it-security-007",
+        "password-access-003",
+        "it-security-004",
+        "password-access-004",
+        "it-security-003",
+        "it-security-005",
+        "password-access-001"
       ],
       "answered": true,
       "answer": "Accounts lock for 15 minutes after five failed attempts, so you can try again after 15 minutes.",
@@ -268,7 +345,7 @@
         "password-access-002"
       ],
       "error": null,
-      "seconds": 1.11
+      "seconds": 1.06
     },
     {
       "id": "G12",
@@ -284,7 +361,14 @@
         "parental-leave-002",
         "parental-leave-007",
         "parental-leave-005",
-        "password-access-006"
+        "password-access-006",
+        "leave-2026-005",
+        "remote-work-003",
+        "parental-leave-006",
+        "leave-2026-002",
+        "remote-work-007",
+        "contractor-onboarding-001",
+        "leave-2026-008"
       ],
       "answered": true,
       "answer": "Yes. Secondary caregiver leave may be split into two periods.",
@@ -292,7 +376,7 @@
         "parental-leave-004"
       ],
       "error": null,
-      "seconds": 1.07
+      "seconds": 1.03
     },
     {
       "id": "G13",
@@ -308,15 +392,22 @@
         "corporate-card-004",
         "corporate-card-008",
         "corporate-card-007",
-        "corporate-card-006"
+        "corporate-card-006",
+        "corporate-card-003",
+        "corporate-card-001",
+        "corporate-card-002",
+        "leave-2026-007",
+        "travel-006",
+        "password-access-003",
+        "password-access-002"
       ],
       "answered": true,
-      "answer": "No. Cash withdrawals are prohibited on the corporate card.",
+      "answer": "No. Cash withdrawals are listed as prohibited use under the Corporate Card Policy.",
       "cited": [
         "corporate-card-005"
       ],
       "error": null,
-      "seconds": 1.04
+      "seconds": 1.15
     },
     {
       "id": "G14",
@@ -332,15 +423,22 @@
         "leave-2026-006",
         "remote-work-006",
         "leave-2026-004",
-        "remote-work-007"
+        "remote-work-007",
+        "leave-2026-002",
+        "leave-2026-003",
+        "parental-leave-006",
+        "leave-2026-007",
+        "travel-003",
+        "leave-2026-005",
+        "parental-leave-005"
       ],
       "answered": true,
-      "answer": "Not a full week: the International Travel Policy allows up to three personal days to be added to a trip. Any added leave must be approved on form HR-204, and you pay any extra cost.",
+      "answer": "Not a full week: up to three personal days may be added to a trip. Any annual leave used must be approved on form HR-204, and you pay any extra cost.",
       "cited": [
         "international-travel-008"
       ],
       "error": null,
-      "seconds": 2.41
+      "seconds": 2.57
     },
     {
       "id": "G15",
@@ -356,7 +454,14 @@
         "parental-leave-003",
         "leave-2026-003",
         "leave-2026-004",
-        "leave-2026-005"
+        "leave-2026-005",
+        "remote-work-003",
+        "parental-leave-006",
+        "remote-work-002",
+        "contractor-onboarding-007",
+        "parental-leave-004",
+        "remote-work-007",
+        "parental-leave-002"
       ],
       "answered": true,
       "answer": "The notice period during probation is two weeks.",
@@ -364,7 +469,7 @@
         "onboarding-005"
       ],
       "error": null,
-      "seconds": 0.98
+      "seconds": 1.13
     },
     {
       "id": "G16",
@@ -380,15 +485,22 @@
         "contractor-onboarding-004",
         "contractor-onboarding-007",
         "contractor-onboarding-005",
-        "contractor-onboarding-001"
+        "contractor-onboarding-001",
+        "contractor-onboarding-008",
+        "onboarding-002",
+        "remote-work-002",
+        "remote-work-003",
+        "contractor-onboarding-003",
+        "onboarding-006",
+        "contractor-onboarding-006"
       ],
       "answered": true,
-      "answer": "The hiring manager must submit form HR-240 (Contractor Engagement Request) at least 15 working days before the contractor's start date.",
+      "answer": "The hiring manager must submit form HR-240 (Contractor Engagement Request) at least 15 working days before the start date.",
       "cited": [
         "contractor-onboarding-002"
       ],
       "error": null,
-      "seconds": 1.22
+      "seconds": 1.55
     },
     {
       "id": "G17",
@@ -402,13 +514,20 @@
         "expenses-006",
         "parental-leave-006",
         "leave-2026-002",
-        "remote-work-002"
+        "remote-work-002",
+        "leave-2026-008",
+        "travel-003",
+        "international-travel-007",
+        "contractor-onboarding-002",
+        "leave-2026-001",
+        "international-travel-003",
+        "leave-2026-005"
       ],
       "answered": false,
       "answer": "I can't find this in the policies provided.",
       "cited": [],
       "error": null,
-      "seconds": 1.01
+      "seconds": 1.25
     },
     {
       "id": "G18",
@@ -422,13 +541,20 @@
         "parental-leave-006",
         "leave-2026-006",
         "parental-leave-004",
-        "leave-2026-003"
+        "leave-2026-003",
+        "contractor-onboarding-007",
+        "parental-leave-002",
+        "leave-2026-004",
+        "leave-2026-005",
+        "parental-leave-003",
+        "password-access-006",
+        "onboarding-005"
       ],
       "answered": false,
       "answer": "I can't find this in the policies provided.",
       "cited": [],
       "error": null,
-      "seconds": 1.15
+      "seconds": 1.08
     },
     {
       "id": "G19",
@@ -442,13 +568,20 @@
         "international-travel-007",
         "corporate-card-004",
         "remote-work-005",
-        "contractor-onboarding-006"
+        "contractor-onboarding-006",
+        "it-security-003",
+        "expenses-005",
+        "contractor-onboarding-008",
+        "remote-work-007",
+        "remote-work-003",
+        "it-security-006",
+        "travel-005"
       ],
       "answered": false,
       "answer": "I can't find this in the policies provided.",
       "cited": [],
       "error": null,
-      "seconds": 1.39
+      "seconds": 1.5
     },
     {
       "id": "G20",
@@ -462,13 +595,20 @@
         "international-travel-004",
         "travel-003",
         "expenses-005",
-        "expenses-003"
+        "expenses-003",
+        "travel-006",
+        "corporate-card-005",
+        "travel-002",
+        "international-travel-003",
+        "corporate-card-001",
+        "international-travel-006",
+        "corporate-card-004"
       ],
       "answered": false,
       "answer": "I can't find this in the policies provided.",
       "cited": [],
       "error": null,
-      "seconds": 0.99
+      "seconds": 1.05
     }
   ]
 }

@@ -5,6 +5,7 @@ To see them for one question (free): python -m app.rag.retrieve "How much annual
 
 import logging
 import sys
+import time
 from dataclasses import dataclass
 from functools import lru_cache
 from typing import Any
@@ -21,9 +22,6 @@ from app.rag.rerank import get_reranker, rerank
 
 logger = logging.getLogger(__name__)
 
-# If even the best chunk scores lower, the question is unrelated to the policies. Kept low,
-# because short but fair questions score about the same as some that are not covered.
-MIN_SIMILARITY = 0.2
 # Chunks taken from each search before they are merged or re-ranked.
 CANDIDATES = 20
 
@@ -67,24 +65,28 @@ def get_collection() -> chromadb.Collection:
 
 def retrieve(
     question: str,
-    k: int = 5,
+    k: int | None = None,
     options: SearchOptions = DEFAULT_OPTIONS,
     queries: list[str] | None = None,
 ) -> list[Chunk]:
     """Return the k best chunks, best first, or none if the question is unrelated.
 
+    k comes from settings unless another is given.
     If queries are given, they are searched instead of the question and the results are merged.
     """
     collection = get_collection()
     if collection.count() == 0:
         raise EmptyIndexError(EMPTY_INDEX)
 
+    settings = get_settings()
+    k = k or settings.search_results
+    start = time.perf_counter()
     where = options.filter()
     count = max(k, CANDIDATES)
     queries = queries or [question]
     searches = [search(collection, query, count, where) for query in queries]
     best = max((results[0].similarity for results in searches if results), default=0.0)
-    if best < MIN_SIMILARITY:
+    if best < settings.min_similarity:
         logger.info("Nothing relevant found: best similarity %.2f", best)
         return []
 
@@ -95,7 +97,16 @@ def retrieve(
     chunks = merge_ranks(*rankings)
     if options.rerank:
         chunks = rerank(question, chunks[:count])
-    return chunks[:k]
+    chunks = chunks[:k]
+    logger.info(
+        "Search finished",
+        extra={
+            "chunk_ids": [chunk.chunk_id for chunk in chunks],
+            "best_similarity": round(best, 3),
+            "seconds": round(time.perf_counter() - start, 3),
+        },
+    )
+    return chunks
 
 
 def prepare_search(options: SearchOptions = DEFAULT_OPTIONS) -> None:
@@ -110,8 +121,6 @@ def prepare_search(options: SearchOptions = DEFAULT_OPTIONS) -> None:
 def main() -> None:
     if len(sys.argv) != 2:
         sys.exit('Usage: python -m app.rag.retrieve "question"')
-    logging.basicConfig(level=logging.INFO, format="%(message)s")
-    logging.getLogger("httpx").setLevel(logging.WARNING)
     try:
         budget = get_settings().context_token_budget
         chunks = retrieve(sys.argv[1])

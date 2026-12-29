@@ -7,7 +7,7 @@ import time
 from pathlib import Path
 
 from app.config import PROJECT_ROOT
-from app.llm import MAX_OUTPUT_TOKENS, ask_claude, reply_text, user_message
+from app.llm import ask_claude, reply_text, user_message
 
 POLICY_PATH = PROJECT_ROOT / "data" / "samples" / "leave_policy_2026.txt"
 RESULTS_FOLDER = PROJECT_ROOT / "eval" / "results"
@@ -24,7 +24,7 @@ def ask_and_measure(
     question: str,
     model: str | None = None,
     extra_body: dict[str, object] | None = None,
-    max_tokens: int = MAX_OUTPUT_TOKENS,
+    max_tokens: int | None = None,
 ) -> dict[str, object]:
     """Ask once and record the answer, time and tokens."""
     start = time.perf_counter()
