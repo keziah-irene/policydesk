@@ -38,14 +38,14 @@ Tick an item only after it has been checked by a person.
 - [x] **3.3** The holiday call has a 5-second timeout and retries up to three times with increasing waits, only on timeouts and 5xx responses.
 - [x] **3.4** Routes return 200 for success, 404 for an unknown department, 422 for invalid input and 502 when the external API fails.
 - [x] **3.5** Every route has been checked in the auto-generated docs at `/docs`.
-- [ ] **3.6** The commit message and pull request description were drafted with Claude Code and then edited by hand.
-- [ ] **Done when:** All routes work from `/docs`, and a reviewer has approved the pull request.
+- [x] **3.6** The commit message and pull request description were drafted with Claude Code and then edited by hand.
+- [x] **Done when:** All routes work from `/docs`, and a reviewer has approved the pull request.
 
 ### Step 4. Testing and AI code review
 
-- [ ] **4.1** The pytest suite has one shared test client fixture and one parametrized test for invalid inputs.
-- [ ] **4.2** The external API is mocked, and the tests pass with no network connection.
-- [ ] **4.3** The review checklist covers invented APIs, outdated syntax, missed edge cases, insecure patterns, hardcoded secrets and missing tests.
+- [x] **4.1** The pytest suite has one shared test client fixture and one parametrized test for invalid inputs.
+- [x] **4.2** The external API is mocked, and the tests pass with no network connection.
+- [x] **4.3** The review checklist covers invented APIs, outdated syntax, missed edge cases, insecure patterns, hardcoded secrets and missing tests.
 - [ ] **4.4** One AI-generated module was reviewed against the checklist, with at least three findings or evidence that each check passed.
 - [ ] **4.5** `ruff check .` and `mypy app` were run, and everything they reported was fixed.
 - [ ] **4.6** One real bug was reproduced, isolated, fixed and covered by a regression test.
@@ -152,3 +152,21 @@ Tick an item only after it has been checked by a person.
 | Faithful answers | At least 90% | |
 | Unanswerable questions correctly declined, all 30 questions | At least 5 of 6 | |
 | Human and judge agreement | At least 12 of 15 | |
+
+## AI code review
+
+Use these checks on every AI-generated module before accepting it.
+
+| Check | What to look for | How to check |
+|-------|------------------|--------------|
+| Invented APIs | Functions, parameters, packages or web addresses that do not exist | Look them up in the official documentation, and run the code for real as well as with mocks |
+| Outdated syntax | Deprecated functions, retired API versions or old library styles | Read the warnings from `python -m pytest`, and compare with the installed version's documentation |
+| Missed edge cases | Empty, blank, missing, very long, duplicated or wrongly formatted input | Try each one, and confirm the result is correct or the error is clear |
+| Insecure patterns | Unvalidated input in web addresses, file paths or prompts, missing timeouts, or errors that reveal private details | Trace each input from where it arrives to where it is used, and read every error message |
+| Hardcoded secrets | Keys, passwords or tokens in code, tests, logs or Git history | Search the files and `git log -p`, and confirm `.env` is ignored |
+| Missing tests | Branches or error paths with no test, or tests that cannot fail | Break the code on purpose, and confirm that a test fails |
+
+### Review record
+
+| Module | Check | Finding or evidence | Action |
+|--------|-------|---------------------|--------|

@@ -11,7 +11,7 @@ The API runs, but **`/ask` returns a fixed response** until Claude is connected 
 | Part | Scope | Status |
 |------|-------|--------|
 | Setup | Folder structure, requirements, synthetic data | Complete |
-| A (Steps 1 to 4) | Python, API and testing | Steps 1 and 2 complete, Step 3 in progress |
+| A (Steps 1 to 4) | Python, API and testing | Steps 1 to 3 complete, Step 4 in progress |
 | B (Steps 5 to 8) | Claude API, prompting and structured outputs | Not started |
 | C (Steps 9 to 13) | RAG build and evaluation | Not started |
 

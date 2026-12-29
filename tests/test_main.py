@@ -89,6 +89,11 @@ def test_holiday_api_failure_returns_502(client: TestClient) -> None:
     assert response.json() == {"detail": "The holiday API returned status 404"}
 
 
+def test_unmocked_requests_are_blocked(client: TestClient) -> None:
+    with pytest.raises(RuntimeError, match="Mock it instead"):
+        client.get("/holidays/GB/2026")
+
+
 @pytest.mark.parametrize(
     ("method", "url", "body"),
     [
