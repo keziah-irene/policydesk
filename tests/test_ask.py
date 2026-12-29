@@ -13,9 +13,9 @@ from app import llm
 from app.answers import SUBMIT_ANSWER_TOOL
 from app.conversation import recent_turns
 from app.documents import DocumentCatalogue
-from app.main import CATALOGUE_PATH, load_sample_chunks
+from app.main import CATALOGUE_PATH
 from app.models import AskResponse, ChatMessage
-from app.prompt_loader import build_prompt
+from app.prompt_loader import ABSTAIN_ANSWER, build_prompt
 from eval import caching
 
 QUESTION = {"question": "How many leave days do I get?"}
@@ -197,6 +197,36 @@ def test_a_follow_up_question_includes_the_earlier_messages(
     assert "HR-205" in question["content"][0]["text"]
 
 
+def test_both_routes_search_with_the_question(
+    client: TestClient, mock_claude: MockClaude, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    searched: list[str] = []
+    monkeypatch.setattr("app.main.retrieve_relevant", lambda text: searched.append(text) or [])
+    mock_claude()
+    client.post("/ask", json=QUESTION)
+    roles = ["user", "assistant", "user", "assistant", "user"]
+    messages = [{"role": role, "content": f"message {n}"} for n, role in enumerate(roles)]
+    client.post("/ask/stream", json={"messages": messages})
+    # A follow-up is searched together with the question before it.
+    assert searched == [QUESTION["question"], "message 4\nmessage 2"]
+
+
+@pytest.mark.parametrize("found", ["nothing relevant", "nothing that fits the budget"])
+def test_without_chunks_both_routes_decline_without_calling_claude(
+    client: TestClient, mock_claude: MockClaude, monkeypatch: pytest.MonkeyPatch, found: str
+) -> None:
+    if found == "nothing relevant":
+        monkeypatch.setattr("app.main.retrieve_relevant", lambda text: [])
+        sent = mock_claude()
+    else:
+        sent = mock_claude(context_token_budget=1)
+    answer = client.post("/ask", json=QUESTION).json()
+    assert answer == {"answer": ABSTAIN_ANSWER, "answered": False, "citations": []}
+    events = read_events(client.post("/ask/stream", json=CHAT).text)
+    assert events == [("text", {"text": ABSTAIN_ANSWER}), ("done", {})]
+    assert sent == []
+
+
 def test_a_stream_without_an_answer_returns_502(
     client: TestClient, mock_claude: MockClaude
 ) -> None:
@@ -282,7 +312,7 @@ def test_a_failed_count_falls_back_to_the_estimate(mock_claude: MockClaude) -> N
 def test_the_estimate_is_not_lower_than_real_requests(mock_claude: MockClaude) -> None:
     # Real counts from Claude Haiku 5.5 on 2026-12-29.
     mock_claude()
-    chunks = load_sample_chunks(DocumentCatalogue.load(CATALOGUE_PATH))
+    chunks = caching.load_sample_chunks(DocumentCatalogue.load(CATALOGUE_PATH))
     ask = build_prompt("answer_v4", chunks, "How many unused leave days can I carry over?")
     chat = build_prompt("chat_v1", chunks, "Which form do I use for that?")
     history = [

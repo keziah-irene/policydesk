@@ -4,10 +4,12 @@ Run from the project root to build or update the index: python -m app.rag.index
 The embedding model runs on this computer. It is downloaded once from Hugging Face.
 """
 
+import asyncio
 from dataclasses import asdict, dataclass
 from datetime import date
 from functools import lru_cache
 from pathlib import Path
+from threading import Lock
 from typing import TYPE_CHECKING, Any
 
 import chromadb
@@ -24,6 +26,10 @@ if TYPE_CHECKING:
 INDEX_PATH = PROJECT_ROOT / "chroma_db"
 COLLECTION_NAME = "policies"
 EMBEDDING_MODEL = "sentence-transformers/all-MiniLM-L6-v2"
+# Chunks embedded and saved together.
+BATCH_SIZE = 32
+# Requests are served in several threads, but the model is only safe to use in one at a time.
+MODEL_LOCK = Lock()
 
 
 @dataclass(frozen=True)
@@ -46,15 +52,20 @@ def get_model() -> "SentenceTransformer":
         return SentenceTransformer(EMBEDDING_MODEL, device="cpu")  # downloads it
 
 
-def embed(texts: list[str]) -> list[list[float]]:
-    """Turn each text into a vector that represents its meaning."""
-    model = get_model()
-    limit = model.get_max_seq_length()
-    for text in texts:
-        # The model silently ignores the end of a text that is too long.
-        if limit and len(model.tokenizer(text, verbose=False)["input_ids"]) > limit:
-            raise ValueError(f"text is too long for the embedding model: {text[:60]!r}")
-    vectors: list[list[float]] = model.encode(texts, normalize_embeddings=True).tolist()
+def embed(texts: list[str], allow_long: bool = False) -> list[list[float]]:
+    """Turn each text into a vector that represents its meaning.
+
+    The model ignores the end of a long text, so that is an error unless allow_long is set.
+    """
+    with MODEL_LOCK:
+        model = get_model()
+        limit = model.get_max_seq_length()
+        for text in texts:
+            if allow_long or not limit:
+                break
+            if len(model.tokenizer(text, verbose=False)["input_ids"]) > limit:
+                raise ValueError(f"text is too long for the embedding model: {text[:60]!r}")
+        vectors: list[list[float]] = model.encode(texts, normalize_embeddings=True).tolist()
     return vectors
 
 
@@ -69,28 +80,40 @@ def open_collection(path: Path = INDEX_PATH) -> chromadb.Collection:
     )
 
 
-def index_chunks(collection: chromadb.Collection, chunks: list[Chunk]) -> None:
+async def index_chunks(collection: chromadb.Collection, chunks: list[Chunk]) -> None:
     """Make the index hold exactly these chunks.
 
     Chunks are saved by ID, so running this again replaces them instead of adding copies.
     """
     if not chunks:
         raise ValueError("there are no chunks to index")
+    # One batch at a time, because the model already uses several processor cores.
+    for start in range(0, len(chunks), BATCH_SIZE):
+        await asyncio.to_thread(save_batch, collection, chunks[start : start + BATCH_SIZE])
+    old = set(collection.get(include=[])["ids"]) - {chunk.chunk_id for chunk in chunks}
+    if old:
+        collection.delete(ids=sorted(old))
+
+
+async def ingest(collection: chromadb.Collection, catalogue: DocumentCatalogue) -> None:
+    """Index every policy. All are parsed first, so an unreadable file changes nothing."""
+    await index_chunks(collection, await chunk_catalogue(catalogue))
+
+
+def save_batch(collection: chromadb.Collection, chunks: list[Chunk]) -> None:
     collection.upsert(
         ids=[chunk.chunk_id for chunk in chunks],
         embeddings=embed([chunk.text for chunk in chunks]),  # type: ignore[arg-type]
         documents=[chunk.text for chunk in chunks],
         metadatas=[to_metadata(chunk) for chunk in chunks],
     )
-    old = set(collection.get(include=[])["ids"]) - {chunk.chunk_id for chunk in chunks}
-    if old:
-        collection.delete(ids=sorted(old))
 
 
 def search(collection: chromadb.Collection, query: str, k: int = 5) -> list[SearchResult]:
     """Return the k chunks closest in meaning to the query, best first."""
     found = collection.query(
-        query_embeddings=embed([query]),  # type: ignore[arg-type]
+        # A long question can still be searched by its first 200 words or so.
+        query_embeddings=embed([query], allow_long=True),  # type: ignore[arg-type]
         n_results=k,
         include=["documents", "metadatas", "distances"],
     )
@@ -124,7 +147,7 @@ def to_chunk(chunk_id: str, text: str, metadata: dict[str, Any]) -> Chunk:
 def main() -> None:
     collection = open_collection()
     before = collection.count()
-    index_chunks(collection, chunk_catalogue(DocumentCatalogue.load(CATALOGUE_PATH)))
+    asyncio.run(ingest(collection, DocumentCatalogue.load(CATALOGUE_PATH)))
     metadatas = collection.get(include=["metadatas"])["metadatas"] or []
     documents = len({metadata["doc_id"] for metadata in metadatas})
     print(f"Chunks before: {before}, after: {collection.count()}, from {documents} documents")

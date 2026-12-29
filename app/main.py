@@ -14,7 +14,7 @@ from fastapi.responses import JSONResponse, StreamingResponse
 
 from app.answers import AnswerError, answer_question
 from app.config import PROJECT_ROOT, load_settings
-from app.conversation import stream_answer
+from app.conversation import search_text, stream_answer
 from app.documents import DocumentCatalogue
 from app.holidays import (
     HolidayServiceError,
@@ -22,32 +22,14 @@ from app.holidays import (
     fetch_public_holidays,
 )
 from app.llm import RequestTooLargeError, api_error_message
-from app.models import AskRequest, AskResponse, ChatRequest, Chunk, Document, Holiday
+from app.models import AskRequest, AskResponse, ChatRequest, Document, Holiday
+from app.rag.retrieve import prepare_search, retrieve_relevant
 
 CATALOGUE_PATH = PROJECT_ROOT / "data" / "documents.csv"
-# The only policy Claude is given until retrieval is built in Part C.
-SAMPLE_POLICY_PATH = PROJECT_ROOT / "data" / "samples" / "leave_policy_2026.txt"
-SAMPLE_DOC_ID = "DOC-002"
 CLAUDE_ERRORS: dict[int | str, dict[str, Any]] = {
     413: {"description": "The request is over the token limit"},
     502: {"description": "Claude gave no usable answer"},
 }
-
-
-def load_sample_chunks(catalogue: DocumentCatalogue) -> list[Chunk]:
-    """Return the sample leave policy as a single chunk."""
-    document = catalogue.get(SAMPLE_DOC_ID)
-    return [
-        Chunk(
-            chunk_id=f"{SAMPLE_DOC_ID}-1",
-            doc_id=SAMPLE_DOC_ID,
-            section="Whole policy",
-            text=SAMPLE_POLICY_PATH.read_text(encoding="utf-8"),
-            department=document.department,
-            status=document.status,
-            effective_date=document.effective_date,
-        )
-    ]
 
 
 @asynccontextmanager
@@ -58,7 +40,7 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     logging.getLogger("app").setLevel(logging.INFO)
     load_settings()
     app.state.catalogue = DocumentCatalogue.load(CATALOGUE_PATH)
-    app.state.chunks = load_sample_chunks(app.state.catalogue)
+    prepare_search()
     async with httpx.AsyncClient() as client:
         app.state.http_client = client
         yield
@@ -88,11 +70,6 @@ def too_large_response(request: Request, error: RequestTooLargeError) -> JSONRes
 def get_catalogue(request: Request) -> DocumentCatalogue:
     catalogue: DocumentCatalogue = request.app.state.catalogue
     return catalogue
-
-
-def get_chunks(request: Request) -> list[Chunk]:
-    chunks: list[Chunk] = request.app.state.chunks
-    return chunks
 
 
 def get_http_client(request: Request) -> httpx.AsyncClient:
@@ -141,14 +118,13 @@ async def list_holidays(
 @app.post("/ask", responses=CLAUDE_ERRORS)
 def ask(
     request: AskRequest,
-    chunks: Annotated[list[Chunk], Depends(get_chunks)],
     catalogue: Annotated[DocumentCatalogue, Depends(get_catalogue)],
 ) -> AskResponse:
-    """Answer one question, with citations.
+    """Answer one question from the policies, with citations.
 
-    Until retrieval is built, only the leave policy is used and the filters have no effect.
+    The department and include_superseded options have no effect yet.
     """
-    return answer_question(request.question, chunks, catalogue)
+    return answer_question(request.question, retrieve_relevant(request.question), catalogue)
 
 
 @app.post(
@@ -156,13 +132,12 @@ def ask(
     response_class=StreamingResponse,
     responses=CLAUDE_ERRORS,
 )
-def ask_stream(
-    request: ChatRequest, chunks: Annotated[list[Chunk], Depends(get_chunks)]
-) -> StreamingResponse:
+def ask_stream(request: ChatRequest) -> StreamingResponse:
     """Answer the last question in a conversation, streaming the text as it arrives.
 
     Sends server-sent events: "text" for each piece, then "done", or "error" if it fails partway.
     """
+    chunks = retrieve_relevant(search_text(request.messages))
     texts = stream_answer(request.messages, chunks)
     # Wait for the first piece, so a failure before it can still return a 502.
     first = next(texts)

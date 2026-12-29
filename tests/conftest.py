@@ -10,7 +10,10 @@ from fastapi.testclient import TestClient
 
 from app import llm
 from app.config import Settings
-from app.main import app
+from app.documents import DocumentCatalogue
+from app.main import CATALOGUE_PATH, app
+from app.models import Chunk
+from eval.caching import load_sample_chunks
 
 
 @pytest.fixture(autouse=True)
@@ -29,7 +32,14 @@ def block_real_requests(monkeypatch: pytest.MonkeyPatch) -> None:
 
 @pytest.fixture
 def client(monkeypatch: pytest.MonkeyPatch) -> Iterator[TestClient]:
-    """A test client for the running app, using dummy settings."""
+    """A test client for the running app, using dummy settings and one sample chunk."""
+    chunks = load_sample_chunks(DocumentCatalogue.load(CATALOGUE_PATH))
+
+    def fake_retrieve(question: str) -> list[Chunk]:
+        return chunks
+
+    monkeypatch.setattr("app.main.prepare_search", lambda: None)
+    monkeypatch.setattr("app.main.retrieve_relevant", fake_retrieve)
     monkeypatch.setenv("ANTHROPIC_API_KEY", "dummy-value")
     monkeypatch.setenv("CLAUDE_MODEL", "test-model")
     with TestClient(app) as test_client:
@@ -67,6 +77,7 @@ def mock_claude(monkeypatch: pytest.MonkeyPatch) -> MockClaude:
         monkeypatch.setattr(llm, "get_client", lambda: client)
         monkeypatch.setattr(llm, "get_settings", lambda: settings)
         monkeypatch.setattr("app.conversation.get_settings", lambda: settings)
+        monkeypatch.setattr("app.answers.get_settings", lambda: settings)
         return sent
 
     return set_replies
