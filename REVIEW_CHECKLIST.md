@@ -120,9 +120,9 @@ Tick an item only after it has been checked by a person.
 - [x] **11.1** The golden set has 24 answerable and 6 unanswerable questions, each with the question, expected answer and source chunk IDs recorded.
 - [x] **11.2** The questions are split into 20 for tuning (16 answerable, 4 unanswerable) and 10 held out (8 answerable, 2 unanswerable).
 - [x] **11.3** No golden question appears in a prompt example, and the held-out set is run only at the end.
-- [ ] **11.4** `run_eval.py` computes hit rate@k, recall@k, precision@k and MRR on answerable questions and saves the results with the configuration used.
-- [ ] **11.5** The evaluation was run with k = 3, 5 and 10, and the precision and recall trade-off is explained in three sentences.
-- [ ] **Done when:** One command prints all four metrics and writes `baseline.json`.
+- [x] **11.4** `run_eval.py` computes hit rate@k, recall@k, precision@k and MRR on answerable questions and saves the results with the configuration used.
+- [x] **11.5** The evaluation was run with k = 3, 5 and 10, and the precision and recall trade-off is explained in three sentences.
+- [x] **Done when:** One command prints all four metrics and writes `baseline.json`.
 
 ### Step 12. Advanced RAG
 
