@@ -126,9 +126,12 @@ def test_agreement_needs_both_checks_to_match() -> None:
         {"judge": GOOD, "human": human},
         {"judge": BAD, "human": human},
         {"judge": None, "human": human},
+        # Both fail the answer, but for different reasons.
+        {"judge": BAD, "human": {"faithful": True, "relevant": False}},
     ]
     assert run_judge.summarise_agreement(results) == {
-        "answers": 3, "agreed": 1, "agreed_on_faithful": 1, "agreed_on_relevant": 2,
+        "answers": 4, "agreed": 1, "agreed_on_faithful": 1, "agreed_on_relevant": 2,
+        "agreed_on_pass_or_fail": 2,
     }
 
 

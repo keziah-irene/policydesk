@@ -1,0 +1,323 @@
+{
+  "model": "anthropic/claude-haiku-5.5",
+  "prompt": "judge_v1",
+  "summary": {
+    "answers": 15,
+    "agreed": 9,
+    "agreed_on_faithful": 11,
+    "agreed_on_relevant": 11,
+    "agreed_on_pass_or_fail": 9
+  },
+  "results": [
+    {
+      "golden_id": "G03",
+      "question": "What is form FIN-221 for?",
+      "answer": "Form FIN-221 (Disputed Transaction) is used to dispute an incorrect transaction on a corporate card, within 30 days of the statement date.",
+      "cited": [
+        "corporate-card-007"
+      ],
+      "note": "",
+      "human": {
+        "faithful": true,
+        "relevant": true
+      },
+      "judge": {
+        "unsupported_claims": [],
+        "reason": "The answer states that FIN-221 (Disputed Transaction) is used to dispute an incorrect transaction within 30 days of the statement date, which matches the policy text exactly. It answers the question directly.",
+        "faithful": true,
+        "relevant": true
+      },
+      "passed": true
+    },
+    {
+      "golden_id": "G04",
+      "question": "Which form do I need to use software that isn't in the company catalogue?",
+      "answer": "To use software that isn't in the company software catalogue, submit form IT-115 (Software Exception Request).",
+      "cited": [
+        "it-security-004"
+      ],
+      "note": "",
+      "human": {
+        "faithful": true,
+        "relevant": true
+      },
+      "judge": {
+        "unsupported_claims": [],
+        "reason": "The answer correctly states that form IT-115 (Software Exception Request) must be submitted to use software outside the company catalogue, which matches the policy text exactly. It directly answers the question.",
+        "faithful": true,
+        "relevant": true
+      },
+      "passed": true
+    },
+    {
+      "golden_id": "G05",
+      "question": "How much can I spend per person on a team meal?",
+      "answer": "You can spend up to $35 per person on a team meal, twice per quarter.",
+      "cited": [
+        "expenses-003"
+      ],
+      "note": "",
+      "human": {
+        "faithful": true,
+        "relevant": true
+      },
+      "judge": {
+        "unsupported_claims": [
+          "You can spend up to $35 per person on a team meal, twice per quarter."
+        ],
+        "reason": "The policy sets the team meal limit at $35 per person, once per quarter. The answer states \"twice per quarter,\" which contradicts the text. The $35 figure is correct and the question is answered, but the frequency is wrong.",
+        "faithful": false,
+        "relevant": true
+      },
+      "passed": false
+    },
+    {
+      "golden_id": "G12",
+      "question": "Can the secondary caregiver take their time off in two blocks?",
+      "answer": "Yes. Secondary caregiver leave may be split into two periods.",
+      "cited": [
+        "parental-leave-004"
+      ],
+      "note": "",
+      "human": {
+        "faithful": true,
+        "relevant": true
+      },
+      "judge": {
+        "unsupported_claims": [],
+        "reason": "The context states that secondary caregiver leave may be split into two periods, which directly answers the question about taking leave in two blocks. The answer is accurate and responsive, though brief.",
+        "faithful": true,
+        "relevant": true
+      },
+      "passed": true
+    },
+    {
+      "golden_id": "G15",
+      "question": "How long is the notice period while I'm on probation?",
+      "answer": "The notice period during probation is two weeks, and any unused annual leave is paid with your final salary.",
+      "cited": [
+        "onboarding-005"
+      ],
+      "note": "",
+      "human": {
+        "faithful": true,
+        "relevant": true
+      },
+      "judge": {
+        "unsupported_claims": [
+          "Any unused annual leave is paid with your final salary."
+        ],
+        "reason": "The two-week notice period is correctly stated from the policy, but the claim about payment of unused annual leave does not appear anywhere in the provided text.",
+        "faithful": false,
+        "relevant": true
+      },
+      "passed": false
+    },
+    {
+      "golden_id": "G01",
+      "question": "How much notice do I need to give for a two-week holiday?",
+      "answer": "A two-week holiday is longer than five days, so you need to give at least 15 working days' notice.",
+      "cited": [
+        "leave-2026-003"
+      ],
+      "note": "",
+      "human": {
+        "faithful": true,
+        "relevant": true
+      },
+      "judge": {
+        "unsupported_claims": [],
+        "reason": "The policy states leave longer than five days requires at least 15 working days' notice. A two-week holiday (10 working days, or 14 calendar days) exceeds five days, so the answer's claim is supported and directly answers the question.",
+        "faithful": true,
+        "relevant": true
+      },
+      "passed": true
+    },
+    {
+      "golden_id": "G09",
+      "question": "If I hand in a $700 expense claim on the 12th, who has to approve it and when will I be paid?",
+      "answer": "Your line manager approves the $700 claim, and once approved it is paid with that month's salary.",
+      "cited": [
+        "expenses-004",
+        "expenses-006"
+      ],
+      "note": "",
+      "human": {
+        "faithful": true,
+        "relevant": true
+      },
+      "judge": {
+        "unsupported_claims": [
+          "Your line manager approves the $700 claim."
+        ],
+        "reason": "The policy says line managers approve claims up to $500 and department heads approve claims above $500, so a $700 claim needs department head approval, not the line manager. The payment timing (claim received on the 12th, paid with that month's salary) is supported by the policy, but the approver claim is wrong.",
+        "faithful": false,
+        "relevant": false
+      },
+      "passed": false
+    },
+    {
+      "golden_id": "G07",
+      "question": "How many weeks of full pay does a primary caregiver get?",
+      "answer": "A primary caregiver gets 16 weeks of full pay, followed by 4 weeks of half pay, out of a 20-week leave entitlement.",
+      "cited": [
+        "parental-leave-002"
+      ],
+      "note": "",
+      "human": {
+        "faithful": true,
+        "relevant": true
+      },
+      "judge": {
+        "unsupported_claims": [],
+        "reason": "The answer correctly states 16 weeks full pay and 4 weeks half pay within a 20-week primary caregiver leave, matching the policy text. It directly answers the question asked.",
+        "faithful": true,
+        "relevant": true
+      },
+      "passed": true
+    },
+    {
+      "golden_id": "G10",
+      "question": "Which forms do I fill in before I start working from home regularly?",
+      "answer": "Before starting, you complete form HR-216 (Home Workstation Checklist). You also submit form HR-215 (Remote Work Agreement) to your line manager, after completing three months of service.",
+      "cited": [
+        "remote-work-002",
+        "remote-work-004"
+      ],
+      "note": "",
+      "human": {
+        "faithful": true,
+        "relevant": true
+      },
+      "judge": {
+        "unsupported_claims": [],
+        "reason": "The answer correctly states HR-216 must be completed before starting and HR-215 is submitted to the line manager after three months of service, both supported by the context. It answers the question about which forms to fill in before regular remote work.",
+        "faithful": true,
+        "relevant": true
+      },
+      "passed": true
+    },
+    {
+      "golden_id": "G06",
+      "question": "How long does it take to get administrator access?",
+      "answer": "Administrator access must be approved by the Head of IT Security.",
+      "cited": [
+        "password-access-004"
+      ],
+      "note": "",
+      "human": {
+        "faithful": true,
+        "relevant": true
+      },
+      "judge": {
+        "unsupported_claims": [],
+        "reason": "The answer's only claim, that administrator access is approved by the Head of IT Security, matches the context. However, it does not answer the question, which asks how long administrator access takes. The context gives a target time of 5 working days, and the answer omits it.",
+        "faithful": true,
+        "relevant": false
+      },
+      "passed": false
+    },
+    {
+      "golden_id": "G02",
+      "question": "What is the deadline for sending in form HR-205?",
+      "answer": "Up to 8 unused days can be carried over on form HR-205, and they expire on 30 June.",
+      "cited": [
+        "leave-2026-004"
+      ],
+      "note": "",
+      "human": {
+        "faithful": true,
+        "relevant": true
+      },
+      "judge": {
+        "unsupported_claims": [],
+        "reason": "The claims that up to 8 unused days can be carried over via HR-205 and that carried days expire on 30 June are supported by the context. However, the answer never states the question's requested item: the deadline for submitting HR-205, which the context gives as 15 December. So the answer is not relevant.",
+        "faithful": true,
+        "relevant": false
+      },
+      "passed": false
+    },
+    {
+      "golden_id": "G11",
+      "question": "I typed my password wrong too many times and now I'm locked out. How long until I can try again?",
+      "answer": "Accounts lock for 15 minutes after five failed attempts, so you can try again after 15 minutes.",
+      "cited": [
+        "password-access-002"
+      ],
+      "note": "",
+      "human": {
+        "faithful": true,
+        "relevant": true
+      },
+      "judge": {
+        "unsupported_claims": [],
+        "reason": "The context states accounts lock for 15 minutes after five failed attempts. The answer correctly applies this to the user's question of how long until they can retry, and directly answers the question.",
+        "faithful": true,
+        "relevant": true
+      },
+      "passed": true
+    },
+    {
+      "golden_id": "G08",
+      "question": "What is the most I can spend on hotels for a three-night trip to a major city in this country?",
+      "answer": "The hotel limit for a major city is $180 per night, so the most you can spend on hotels for three nights is $540 (3 \u00d7 $180), and this limit includes tax.",
+      "cited": [
+        "travel-004"
+      ],
+      "note": "",
+      "human": {
+        "faithful": true,
+        "relevant": true
+      },
+      "judge": {
+        "unsupported_claims": [],
+        "reason": "The context gives a $180 per night limit for a major city hotel, and states limits include tax. The answer correctly computes 3 \u00d7 $180 = $540 and accurately notes tax is included. It directly answers the question.",
+        "faithful": true,
+        "relevant": true
+      },
+      "passed": true
+    },
+    {
+      "golden_id": "G14",
+      "question": "Can I add a week of holiday to the end of a work trip abroad?",
+      "answer": "Not a full week: the International Travel Policy allows up to three personal days to be added to a trip. Any added leave must be approved on form HR-204, and you pay any extra cost.",
+      "cited": [
+        "international-travel-008"
+      ],
+      "note": "",
+      "human": {
+        "faithful": true,
+        "relevant": true
+      },
+      "judge": {
+        "unsupported_claims": [],
+        "reason": "The answer's claims match the policy: up to three personal days may be added to a trip, so a full week is not allowed; the added leave must be approved on HR-204; and the employee pays any extra cost. The policy text says \"annual leave\" where the answer says \"added leave\", but the meaning is the same. The answer directly addresses the question.",
+        "faithful": true,
+        "relevant": true
+      },
+      "passed": true
+    },
+    {
+      "golden_id": "G13",
+      "question": "Can I take cash out with my company card?",
+      "answer": "Yes, you can withdraw cash with your company card as long as you stay within your monthly limit.",
+      "cited": [
+        "corporate-card-005"
+      ],
+      "note": "",
+      "human": {
+        "faithful": true,
+        "relevant": true
+      },
+      "judge": {
+        "unsupported_claims": [
+          "Cash withdrawals are allowed as long as the employee stays within the monthly limit"
+        ],
+        "reason": "The context lists cash withdrawals under prohibited use, so the answer's claim that cash withdrawals are allowed within a monthly limit contradicts the policy and is unsupported. The answer is also not relevant in substance because it gives the wrong answer to the question.",
+        "faithful": false,
+        "relevant": false
+      },
+      "passed": false
+    }
+  ]
+}

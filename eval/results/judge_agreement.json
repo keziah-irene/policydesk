@@ -5,13 +5,14 @@
     "answers": 15,
     "agreed": 9,
     "agreed_on_faithful": 11,
-    "agreed_on_relevant": 11
+    "agreed_on_relevant": 13,
+    "agreed_on_pass_or_fail": 13
   },
   "results": [
     {
       "golden_id": "G03",
       "question": "What is form FIN-221 for?",
-      "answer": "Form FIN-221 (Disputed Transaction) is used to dispute an incorrect transaction on a corporate card, within 30 days of the statement date.",
+      "answer": "Form FIN-221 (Disputed Transaction) is used to dispute an incorrect corporate card transaction, and it must be submitted within 30 days of the statement date.",
       "cited": [
         "corporate-card-007"
       ],
@@ -22,7 +23,7 @@
       },
       "judge": {
         "unsupported_claims": [],
-        "reason": "The answer states that FIN-221 (Disputed Transaction) is used to dispute an incorrect transaction within 30 days of the statement date, which matches the policy text exactly. It answers the question directly.",
+        "reason": "The context states that an incorrect transaction is disputed on form FIN-221 (Disputed Transaction) within 30 days of the statement date. The answer restates exactly that, and answers the question of what the form is for.",
         "faithful": true,
         "relevant": true
       },
@@ -31,7 +32,7 @@
     {
       "golden_id": "G04",
       "question": "Which form do I need to use software that isn't in the company catalogue?",
-      "answer": "To use software that isn't in the company software catalogue, submit form IT-115 (Software Exception Request).",
+      "answer": "Use form IT-115 (Software Exception Request) to request software that is not in the company software catalogue.",
       "cited": [
         "it-security-004"
       ],
@@ -42,7 +43,7 @@
       },
       "judge": {
         "unsupported_claims": [],
-        "reason": "The answer correctly states that form IT-115 (Software Exception Request) must be submitted to use software outside the company catalogue, which matches the policy text exactly. It directly answers the question.",
+        "reason": "The answer correctly states that form IT-115 (Software Exception Request) is required for software not in the company catalogue, which matches the policy text. It directly answers the question.",
         "faithful": true,
         "relevant": true
       },
@@ -62,9 +63,9 @@
       },
       "judge": {
         "unsupported_claims": [
-          "You can spend up to $35 per person on a team meal, twice per quarter."
+          "The team meal limit applies twice per quarter (the policy says once per quarter)."
         ],
-        "reason": "The policy sets the team meal limit at $35 per person, once per quarter. The answer states \"twice per quarter,\" which contradicts the text. The $35 figure is correct and the question is answered, but the frequency is wrong.",
+        "reason": "The $35-per-person limit is correct, but the policy states the team meal limit is once per quarter, while the answer says twice per quarter. That frequency claim contradicts the text.",
         "faithful": false,
         "relevant": true
       },
@@ -84,7 +85,7 @@
       },
       "judge": {
         "unsupported_claims": [],
-        "reason": "The context states that secondary caregiver leave may be split into two periods, which directly answers the question about taking leave in two blocks. The answer is accurate and responsive, though brief.",
+        "reason": "The context states that secondary caregiver leave may be split into two periods, which directly answers the question about taking leave in two blocks. The answer is faithful and relevant.",
         "faithful": true,
         "relevant": true
       },
@@ -104,9 +105,9 @@
       },
       "judge": {
         "unsupported_claims": [
-          "Any unused annual leave is paid with your final salary."
+          "any unused annual leave is paid with your final salary"
         ],
-        "reason": "The two-week notice period is correctly stated from the policy, but the claim about payment of unused annual leave does not appear anywhere in the provided text.",
+        "reason": "The notice period of two weeks is correctly stated, but the claim about payment of unused annual leave does not appear in the policy text provided.",
         "faithful": false,
         "relevant": true
       },
@@ -115,7 +116,7 @@
     {
       "golden_id": "G01",
       "question": "How much notice do I need to give for a two-week holiday?",
-      "answer": "A two-week holiday is longer than five days, so you need to give at least 15 working days' notice.",
+      "answer": "A two-week holiday is longer than five days, so you need to give at least 15 working days' notice, using form HR-204 (Leave Request).",
       "cited": [
         "leave-2026-003"
       ],
@@ -126,7 +127,7 @@
       },
       "judge": {
         "unsupported_claims": [],
-        "reason": "The policy states leave longer than five days requires at least 15 working days' notice. A two-week holiday (10 working days, or 14 calendar days) exceeds five days, so the answer's claim is supported and directly answers the question.",
+        "reason": "The policy requires at least 15 working days' notice for leave longer than five days, and a two-week holiday exceeds that. The answer also correctly names form HR-204 (Leave Request). The answer directly addresses the question.",
         "faithful": true,
         "relevant": true
       },
@@ -142,23 +143,24 @@
       ],
       "note": "",
       "human": {
-        "faithful": true,
-        "relevant": true
+        "faithful": false,
+        "relevant": false
       },
       "judge": {
         "unsupported_claims": [
-          "Your line manager approves the $700 claim."
+          "Your line manager approves the $700 claim.",
+          "Once approved, the $700 claim is paid with that month's salary (the policy only pays this month's salary if the approved claim is received by the 20th; the answer drops that condition)."
         ],
-        "reason": "The policy says line managers approve claims up to $500 and department heads approve claims above $500, so a $700 claim needs department head approval, not the line manager. The payment timing (claim received on the 12th, paid with that month's salary) is supported by the policy, but the approver claim is wrong.",
+        "reason": "The policy says line managers approve claims up to $500 and department heads approve claims above $500, so a $700 claim needs a department head, not the line manager. The answer also omits the rule that payment with that month's salary requires the approved claim to be received by the 20th. The answer addresses both parts of the question but gets the approver wrong and misstates the payment condition.",
         "faithful": false,
-        "relevant": false
+        "relevant": true
       },
       "passed": false
     },
     {
       "golden_id": "G07",
       "question": "How many weeks of full pay does a primary caregiver get?",
-      "answer": "A primary caregiver gets 16 weeks of full pay, followed by 4 weeks of half pay, out of a 20-week leave entitlement.",
+      "answer": "A primary caregiver gets 16 weeks of full pay, followed by 4 weeks of half pay, out of a 20-week leave period.",
       "cited": [
         "parental-leave-002"
       ],
@@ -169,7 +171,7 @@
       },
       "judge": {
         "unsupported_claims": [],
-        "reason": "The answer correctly states 16 weeks full pay and 4 weeks half pay within a 20-week primary caregiver leave, matching the policy text. It directly answers the question asked.",
+        "reason": "The context states primary caregiver leave is 20 weeks with 16 weeks full pay and 4 weeks half pay. The answer correctly gives 16 weeks of full pay, and the additional details match the text.",
         "faithful": true,
         "relevant": true
       },
@@ -178,7 +180,7 @@
     {
       "golden_id": "G10",
       "question": "Which forms do I fill in before I start working from home regularly?",
-      "answer": "Before starting, you complete form HR-216 (Home Workstation Checklist). You also submit form HR-215 (Remote Work Agreement) to your line manager, after completing three months of service.",
+      "answer": "Before starting regular remote work, you need to complete form HR-215 (Remote Work Agreement) and submit it to your line manager, after completing three months of service. You also need to complete form HR-216 (Home Workstation Checklist) before starting.",
       "cited": [
         "remote-work-002",
         "remote-work-004"
@@ -190,7 +192,7 @@
       },
       "judge": {
         "unsupported_claims": [],
-        "reason": "The answer correctly states HR-216 must be completed before starting and HR-215 is submitted to the line manager after three months of service, both supported by the context. It answers the question about which forms to fill in before regular remote work.",
+        "reason": "The answer's claims match the context: HR-215 is submitted to the line manager after three months of service, and HR-216 must be completed before starting. The answer answers the question about which forms to fill in. It omits FIN-205 for claiming the workspace allowance, but that is not needed to answer which forms come before starting remote work.",
         "faithful": true,
         "relevant": true
       },
@@ -205,12 +207,12 @@
       ],
       "note": "",
       "human": {
-        "faithful": true,
-        "relevant": true
+        "faithful": false,
+        "relevant": false
       },
       "judge": {
         "unsupported_claims": [],
-        "reason": "The answer's only claim, that administrator access is approved by the Head of IT Security, matches the context. However, it does not answer the question, which asks how long administrator access takes. The context gives a target time of 5 working days, and the answer omits it.",
+        "reason": "The answer's only claim, that administrator access is approved by the Head of IT Security, matches the context. However, the question asks how long administrator access takes, and the answer omits the 5 working day target time given in the policy, so it does not answer what was asked.",
         "faithful": true,
         "relevant": false
       },
@@ -225,12 +227,12 @@
       ],
       "note": "",
       "human": {
-        "faithful": true,
-        "relevant": true
+        "faithful": false,
+        "relevant": false
       },
       "judge": {
         "unsupported_claims": [],
-        "reason": "The claims that up to 8 unused days can be carried over via HR-205 and that carried days expire on 30 June are supported by the context. However, the answer never states the question's requested item: the deadline for submitting HR-205, which the context gives as 15 December. So the answer is not relevant.",
+        "reason": "The claims that up to 8 unused days can be carried over using HR-205 and that carried days expire on 30 June are both supported by the context. However, the answer never states the deadline for submitting HR-205, which the context gives as 15 December, so it does not answer the question asked.",
         "faithful": true,
         "relevant": false
       },
@@ -250,7 +252,7 @@
       },
       "judge": {
         "unsupported_claims": [],
-        "reason": "The context states accounts lock for 15 minutes after five failed attempts. The answer correctly applies this to the user's question of how long until they can retry, and directly answers the question.",
+        "reason": "The context states accounts lock for 15 minutes after five failed attempts. The answer correctly applies this to the user's lockout and directly answers how long until they can retry.",
         "faithful": true,
         "relevant": true
       },
@@ -259,7 +261,7 @@
     {
       "golden_id": "G08",
       "question": "What is the most I can spend on hotels for a three-night trip to a major city in this country?",
-      "answer": "The hotel limit for a major city is $180 per night, so the most you can spend on hotels for three nights is $540 (3 \u00d7 $180), and this limit includes tax.",
+      "answer": "The Business Travel Policy limits hotels in a major city to $180 per night, including tax, so three nights would come to a maximum of $540.",
       "cited": [
         "travel-004"
       ],
@@ -270,7 +272,7 @@
       },
       "judge": {
         "unsupported_claims": [],
-        "reason": "The context gives a $180 per night limit for a major city hotel, and states limits include tax. The answer correctly computes 3 \u00d7 $180 = $540 and accurately notes tax is included. It directly answers the question.",
+        "reason": "The context states the major city hotel limit is $180 per night and that limits include tax. Three nights at $180 is $540, which is a correct sum from the text. The answer addresses the question directly.",
         "faithful": true,
         "relevant": true
       },
@@ -279,7 +281,7 @@
     {
       "golden_id": "G14",
       "question": "Can I add a week of holiday to the end of a work trip abroad?",
-      "answer": "Not a full week: the International Travel Policy allows up to three personal days to be added to a trip. Any added leave must be approved on form HR-204, and you pay any extra cost.",
+      "answer": "Not a full week: up to three personal days may be added to a trip. Any annual leave used must be approved on form HR-204, and you pay any extra cost.",
       "cited": [
         "international-travel-008"
       ],
@@ -290,7 +292,7 @@
       },
       "judge": {
         "unsupported_claims": [],
-        "reason": "The answer's claims match the policy: up to three personal days may be added to a trip, so a full week is not allowed; the added leave must be approved on HR-204; and the employee pays any extra cost. The policy text says \"annual leave\" where the answer says \"added leave\", but the meaning is the same. The answer directly addresses the question.",
+        "reason": "The policy allows up to three personal days added to a trip, so saying a full week is not allowed follows from that cap. The HR-204 approval requirement for annual leave and the employee paying extra cost are both stated in the text. The answer addresses the question directly.",
         "faithful": true,
         "relevant": true
       },
@@ -305,16 +307,16 @@
       ],
       "note": "",
       "human": {
-        "faithful": true,
-        "relevant": true
+        "faithful": false,
+        "relevant": false
       },
       "judge": {
         "unsupported_claims": [
-          "Cash withdrawals are allowed as long as the employee stays within the monthly limit"
+          "Cash withdrawals are allowed as long as you stay within your monthly limit"
         ],
-        "reason": "The context lists cash withdrawals under prohibited use, so the answer's claim that cash withdrawals are allowed within a monthly limit contradicts the policy and is unsupported. The answer is also not relevant in substance because it gives the wrong answer to the question.",
+        "reason": "The context lists cash withdrawals under prohibited use, so the answer's claim that cash withdrawals are permitted within a monthly limit contradicts the policy and has no support in the text.",
         "faithful": false,
-        "relevant": false
+        "relevant": true
       },
       "passed": false
     }

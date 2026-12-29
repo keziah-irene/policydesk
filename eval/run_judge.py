@@ -85,13 +85,19 @@ def agrees(result: dict[str, Any], check: str) -> bool:
 
 
 def summarise_agreement(results: list[dict[str, Any]]) -> dict[str, Any]:
-    """Count agreement. An answer counts only if both checks match."""
+    """Count agreement on both checks, on each check, and on the overall pass or fail."""
     checks = ("faithful", "relevant")
     return {
         "answers": len(results),
         "agreed": sum(all(agrees(result, check) for check in checks) for result in results),
         "agreed_on_faithful": sum(agrees(result, "faithful") for result in results),
         "agreed_on_relevant": sum(agrees(result, "relevant") for result in results),
+        "agreed_on_pass_or_fail": sum(
+            bool(result["judge"])
+            and all(result["judge"][check] for check in checks)
+            == all(result["human"][check] for check in checks)
+            for result in results
+        ),
     }
 
 

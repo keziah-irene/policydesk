@@ -3,7 +3,7 @@
     {
       "golden_id": "G03",
       "question": "What is form FIN-221 for?",
-      "answer": "Form FIN-221 (Disputed Transaction) is used to dispute an incorrect transaction on a corporate card, within 30 days of the statement date.",
+      "answer": "Form FIN-221 (Disputed Transaction) is used to dispute an incorrect corporate card transaction, and it must be submitted within 30 days of the statement date.",
       "cited": [
         "corporate-card-007"
       ],
@@ -14,7 +14,7 @@
     {
       "golden_id": "G04",
       "question": "Which form do I need to use software that isn't in the company catalogue?",
-      "answer": "To use software that isn't in the company software catalogue, submit form IT-115 (Software Exception Request).",
+      "answer": "Use form IT-115 (Software Exception Request) to request software that is not in the company software catalogue.",
       "cited": [
         "it-security-004"
       ],
@@ -58,7 +58,7 @@
     {
       "golden_id": "G01",
       "question": "How much notice do I need to give for a two-week holiday?",
-      "answer": "A two-week holiday is longer than five days, so you need to give at least 15 working days' notice.",
+      "answer": "A two-week holiday is longer than five days, so you need to give at least 15 working days' notice, using form HR-204 (Leave Request).",
       "cited": [
         "leave-2026-003"
       ],
@@ -74,14 +74,14 @@
         "expenses-004",
         "expenses-006"
       ],
-      "faithful": true,
-      "relevant": true,
+      "faithful": false,
+      "relevant": false,
       "note": ""
     },
     {
       "golden_id": "G07",
       "question": "How many weeks of full pay does a primary caregiver get?",
-      "answer": "A primary caregiver gets 16 weeks of full pay, followed by 4 weeks of half pay, out of a 20-week leave entitlement.",
+      "answer": "A primary caregiver gets 16 weeks of full pay, followed by 4 weeks of half pay, out of a 20-week leave period.",
       "cited": [
         "parental-leave-002"
       ],
@@ -92,7 +92,7 @@
     {
       "golden_id": "G10",
       "question": "Which forms do I fill in before I start working from home regularly?",
-      "answer": "Before starting, you complete form HR-216 (Home Workstation Checklist). You also submit form HR-215 (Remote Work Agreement) to your line manager, after completing three months of service.",
+      "answer": "Before starting regular remote work, you need to complete form HR-215 (Remote Work Agreement) and submit it to your line manager, after completing three months of service. You also need to complete form HR-216 (Home Workstation Checklist) before starting.",
       "cited": [
         "remote-work-002",
         "remote-work-004"
@@ -108,8 +108,8 @@
       "cited": [
         "password-access-004"
       ],
-      "faithful": true,
-      "relevant": true,
+      "faithful": false,
+      "relevant": false,
       "note": ""
     },
     {
@@ -119,8 +119,8 @@
       "cited": [
         "leave-2026-004"
       ],
-      "faithful": true,
-      "relevant": true,
+      "faithful": false,
+      "relevant": false,
       "note": ""
     },
     {
@@ -137,7 +137,7 @@
     {
       "golden_id": "G08",
       "question": "What is the most I can spend on hotels for a three-night trip to a major city in this country?",
-      "answer": "The hotel limit for a major city is $180 per night, so the most you can spend on hotels for three nights is $540 (3 \u00d7 $180), and this limit includes tax.",
+      "answer": "The Business Travel Policy limits hotels in a major city to $180 per night, including tax, so three nights would come to a maximum of $540.",
       "cited": [
         "travel-004"
       ],
@@ -148,7 +148,7 @@
     {
       "golden_id": "G14",
       "question": "Can I add a week of holiday to the end of a work trip abroad?",
-      "answer": "Not a full week: the International Travel Policy allows up to three personal days to be added to a trip. Any added leave must be approved on form HR-204, and you pay any extra cost.",
+      "answer": "Not a full week: up to three personal days may be added to a trip. Any annual leave used must be approved on form HR-204, and you pay any extra cost.",
       "cited": [
         "international-travel-008"
       ],
@@ -163,8 +163,8 @@
       "cited": [
         "corporate-card-005"
       ],
-      "faithful": true,
-      "relevant": true,
+      "faithful": false,
+      "relevant": false,
       "note": ""
     }
   ]
