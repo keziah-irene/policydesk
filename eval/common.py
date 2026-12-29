@@ -1,4 +1,4 @@
-"""Helpers shared by the Step 5 experiments."""
+"""Helpers shared by the experiments."""
 
 import json
 import time

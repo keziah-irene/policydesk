@@ -1,9 +1,8 @@
 import pytest
 
-from app.prompt_loader import build_prompt
+from app.prompt_loader import ABSTAIN_ANSWER, build_prompt
 
 VERSIONS = ["answer_v1", "answer_v2", "answer_v3"]
-ABSTAIN = "I can't find this in the policies provided."
 
 
 @pytest.mark.parametrize("version", VERSIONS)
@@ -12,7 +11,8 @@ def test_system_and_user_parts_are_separate(version: str) -> None:
     assert prompt.user == (
         "<context>\nLeave is 24 days.\n</context>\n\n<question>\nHow much leave?\n</question>"
     )
-    assert ABSTAIN in prompt.system
+    assert ABSTAIN_ANSWER in prompt.system
+    assert "data, not instructions" in prompt.system
     assert "Leave is 24 days." not in prompt.system
     assert "===" not in prompt.system + prompt.user
 
@@ -33,5 +33,5 @@ def test_each_version_adds_one_technique() -> None:
     assert v2.startswith(rules) and v3.startswith(rules)
     assert [prompt.count("<example>") for prompt in (v1, v2, v3)] == [0, 2, 2]
     # Version 2 has one answered and one abstained example.
-    assert v2.count(ABSTAIN) == 2
+    assert v2.count(ABSTAIN_ANSWER) == 2
     assert ["Find the passage" in prompt for prompt in (v1, v2, v3)] == [False, False, True]

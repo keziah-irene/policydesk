@@ -8,6 +8,8 @@ from app.config import PROJECT_ROOT
 PROMPTS_FOLDER = PROJECT_ROOT / "app" / "prompts"
 SYSTEM_MARKER = "=== SYSTEM ==="
 USER_MARKER = "=== USER ==="
+# The prompts tell Claude to reply with exactly this when the context has no answer.
+ABSTAIN_ANSWER = "I can't find this in the policies provided."
 
 
 class Prompt(NamedTuple):
