@@ -11,7 +11,7 @@ The API runs, but **`/ask` returns a fixed response** until Claude is connected 
 | Part | Scope | Status |
 |------|-------|--------|
 | Setup | Folder structure, requirements, synthetic data | Complete |
-| A (Steps 1 to 4) | Python, API and testing | Steps 1 to 3 complete, Step 4 in progress |
+| A (Steps 1 to 4) | Python, API and testing | Complete |
 | B (Steps 5 to 8) | Claude API, prompting and structured outputs | Not started |
 | C (Steps 9 to 13) | RAG build and evaluation | Not started |
 
@@ -141,7 +141,7 @@ The model choice (Step 5), prompt comparison (Step 6) and retrieval experiments 
 ## Known limits
 
 - Claude answers, retrieval and evaluation are not built yet.
-- The holiday API has no data for some countries, including India.
+- The holiday API has no data for some countries, including India, and covers only a few years (2025 to 2031 when checked).
 - Package versions are not pinned, so installs may differ over time.
 - The corpus is small and synthetic, so results may not carry over to real policy documents.
 

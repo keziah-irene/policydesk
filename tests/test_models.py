@@ -23,3 +23,13 @@ def test_question_length_limits_are_inclusive(length: int) -> None:
 def test_invalid_ask_request_is_rejected(data: dict[str, object]) -> None:
     with pytest.raises(ValidationError):
         AskRequest.model_validate(data)
+
+
+def test_blank_question_is_rejected() -> None:
+    """Regression test: five spaces used to pass the three-character minimum."""
+    with pytest.raises(ValidationError, match="at least 3 characters"):
+        AskRequest(question="     ")
+
+
+def test_outer_spaces_are_removed_from_the_question() -> None:
+    assert AskRequest(question="  Leave days?  ").question == "Leave days?"

@@ -75,9 +75,19 @@ def test_unknown_department_returns_404(client: TestClient) -> None:
     assert response.json() == {"detail": "Unknown department: Legal"}
 
 
-def test_holiday_api_failure_returns_502(client: TestClient) -> None:
+@pytest.mark.parametrize(
+    ("api_status", "expected_status", "detail"),
+    [
+        (404, 502, "The holiday API returned status 404"),
+        (400, 422, "The holiday API does not cover 2026"),
+    ],
+    ids=["api_failure", "unsupported_year"],
+)
+def test_holiday_api_errors_are_reported(
+    client: TestClient, api_status: int, expected_status: int, detail: str
+) -> None:
     mock_client = httpx.AsyncClient(
-        transport=httpx.MockTransport(lambda request: httpx.Response(404))
+        transport=httpx.MockTransport(lambda request: httpx.Response(api_status))
     )
     app.dependency_overrides[get_http_client] = lambda: mock_client
     try:
@@ -85,8 +95,8 @@ def test_holiday_api_failure_returns_502(client: TestClient) -> None:
     finally:
         app.dependency_overrides.clear()
 
-    assert response.status_code == 502
-    assert response.json() == {"detail": "The holiday API returned status 404"}
+    assert response.status_code == expected_status
+    assert response.json() == {"detail": detail}
 
 
 def test_unmocked_requests_are_blocked(client: TestClient) -> None:
@@ -102,9 +112,10 @@ def test_unmocked_requests_are_blocked(client: TestClient) -> None:
         ("GET", "/holidays/GB/next", None),
         ("POST", "/ask", {}),
         ("POST", "/ask", {"question": "Hi"}),
+        ("POST", "/ask", {"question": "     "}),
         ("POST", "/ask", {"question": "a" * 501}),
     ],
-    ids=["country", "year_range", "year_text", "no_question", "short", "long"],
+    ids=["country", "year_range", "year_text", "no_question", "short", "blank", "long"],
 )
 def test_invalid_input_returns_422(
     client: TestClient, method: str, url: str, body: dict[str, str] | None

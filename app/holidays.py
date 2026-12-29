@@ -19,12 +19,19 @@ class HolidayServiceError(RuntimeError):
     """The holiday API could not provide a usable answer."""
 
 
+class UnsupportedYearError(ValueError):
+    """The holiday API does not cover the requested year."""
+
+
 async def get_with_retry(client: httpx.AsyncClient, url: str) -> httpx.Response:
     """Send a GET request, retrying only on timeouts and 5xx responses."""
     for wait in [*RETRY_WAITS_SECONDS, None]:
         try:
-            response = await client.get(url, timeout=TIMEOUT_SECONDS)
-        except httpx.TimeoutException:
+            # httpx limits each network step, so a slow reply could take far longer.
+            # asyncio.timeout limits the whole attempt.
+            async with asyncio.timeout(TIMEOUT_SECONDS):
+                response = await client.get(url, timeout=TIMEOUT_SECONDS)
+        except (httpx.TimeoutException, TimeoutError):
             if wait is None:
                 raise
         else:
@@ -40,12 +47,15 @@ async def fetch_public_holidays(
     """Return a country's public holidays for one year."""
     try:
         response = await get_with_retry(client, f"{BASE_URL}/Holidays/{country.upper()}/{year}")
+        # The year is the only input the API rejects with 400. Its range changes over time.
+        if response.status_code == httpx.codes.BAD_REQUEST:
+            raise UnsupportedYearError(f"The holiday API does not cover {year}")
         response.raise_for_status()
         # Known countries without data get 204, which must not look like "no holidays".
         if response.status_code == httpx.codes.NO_CONTENT:
             raise HolidayServiceError(f"The holiday API has no data for {country.upper()}")
         holidays = HOLIDAY_LIST.validate_json(response.content)
-    except httpx.TimeoutException as error:
+    except (httpx.TimeoutException, TimeoutError) as error:
         raise HolidayServiceError("The holiday API timed out") from error
     except httpx.HTTPStatusError as error:
         status = error.response.status_code

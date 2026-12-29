@@ -4,7 +4,7 @@ from dataclasses import dataclass
 from datetime import date
 from typing import Literal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
 
 Status = Literal["current", "superseded"]
 
@@ -34,6 +34,9 @@ class Chunk:
 
 
 class AskRequest(BaseModel):
+    # Spaces are removed before the length check, so a blank question is rejected.
+    model_config = ConfigDict(str_strip_whitespace=True)
+
     question: str = Field(min_length=3, max_length=500)
     department: str | None = None
     include_superseded: bool = False

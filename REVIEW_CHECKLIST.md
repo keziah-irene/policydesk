@@ -46,10 +46,10 @@ Tick an item only after it has been checked by a person.
 - [x] **4.1** The pytest suite has one shared test client fixture and one parametrized test for invalid inputs.
 - [x] **4.2** The external API is mocked, and the tests pass with no network connection.
 - [x] **4.3** The review checklist covers invented APIs, outdated syntax, missed edge cases, insecure patterns, hardcoded secrets and missing tests.
-- [ ] **4.4** One AI-generated module was reviewed against the checklist, with at least three findings or evidence that each check passed.
-- [ ] **4.5** `ruff check .` and `mypy app` were run, and everything they reported was fixed.
-- [ ] **4.6** One real bug was reproduced, isolated, fixed and covered by a regression test.
-- [ ] **Done when:** At least 12 tests pass, ruff and mypy are clean, and the regression test fails without the fix.
+- [x] **4.4** One AI-generated module was reviewed against the checklist, with at least three findings or evidence that each check passed.
+- [x] **4.5** `ruff check .` and `mypy app` were run, and everything they reported was fixed.
+- [x] **4.6** One real bug was reproduced, isolated, fixed and covered by a regression test.
+- [x] **Done when:** At least 12 tests pass, ruff and mypy are clean, and the regression test fails without the fix.
 
 ## Part B: Claude API, prompting and structured outputs
 
@@ -170,3 +170,10 @@ Use these checks on every AI-generated module before accepting it.
 
 | Module | Check | Finding or evidence | Action |
 |--------|-------|---------------------|--------|
+| `app/holidays.py` | Invented APIs | Passed: the live v4 API returned 14 UK holidays for 2026 | None |
+| `app/holidays.py` | Outdated syntax | Passed: v4 is the current API version, and all tests pass with deprecation warnings treated as errors | None |
+| `app/holidays.py` | Missed edge cases | **Finding 1:** a slow server was accepted after 11.5 seconds, because httpx applies its 5-second limit to each network step | Fixed: `asyncio.timeout` stops each attempt at 5 seconds |
+| `app/holidays.py` | Missed edge cases | **Finding 2:** the API covers only some years (2025 to 2031 when checked), so valid-looking years such as 2000 returned 502 | Fixed: a year the API rejects now returns 422 |
+| `app/holidays.py` | Insecure patterns | **Finding 3:** the reason for a failed call is not logged, so problems would be hard to trace; inputs are validated and errors show no private details | Open: add with structured logging in Step 13 |
+| `app/holidays.py` | Hardcoded secrets | Passed: no keys found in the module or Git history, and `.env` is ignored | None |
+| `app/holidays.py` | Missing tests | Passed: six deliberate breaks each made at least one test fail; findings 1 and 2 had no tests | Tests added for both |
