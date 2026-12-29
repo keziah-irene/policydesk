@@ -3,8 +3,8 @@
 from collections.abc import Iterable
 from functools import lru_cache
 
-from anthropic import Anthropic
-from anthropic.types import Message, MessageParam
+from anthropic import Anthropic, omit
+from anthropic.types import Message, MessageParam, ToolParam
 
 from app.config import Settings, load_settings
 
@@ -42,6 +42,7 @@ def ask_claude(
     model: str | None = None,
     extra_body: dict[str, object] | None = None,
     max_tokens: int = MAX_OUTPUT_TOKENS,
+    tools: Iterable[ToolParam] | None = None,
 ) -> Message:
     """Send a conversation to Claude and return the full reply.
 
@@ -53,6 +54,7 @@ def ask_claude(
         max_tokens=max_tokens,
         system=[{"type": "text", "text": system}],
         messages=messages,
+        tools=omit if tools is None else tools,
         extra_body=extra_body,
     )
 

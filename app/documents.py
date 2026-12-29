@@ -77,6 +77,13 @@ class DocumentCatalogue:
         except ValueError as error:
             raise ValueError(f"{path}: {error}") from error
 
+    def get(self, doc_id: str) -> Document:
+        """Return one document, or raise KeyError if it is not in the catalogue."""
+        for doc in self._documents:
+            if doc.doc_id == doc_id:
+                return doc
+        raise KeyError(doc_id)
+
     def list(self) -> DocumentList:
         """Return every document."""
         return self._documents.copy()

@@ -6,7 +6,9 @@ from typing import Annotated
 
 import httpx
 from fastapi import Depends, FastAPI, HTTPException, Path, Request
+from fastapi.responses import JSONResponse
 
+from app.answers import AnswerError
 from app.config import PROJECT_ROOT, load_settings
 from app.documents import DocumentCatalogue
 from app.holidays import (
@@ -30,6 +32,12 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
 
 
 app = FastAPI(title="PolicyDesk", lifespan=lifespan)
+
+
+@app.exception_handler(AnswerError)
+def answer_error_response(request: Request, error: AnswerError) -> JSONResponse:
+    """Return 502 with a clear message when Claude gives no usable answer."""
+    return JSONResponse(status_code=502, content={"detail": str(error)})
 
 
 def get_catalogue(request: Request) -> DocumentCatalogue:

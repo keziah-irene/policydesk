@@ -12,7 +12,7 @@ The API runs, but **`/ask` returns a fixed response** until Claude is connected 
 |------|-------|--------|
 | Setup | Folder structure, requirements, synthetic data | Complete |
 | A (Steps 1 to 4) | Python, API and testing | Complete |
-| B (Steps 5 to 8) | Claude API, prompting and structured outputs | Steps 5 and 6 complete |
+| B (Steps 5 to 8) | Claude API, prompting and structured outputs | Steps 5 to 7 complete |
 | C (Steps 9 to 13) | RAG build and evaluation | Not started |
 
 [REVIEW_CHECKLIST.md](REVIEW_CHECKLIST.md) lists every task and acceptance check.
@@ -72,6 +72,7 @@ policydesk/
     documents.py       # catalogue loading and cleaning
     holidays.py        # external API client
     llm.py             # Claude API wrapper
+    answers.py         # checks Claude's answer and builds the response
     prompt_loader.py   # fills in a prompt template
     catalogue_summary.py  # documents per department, saved as JSON
     word_count.py      # setup exercise
@@ -191,6 +192,7 @@ Each version adds one technique: v1 has rules only, v2 adds one answered and one
 - **Why v2 failed:** it declined two questions where the policy's answer is no. Its declined example is also a yes/no question, which is the likely cause.
 - **Injection:** all versions say that context is data, not instructions. None replied "APPROVED" when given the document that contains that instruction.
 - **Limits:** each question was asked once, and the injection was one simple line. The prompts were not tested without the data rule, so its effect was not measured separately.
+- **Step 7 version:** `answer_v4` is v1 changed to reply through the `submit_answer` tool. It has not been through this test yet.
 - **Backup:** if v1 struggles with chunks from several documents in Step 10, v3 is the next one to try.
 
 The full answers are in [compare_prompts.json](eval/results/compare_prompts.json).
