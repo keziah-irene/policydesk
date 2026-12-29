@@ -1,0 +1,47 @@
+{
+  "model": "anthropic/claude-haiku-5.5",
+  "results": [
+    {
+      "endpoint": "/ask",
+      "prompt": "answer_v4",
+      "cached": true,
+      "calls": [
+        {
+          "input_tokens": 343,
+          "output_tokens": 126,
+          "cache_write_tokens": 666,
+          "cache_read_tokens": 0,
+          "cost_usd": 0.00018055000000000002
+        },
+        {
+          "input_tokens": 339,
+          "output_tokens": 149,
+          "cache_write_tokens": 0,
+          "cache_read_tokens": 666,
+          "cost_usd": 0.00011506
+        }
+      ]
+    },
+    {
+      "endpoint": "/ask/stream",
+      "prompt": "chat_v1",
+      "cached": false,
+      "calls": [
+        {
+          "input_tokens": 519,
+          "output_tokens": 22,
+          "cache_write_tokens": 0,
+          "cache_read_tokens": 0,
+          "cost_usd": 6.290000000000001e-05
+        },
+        {
+          "input_tokens": 515,
+          "output_tokens": 45,
+          "cache_write_tokens": 0,
+          "cache_read_tokens": 0,
+          "cost_usd": 7.4e-05
+        }
+      ]
+    }
+  ]
+}

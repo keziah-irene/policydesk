@@ -42,6 +42,25 @@ class AskRequest(BaseModel):
     include_superseded: bool = False
 
 
+class ChatMessage(BaseModel):
+    model_config = ConfigDict(str_strip_whitespace=True)
+
+    role: Literal["user", "assistant"]
+    content: str = Field(min_length=1, max_length=4000)
+
+
+class ChatRequest(BaseModel):
+    """A conversation, oldest message first, ending with the new question."""
+
+    messages: list[ChatMessage] = Field(min_length=1, max_length=100)
+
+    @model_validator(mode="after")
+    def check_last_message(self) -> Self:
+        if self.messages[-1].role != "user":
+            raise ValueError("the last message must be from the user")
+        return self
+
+
 class SubmittedAnswer(BaseModel):
     """What Claude sends to the submit_answer tool."""
 

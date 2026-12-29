@@ -25,8 +25,8 @@ def build_prompt(version: str, context: str | list[Chunk], question: str) -> Pro
     """
     template = (PROMPTS_FOLDER / f"{version}.txt").read_text(encoding="utf-8")
     system, user = template.removeprefix(SYSTEM_MARKER).split(USER_MARKER)
-    text = _remove_tags(context) if isinstance(context, str) else _format_chunks(context)
-    values = {"context": text, "question": _remove_tags(question)}
+    text = remove_tags(context) if isinstance(context, str) else _format_chunks(context)
+    values = {"context": text, "question": remove_tags(question)}
     # Filled in one pass, so text such as {question} inside a policy is left alone.
     user = re.sub(r"\{(context|question)\}", lambda match: values[match[1]], user)
     return Prompt(system.strip(), user.strip())
@@ -35,11 +35,11 @@ def build_prompt(version: str, context: str | list[Chunk], question: str) -> Pro
 def _format_chunks(chunks: list[Chunk]) -> str:
     """Wrap each chunk in a tag that shows its id, so Claude can cite it."""
     return "\n".join(
-        f'<chunk id="{chunk.chunk_id}">\n{_remove_tags(chunk.text)}\n</chunk>' for chunk in chunks
+        f'<chunk id="{chunk.chunk_id}">\n{remove_tags(chunk.text)}\n</chunk>' for chunk in chunks
     )
 
 
-def _remove_tags(text: str) -> str:
+def remove_tags(text: str) -> str:
     """Remove our own delimiters, so the text cannot close its section early."""
     pattern = r"<\s*/?\s*(?:context|question|chunk\b[^>]*)\s*>"
     return re.sub(pattern, "", text, flags=re.IGNORECASE).strip()

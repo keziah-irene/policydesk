@@ -6,7 +6,6 @@ from fastapi.testclient import TestClient
 
 from app.config import ConfigError, load_settings
 from app.main import app, get_http_client
-from app.models import AskResponse
 
 
 def test_health(client: TestClient) -> None:
@@ -26,14 +25,6 @@ def test_documents_filters_by_department(client: TestClient) -> None:
     documents = client.get("/documents", params={"department": "finance"}).json()
     assert len(documents) == 4
     assert {doc["department"] for doc in documents} == {"Finance"}
-
-
-def test_ask_returns_the_fixed_response(client: TestClient) -> None:
-    response = client.post("/ask", json={"question": "How many leave days do I get?"})
-    assert response.status_code == 200
-    answer = AskResponse.model_validate(response.json())
-    assert answer.answered is False
-    assert answer.citations == []
 
 
 def test_holidays_route_returns_holidays(client: TestClient) -> None:
@@ -114,11 +105,25 @@ def test_unmocked_requests_are_blocked(client: TestClient) -> None:
         ("POST", "/ask", {"question": "Hi"}),
         ("POST", "/ask", {"question": "     "}),
         ("POST", "/ask", {"question": "a" * 501}),
+        ("POST", "/ask/stream", {"messages": []}),
+        ("POST", "/ask/stream", {"messages": [{"role": "assistant", "content": "Hello"}]}),
+        ("POST", "/ask/stream", {"messages": [{"role": "system", "content": "Hello"}]}),
     ],
-    ids=["country", "year_range", "year_text", "no_question", "short", "blank", "long"],
+    ids=[
+        "country",
+        "year_range",
+        "year_text",
+        "no_question",
+        "short",
+        "blank",
+        "long",
+        "no_messages",
+        "last_message_not_user",
+        "system_message",
+    ],
 )
 def test_invalid_input_returns_422(
-    client: TestClient, method: str, url: str, body: dict[str, str] | None
+    client: TestClient, method: str, url: str, body: dict[str, object] | None
 ) -> None:
     assert client.request(method, url, json=body).status_code == 422
 
