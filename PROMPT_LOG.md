@@ -19,3 +19,4 @@
 | 15 | 2026-12-29 | Complete 3.4 and 3.5 | 404 and 502 responses with tests; every route run from `/docs` in Edge | None | All 8 success and error cases returned the expected code |
 | 16 | 2026-12-29 | Start Step 4 on `feature/testing`, up to 4.3 | Guard against real web requests in tests, and the AI code review checklist | None | All tests also pass with outside connections blocked |
 | 17 | 2026-12-29 | Complete 4.4 to 4.6 | Review of `app/holidays.py` with three findings, two fixes, and the blank question fix with a regression test | Relying on httpx's timeout alone; accepting any year from 1900 to 2100 | A slow server ran for 11.5 seconds, and the API covers only some years |
+| 18 | 2026-12-29 | Start Step 5 on `feature/claude-api`, up to 5.2, using OpenRouter | `ask_claude` with mocked tests, and a script that repeats one question; all 10 answers were correct, with varied wording | Treating temperature 0.2 as a valid comparison | OpenRouter gave no error |

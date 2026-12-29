@@ -21,8 +21,10 @@ class Settings(BaseSettings):
 
     # SecretStr keeps the key out of logs and printed settings.
     anthropic_api_key: SecretStr
-    # Optional until the steps that use them: 5, 8 and 10.
-    claude_model: str | None = None
+    claude_model: str
+    # Only for a service compatible with the Claude API. Blank means Anthropic.
+    anthropic_base_url: str | None = None
+    # Optional until the steps that use them: 8 and 10.
     input_price_per_mtok: float | None = Field(default=None, ge=0)
     output_price_per_mtok: float | None = Field(default=None, ge=0)
     max_input_tokens: int | None = Field(default=None, gt=0)

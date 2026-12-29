@@ -12,7 +12,7 @@ The API runs, but **`/ask` returns a fixed response** until Claude is connected 
 |------|-------|--------|
 | Setup | Folder structure, requirements, synthetic data | Complete |
 | A (Steps 1 to 4) | Python, API and testing | Complete |
-| B (Steps 5 to 8) | Claude API, prompting and structured outputs | Not started |
+| B (Steps 5 to 8) | Claude API, prompting and structured outputs | Step 5 in progress |
 | C (Steps 9 to 13) | RAG build and evaluation | Not started |
 
 [REVIEW_CHECKLIST.md](REVIEW_CHECKLIST.md) lists every task and acceptance check.
@@ -43,7 +43,7 @@ venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 ```
 
-The service needs a Claude API key to start, set as `ANTHROPIC_API_KEY` in a `.env` file. List `.env` and `venv/` in `.gitignore`, and commit only `.env.example` with blank values.
+The service needs `ANTHROPIC_API_KEY` and `CLAUDE_MODEL` in a `.env` file to start. To use a compatible service such as OpenRouter, also set `ANTHROPIC_BASE_URL`. List `.env` and `venv/` in `.gitignore`, and commit only `.env.example` with blank values.
 
 ## Commands
 
@@ -80,6 +80,7 @@ policydesk/
   eval/
     golden.json        # 30 golden questions
     run_eval.py        # evaluation script
+    variation.py       # repeats one question to compare the answers
   tests/
   .env.example
   requirements.txt
@@ -88,7 +89,7 @@ policydesk/
   README.md
 ```
 
-`llm.py` and the files in `eval/` are empty placeholders for now.
+`golden.json` and `run_eval.py` are empty placeholders for now.
 
 ## Synthetic data
 
