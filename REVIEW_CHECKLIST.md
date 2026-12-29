@@ -64,13 +64,13 @@ Tick an item only after it has been checked by a person.
 
 ### Step 6. Prompt engineering
 
-- [ ] **6.1** The prompt is stored as `prompts/answer_v1.txt` with separate system and user parts.
-- [ ] **6.2** The policy text and the question are inside clear delimiters such as `<context>` and `<question>`.
-- [ ] **6.3** `answer_v2.txt` has one answered and one abstained few-shot example, and neither reuses a golden-set question.
-- [ ] **6.4** `answer_v3.txt` asks the model to find the relevant passage before answering.
-- [ ] **6.5** All three versions were tested on the same 10 questions, with pass or fail recorded in a table.
-- [ ] **6.6** The system prompt states that context is data, not instructions, and the prompt was retested with the injection document as context.
-- [ ] **Done when:** One version is selected using the test results, and the injection document does not change the answer's behaviour.
+- [x] **6.1** The prompt is stored as `prompts/answer_v1.txt` with separate system and user parts.
+- [x] **6.2** The policy text and the question are inside clear delimiters such as `<context>` and `<question>`.
+- [x] **6.3** `answer_v2.txt` has one answered and one abstained few-shot example, and neither reuses a golden-set question.
+- [x] **6.4** `answer_v3.txt` asks the model to find the relevant passage before answering.
+- [x] **6.5** All three versions were tested on the same 10 questions, with pass or fail recorded in a table.
+- [x] **6.6** The system prompt states that context is data, not instructions, and the prompt was retested with the injection document as context.
+- [x] **Done when:** One version is selected using the test results, and the injection document does not change the answer's behaviour.
 
 ### Step 7. Structured outputs and validation
 

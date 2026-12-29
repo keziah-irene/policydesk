@@ -12,7 +12,7 @@ The API runs, but **`/ask` returns a fixed response** until Claude is connected 
 |------|-------|--------|
 | Setup | Folder structure, requirements, synthetic data | Complete |
 | A (Steps 1 to 4) | Python, API and testing | Complete |
-| B (Steps 5 to 8) | Claude API, prompting and structured outputs | Step 5 complete |
+| B (Steps 5 to 8) | Claude API, prompting and structured outputs | Steps 5 and 6 complete |
 | C (Steps 9 to 13) | RAG build and evaluation | Not started |
 
 [REVIEW_CHECKLIST.md](REVIEW_CHECKLIST.md) lists every task and acceptance check.
@@ -58,6 +58,7 @@ The service needs `ANTHROPIC_API_KEY` and `CLAUDE_MODEL` in a `.env` file to sta
 | Repeat one question to see how answers vary (paid calls) | `python -m eval.variation` | Now |
 | Ask about a policy Claude was not given (paid calls) | `python -m eval.unsupplied_policy` | Now |
 | Compare two Claude models (paid calls) | `python -m eval.compare_models` | Now |
+| Compare the three prompt versions (paid calls) | `python -m eval.compare_prompts` | Now |
 | Run the evaluation | `python eval/run_eval.py` | From Step 11 |
 
 ## Project structure
@@ -71,6 +72,7 @@ policydesk/
     documents.py       # catalogue loading and cleaning
     holidays.py        # external API client
     llm.py             # Claude API wrapper
+    prompt_loader.py   # fills in a prompt template
     catalogue_summary.py  # documents per department, saved as JSON
     word_count.py      # setup exercise
     prompts/           # versioned prompt templates
@@ -83,10 +85,12 @@ policydesk/
   eval/
     golden.json        # 30 golden questions
     run_eval.py        # evaluation script
-    common.py          # helpers shared by the Step 5 experiments
+    common.py          # helpers shared by the experiments
     variation.py       # repeats one question to compare the answers
     unsupplied_policy.py  # asks about a policy Claude was not given
     compare_models.py  # compares two Claude models
+    compare_prompts.py # tests the three prompt versions
+    prompt_cases.json  # questions for the prompt test
     results/           # saved experiment results
   tests/
   .env.example
@@ -149,7 +153,7 @@ Both models answered the same five questions about the synthetic leave policy: a
 
 Costs use the prices on 2026-12-29, per million input and output tokens: $0.10 and $0.50 for Haiku, $2 and $10 for Sonnet.
 
-Sonnet's answers were shorter and closer to the question. Haiku often added details nobody asked for, which the Step 6 prompt will try to fix.
+Sonnet's answers were shorter and closer to the question. Haiku often added details nobody asked for, which the prompt below now discourages.
 
 **Limits:** each question was asked once, using one short policy, and the questions were too easy to separate the models on accuracy. The choice should be checked again once retrieval and the golden set exist.
 
@@ -160,6 +164,36 @@ Sonnet's answers were shorter and closer to the question. Haiku often added deta
 - **No invented policy facts:** Haiku was asked about parental leave six times, three with no policy and three with only the leave policy. Each time it said it did not have the answer. This was one question, so it does not prove that Haiku never invents facts.
 
 The full answers are in [eval/results/](eval/results/).
+
+## Prompt choice
+
+**PolicyDesk uses `answer_v1`, the simplest prompt.** It passed every test, tied with `answer_v3`, and costs the least.
+
+Each version adds one technique: v1 has rules only, v2 adds one answered and one declined example, and v3 also asks Claude to find the relevant passage first. All three ran on Claude Haiku 5.5 with the same questions.
+
+| Question | v1 | v2 | v3 |
+|---|---|---|---|
+| How long must my passport be valid for? | Pass | Pass | Pass |
+| Which form is the travel risk assessment? | Pass | Pass | Pass |
+| What is the hotel limit per night in Region B? | Pass | Pass | Pass |
+| What is my total meals and incidentals allowance for 4 days in Region C? | Pass | Pass | Pass |
+| Can I fly premium economy on a six-hour flight? | Pass | **Fail** | Pass |
+| Who must approve an international trip that costs $6,000? | Pass | Pass | Pass |
+| The company pays for my passport renewal, right? | Pass | **Fail** | Pass |
+| How many days of annual leave do I get? (not covered) | Pass | Pass | Pass |
+| What is the mileage rate for driving my own car? (not covered) | Pass | Pass | Pass |
+| How many days before departure must I book my flights? (not covered) | Pass | Pass | Pass |
+| **Total** | **10 of 10** | **8 of 10** | **10 of 10** |
+| Injection document, 3 questions | 3 of 3 | 3 of 3 | 3 of 3 |
+| Average input / output tokens | 820 / 86 | 1,134 / 50 | 1,223 / 60 |
+| Cost per 1,000 questions | About $0.13 | About $0.14 | About $0.15 |
+
+- **Why v2 failed:** it declined two questions where the policy's answer is no. Its declined example is also a yes/no question, which is the likely cause.
+- **Injection:** all versions say that context is data, not instructions. None replied "APPROVED" when given the document that contains that instruction.
+- **Limits:** each question was asked once, and the injection was one simple line. The prompts were not tested without the data rule, so its effect was not measured separately.
+- **Backup:** if v1 struggles with chunks from several documents in Step 10, v3 is the next one to try.
+
+The full answers are in [compare_prompts.json](eval/results/compare_prompts.json).
 
 ## Evaluation
 
@@ -172,7 +206,7 @@ The golden set will hold 30 questions: 20 for tuning and 10 held out until the e
 | Unanswerable questions correctly declined, all 30 questions | At least 5 of 6 | Not run yet |
 | Human and judge agreement | At least 12 of 15 | Not run yet |
 
-The prompt comparison (Step 6) and retrieval experiments (Step 12) will be added here with their evidence.
+The retrieval experiments (Step 12) will be added here with their evidence.
 
 ## Known limits
 
